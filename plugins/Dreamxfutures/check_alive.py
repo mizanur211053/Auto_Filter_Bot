@@ -12,16 +12,16 @@ logger = logging.getLogger(__name__)
 @Client.on_message(filters.command(["stickerid"]))
 async def stickerid(client, message):   
     if message.reply_to_message and message.reply_to_message.sticker:
-       await message.reply(f"**Sticker ID is**  \n `{message.reply_to_message.sticker.file_id}` \n \n ** Unique ID is ** \n\n`{message.reply_to_message.sticker.file_unique_id}`")
+       await message.reply(f"**স্টিকার আইডি হলো**  \n `{message.reply_to_message.sticker.file_id}` \n \n ** ইউনিক আইডি হলো ** \n\n`{message.reply_to_message.sticker.file_unique_id}`")
     else: 
-       await message.reply("Oops !! Please reply to a sticker file.")
+       await message.reply("ওহো !! অনুগ্রহ করে একটি স্টিকার ফাইলে রিপ্লাই দিন।")
 
 CMD = ["/", "."]  
 
 @Client.on_message(filters.command("alive", CMD))
 async def check_alive(_, message):
     sticker = await message.reply_sticker("CAACAgIAAxkBAAEBVAlmCYqbLub_o5pVUOEwbqhV8kRytgACRBkAAgjh2UlSqev16oISqB4E") 
-    text = await message.reply_text("Yᴏᴜ ᴀʀᴇ ᴠᴇʀʏ ʟᴜᴄᴋʏ 🤞 I ᴀᴍ ᴀʟɪᴠᴇ ❤️\nPʀᴇss /start ᴛᴏ ᴜsᴇ ᴍᴇ!")
+    text = await message.reply_text("আপনি খুব ভাগ্যবান 🤞 আমি বেঁচে আছি ❤️\nআমাকে ব্যবহার করতে /start চাপুন!")
     await asyncio.sleep(60)
     await sticker.delete()
     await text.delete()
@@ -33,7 +33,7 @@ async def ping(_, message):
     rm = await message.reply_text("...")
     end_t = time.time()
     time_taken_s = (end_t - start_t) * 1000
-    await rm.edit(f"🏓 Ping! : {time_taken_s:.3f} ms")
+    await rm.edit(f"🏓 পিং! : {time_taken_s:.3f} ms")
     await asyncio.sleep(60)
     await rm.delete()
     await message.delete()
@@ -46,9 +46,9 @@ def format_time(seconds):
     hours, remainder = divmod(remainder, 3600)
     minutes, sec = divmod(remainder, 60)
     if days:
-        return f"{days}ᴅ : {hours:02d}ʜ : {minutes:02d}ᴍ: {sec:02d}s"
+        return f"{days}দিন : {hours:02d}ঘণ্টা : {minutes:02d}মিনিট: {sec:02d}সেকেন্ড"
     else:
-        return f"{hours:02d}ʜ : {minutes:02d}ᴍ : {sec:02d}s"
+        return f"{hours:02d}ঘণ্টা : {minutes:02d}মিনিট : {sec:02d}সেকেন্ড"
 
 def get_size(size_kb):
     """Convert KB to a human-readable format."""
@@ -66,28 +66,28 @@ def get_system_info():
         with open('/proc/uptime') as f:
             system_uptime = format_time(float(f.readline().split()[0]))
     except Exception:
-        system_uptime = "Unavailable"
+        system_uptime = "পাওয়া যায়নি"
     try:
         with open('/proc/meminfo') as f:
             meminfo = f.readlines()
         total_ram = get_size(meminfo[0].split()[1])  
         used_ram = get_size(int(meminfo[0].split()[1]) - int(meminfo[2].split()[1]))
     except Exception:
-        total_ram, used_ram = "Unavailable", "Unavailable"
+        total_ram, used_ram = "পাওয়া যায়নি", "পাওয়া যায়নি"
     try:
         total_disk, used_disk, _ = shutil.disk_usage("/")
         total_disk = get_size(total_disk // 1024)
         used_disk = get_size(used_disk // 1024)
     except Exception:
-        total_disk, used_disk = "Unavailable", "Unavailable"
+        total_disk, used_disk = "পাওয়া যায়নি", "পাওয়া যায়নি"
 
     system_info = (
-        f"💻 **System Information**\n\n"
+        f"💻 **সিস্টেমের তথ্য**\n\n"
         f"🖥️ **OS:** {os_info}\n"
-        f"⏰ **Bot Uptime:** {bot_uptime}\n"
-        f"🔄 **System Uptime:** {system_uptime}\n"
-        f"💾 **RAM Usage:** {used_ram} / {total_ram}\n"
-        f"📁 **Disk Usage:** {used_disk} / {total_disk}\n"
+        f"⏰ **বট আপটাইম:** {bot_uptime}\n"
+        f"🔄 **সিস্টেম আপটাইম:** {system_uptime}\n"
+        f"💾 **RAM ব্যবহার:** {used_ram} / {total_ram}\n"
+        f"📁 **ডিস্ক ব্যবহার:** {used_disk} / {total_disk}\n"
     )
     return system_info
 
@@ -102,7 +102,7 @@ async def calculate_latency():
 async def send_system_info(client, message):
     system_info = get_system_info()
     latency = await calculate_latency() 
-    full_info = f"{system_info}\n📶 **Latency:** {latency}"
+    full_info = f"{system_info}\n📶 **ল্যাটেন্সি:** {latency}"
     info = await message.reply_text(full_info)
     await asyncio.sleep(60)
     await info.delete()
@@ -113,8 +113,7 @@ async def send_system_info(client, message):
 async def set_commands(client, message):
     commands = [BotCommand(cmd, desc) for cmd, desc in Bot_cmds.items()]
     await client.set_bot_commands(commands)
-    bot_set = await message.reply("ʙᴏᴛ ᴄᴏᴍᴍᴀɴᴅs ᴜᴘᴅᴀᴛᴇᴅ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ✅ ")
+    bot_set = await message.reply("বট কমান্ড সফলভাবে আপডেট হয়েছে ✅ ")
     await asyncio.sleep(119)  
     await bot_set.delete()
     await message.delete()
-

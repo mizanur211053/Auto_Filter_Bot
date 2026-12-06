@@ -24,29 +24,29 @@ async def handle_verification_menu(client, query):
     grp_id = query.data.split("#")[-1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     settings = await get_settings(int(grp_id))
     is_verified = settings.get('is_verify', IS_VERIFY)
-    verified_str = "ᴏɴ" if is_verified else "ᴏꜰꜰ"
+    verified_str = "চালু" if is_verified else "বন্ধ"
 
     btn = [[
-        InlineKeyboardButton('ᴛᴜʀɴ ᴏꜰꜰ' if is_verified else 'ᴛᴜʀɴ ᴏɴ', callback_data=f'toggleverify#is_verify#{is_verified}#{grp_id}'),
+        InlineKeyboardButton('বন্ধ করুন' if is_verified else 'চালু করুন', callback_data=f'toggleverify#is_verify#{is_verified}#{grp_id}'),
     ],[
-        InlineKeyboardButton('ꜱʜᴏʀᴛɴᴇʀ', callback_data=f'changeshortner#{grp_id}'),
+        InlineKeyboardButton('শর্টনার', callback_data=f'changeshortner#{grp_id}'),
     ],[
-        InlineKeyboardButton('ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ɢᴀᴘ', callback_data=f'changetime#{grp_id}'),
+        InlineKeyboardButton('যাচাইকরণের ব্যবধান', callback_data=f'changetime#{grp_id}'),
     ],[
-        InlineKeyboardButton('ᴛᴜᴛᴏʀɪᴀʟ', callback_data=f'changetutorial#{grp_id}')
+        InlineKeyboardButton('টিউটোরিয়াল', callback_data=f'changetutorial#{grp_id}')
     ],[
-        InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'grp_pm#{grp_id}')
+        InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'grp_pm#{grp_id}')
     ]]
 
     text = (
-        "<b>ᴀᴅᴠᴀɴᴄᴇ ꜱᴇᴛᴛɪɴɢꜱ ᴍᴏᴅᴇ 📳\n\n"
-        "ʏᴏᴜ ᴄᴀɴ ᴄᴜꜱᴛᴏᴍɪᴢᴇᴅ ꜱʜᴏʀᴛɴᴇʀ ᴠᴀʟᴜᴇꜱ ᴀɴᴅ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ɢᴀᴘ ꜰʀᴏᴍ ʜᴇʀᴇ ✅\n"
-        "ᴄʜᴏᴏꜱᴇ ꜰʀᴏᴍ ʙᴇʟᴏᴡ 👇\n\n"
-        f"✅ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ꜱᴛᴀᴛᴜꜱ : {verified_str}</b>"
+        "<b>অ্যাডভান্সড সেটিংস মোড 📳\n\n"
+        "এখান থেকে আপনি শর্টনারের মান এবং যাচাইকরণের ব্যবধান কাস্টমাইজ করতে পারবেন ✅\n"
+        "নিচে থেকে বেছে নিন 👇\n\n"
+        f"✅ যাচাইকরণের অবস্থা : {verified_str}</b>"
     )
 
     try:
@@ -62,24 +62,24 @@ async def handle_log_channel_menu(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     settings = await get_settings(int(grp_id))
     log_channel_id = settings.get('log')
-    log_display = f"<code>{log_channel_id}</code>" if log_channel_id else "ɴᴏᴛ ꜱᴇᴛ"
+    log_display = f"<code>{log_channel_id}</code>" if log_channel_id else "সেট করা হয়নি"
 
     btn = [[
-        InlineKeyboardButton('ᴄʜᴀɴɢᴇ ʟᴏɢ', callback_data=f'changelog#{grp_id}'),
-        InlineKeyboardButton('ʀᴇᴍᴏᴠᴇ ʟᴏɢ', callback_data=f'removelog#{grp_id}', style=enums.ButtonStyle.DANGER),
+        InlineKeyboardButton('লগ পরিবর্তন করুন', callback_data=f'changelog#{grp_id}'),
+        InlineKeyboardButton('লগ সরান', callback_data=f'removelog#{grp_id}', style=enums.ButtonStyle.DANGER),
     ],[
-        InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'grp_pm#{grp_id}')
+        InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'grp_pm#{grp_id}')
     ]]
 
     text = (
-        "<b>ᴀᴅᴠᴀɴᴄᴇ ꜱᴇᴛᴛɪɴɢꜱ ᴍᴏᴅᴇ 📳\n\n"
-        "ʏᴏᴜ ᴄᴀɴ ᴄᴜꜱᴛᴏᴍɪᴢᴇᴅ ʟᴏɢ ᴄʜᴀɴɴᴇʟ ᴠᴀʟᴜᴇ ꜰʀᴏᴍ ʜᴇʀᴇ ✅\n"
-        "ᴄʜᴏᴏꜱᴇ ꜰʀᴏᴍ ʙᴇʟᴏᴡ 👇\n\n"
-        f"📝 ʟᴏɢ ᴄʜᴀɴɴᴇʟ : {log_display}</b>"
+        "<b>অ্যাডভান্সড সেটিংস মোড 📳\n\n"
+        "এখান থেকে আপনি লগ চ্যানেলের মান কাস্টমাইজ করতে পারবেন ✅\n"
+        "নিচে থেকে বেছে নিন 👇\n\n"
+        f"📝 লগ চ্যানেল : {log_display}</b>"
     )
     try:
         await query.message.edit(text, reply_markup=InlineKeyboardMarkup(btn))
@@ -94,7 +94,7 @@ async def handle_forcesub_menu(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     settings = await get_settings(int(grp_id))
     fsub_list = settings.get('fsub_id')
@@ -103,20 +103,20 @@ async def handle_forcesub_menu(client, query):
     elif fsub_list:
          fsub_str = f"<code>{fsub_list}</code>"
     else:
-         fsub_str = "ɴᴏᴛ ꜱᴇᴛ"
+         fsub_str = "সেট করা হয়নি"
 
     btn = [[
-        InlineKeyboardButton('ꜱᴇᴛ ꜰꜱᴜʙ', callback_data=f'set_fsub_ui#{grp_id}'),
-        InlineKeyboardButton('ʀᴇᴍᴏᴠᴇ ꜰꜱᴜʙ', callback_data=f'remove_fsub_ui#{grp_id}', style=enums.ButtonStyle.DANGER),
+        InlineKeyboardButton('FSub সেট করুন', callback_data=f'set_fsub_ui#{grp_id}'),
+        InlineKeyboardButton('FSub সরান', callback_data=f'remove_fsub_ui#{grp_id}', style=enums.ButtonStyle.DANGER),
     ],[
-        InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'grp_pm#{grp_id}')
+        InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'grp_pm#{grp_id}')
     ]]
 
     text = (
-        "<b>ᴀᴅᴠᴀɴᴄᴇ ꜱᴇᴛᴛɪɴɢꜱ ᴍᴏᴅᴇ 📳\n\n"
-        "ʏᴏᴜ ᴄᴀɴ ᴄᴜꜱᴛᴏᴍɪᴢᴇᴅ ꜰꜱᴜʙ ᴄʜᴀɴɴᴇʟ ᴠᴀʟᴜᴇ ꜰʀᴏᴍ ʜᴇʀᴇ ✅\n"
-        "ᴄʜᴏᴏꜱᴇ ꜰʀᴏᴍ ʙᴇʟᴏᴡ 👇\n\n"
-        f"🚫 ꜰꜱᴜʙ ᴄʜᴀɴɴᴇʟ : \n{fsub_str}</b>"
+        "<b>অ্যাডভান্সড সেটিংস মোড 📳\n\n"
+        "এখান থেকে আপনি FSub চ্যানেলের মান কাস্টমাইজ করতে পারবেন ✅\n"
+        "নিচে থেকে বেছে নিন 👇\n\n"
+        f"🚫 FSub চ্যানেল : \n{fsub_str}</b>"
     )
     try:
         await query.message.edit(text, reply_markup=InlineKeyboardMarkup(btn))
@@ -131,24 +131,24 @@ async def handle_custom_caption_menu(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     settings = await get_settings(int(grp_id))
     caption = settings.get('caption', CUSTOM_FILE_CAPTION)
-    caption_text = f"<code>{caption}</code>" if caption else "ɴᴏᴛ ꜱᴇᴛ"
+    caption_text = f"<code>{caption}</code>" if caption else "সেট করা হয়নি"
 
     btn = [[
-        InlineKeyboardButton('ᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ', callback_data=f'changecaption#{grp_id}'),
-        InlineKeyboardButton('ʀᴇᴍᴏᴠᴇ ᴄᴀᴘᴛɪᴏɴ', callback_data=f'removecaption#{grp_id}', style=enums.ButtonStyle.DANGER)
+        InlineKeyboardButton('কাস্টম ক্যাপশন', callback_data=f'changecaption#{grp_id}'),
+        InlineKeyboardButton('ক্যাপশন সরান', callback_data=f'removecaption#{grp_id}', style=enums.ButtonStyle.DANGER)
     ],[
-        InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'grp_pm#{grp_id}')
+        InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'grp_pm#{grp_id}')
     ]]
 
     text = (
-        "<b>ᴀᴅᴠᴀɴᴄᴇ ꜱᴇᴛᴛɪɴɢꜱ ᴍᴏᴅᴇ 📳\n\n"
-        "ʏᴏᴜ ᴄᴀɴ ᴄᴜꜱᴛᴏᴍɪᴢᴇᴅ ᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ ᴠᴀʟᴜᴇꜱ ꜰʀᴏᴍ ʜᴇʀᴇ ✅\n"
-        "ᴄʜᴏᴏꜱᴇ ꜰʀᴏᴍ ʙᴇʟᴏᴡ 👇\n\n"
-        f"📂 ᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ : {caption_text}</b>"
+        "<b>অ্যাডভান্সড সেটিংস মোড 📳\n\n"
+        "এখান থেকে আপনি কাস্টম ক্যাপশনের মান কাস্টমাইজ করতে পারবেন ✅\n"
+        "নিচে থেকে বেছে নিন 👇\n\n"
+        f"📂 কাস্টম ক্যাপশন : {caption_text}</b>"
     )
     try:
         await query.message.edit(text, reply_markup=InlineKeyboardMarkup(btn))
@@ -163,9 +163,9 @@ async def remove_log(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     await delete_group_setting(int(grp_id), 'log')
-    await query.answer("ʟᴏɢ ᴄʜᴀɴɴᴇʟ ʀᴇᴍᴏᴠᴇᴅ!", show_alert=True)
+    await query.answer("লগ চ্যানেল সরানো হয়েছে!", show_alert=True)
     query.data = f'log_setgs#{grp_id}'
     await handle_log_channel_menu(client, query)
 
@@ -174,16 +174,16 @@ async def set_fsub_ui(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     await query.answer()
 
-    m = await query.message.reply("<b>ꜱᴇɴᴅ ᴄʜᴀɴɴᴇʟ ɪᴅ ᴛᴏ ꜱᴇᴛ ᴀꜱ ꜰꜱᴜʙ ᴄʜᴀɴɴᴇʟ (ᴇx: -100xxxxxxx) ᴏʀ <code>/cancel</code></b>")
+    m = await query.message.reply("<b>FSub চ্যানেল হিসেবে সেট করতে চ্যানেল আইডি পাঠান (উদাহরণ: -100xxxxxxx) অথবা <code>/cancel</code></b>")
 
     try:
         msg = await client.listen(chat_id=query.message.chat.id, user_id=user_id)
         if not msg.text:
             await m.delete()
-            await query.message.reply("<b>⚠️ ᴇʀʀᴏʀ: ᴘʟᴇᴀꜱᴇ ꜱᴇɴᴅ ᴛᴇxᴛ ᴏɴʟʏ.</b>")
+            await query.message.reply("<b>⚠️ ত্রুটি: অনুগ্রহ করে শুধু লেখা পাঠান।</b>")
             return
         if msg.text == "/cancel":
             await m.delete()
@@ -194,18 +194,18 @@ async def set_fsub_ui(client, query):
             channel_id = int(msg.text)
         except ValueError:
              await m.delete()
-             await query.message.reply('<b>ᴍᴀᴋᴇ ꜱᴜʀᴇ ᴛʜᴇ ɪᴅ ɪꜱ ᴀɴ ɪɴᴛᴇɢᴇʀ.</b>')
+             await query.message.reply('<b>নিশ্চিত করুন আইডিটি একটি পূর্ণসংখ্যা।</b>')
              return
 
         try:
             chat = await client.get_chat(channel_id)
         except Exception:
             await m.delete()
-            return await query.message.reply(f"<b><code>{channel_id}</code> ɪꜱ ɪɴᴠᴀʟɪᴅ. ᴍᴀᴋᴇ ꜱᴜʀᴇ ʙᴏᴛ ɪꜱ ᴀᴅᴍɪɴ ɪɴ ᴛʜᴀᴛ ᴄʜᴀɴɴᴇʟ</b>")
+            return await query.message.reply(f"<b><code>{channel_id}</code> বৈধ নয়। নিশ্চিত করুন বটটি সেই চ্যানেলে অ্যাডমিন আছে</b>")
 
         if chat.type != enums.ChatType.CHANNEL:
             await m.delete()
-            return await query.message.reply(f"<b><code>{channel_id}</code> ᴛʜɪꜱ ɪꜱ ɴᴏᴛ ᴄʜᴀɴɴᴇʟ.</b>")
+            return await query.message.reply(f"<b><code>{channel_id}</code> এটি কোনো চ্যানেল নয়।</b>")
 
         settings = await get_settings(int(grp_id))
         current_fsub = settings.get('fsub_id', [])
@@ -221,26 +221,26 @@ async def set_fsub_ui(client, query):
         await m.delete()
         await msg.delete()
 
-        btn = [[InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'fsub_setgs#{grp_id}')]]
+        btn = [[InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'fsub_setgs#{grp_id}')]]
         try:
-            await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ꜱᴇᴛ ꜰᴏʀᴄᴇ ꜱᴜʙ ᴄʜᴀɴɴᴇʟ ꜰᴏʀ ɢʀᴏᴜᴘ\n\nᴄʜᴀɴɴᴇʟ ɴᴀᴍᴇ - {chat.title}\nɪᴅ - <code>{channel_id}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+            await query.message.edit(f"<b>গ্রুপের জন্য ফোর্স সাব চ্যানেল সফলভাবে সেট করা হয়েছে\n\nচ্যানেলের নাম - {chat.title}\nআইডি - <code>{channel_id}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
         except FloodWait as fw:
             await asyncio.sleep(fw.value)
-            await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ꜱᴇᴛ ꜰᴏʀᴄᴇ ꜱᴜʙ ᴄʜᴀɴɴᴇʟ ꜰᴏʀ ɢʀᴏᴜᴘ\n\nᴄʜᴀɴɴᴇʟ ɴᴀᴍᴇ - {chat.title}\nɪᴅ - <code>{channel_id}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+            await query.message.edit(f"<b>গ্রুপের জন্য ফোর্স সাব চ্যানেল সফলভাবে সেট করা হয়েছে\n\nচ্যানেলের নাম - {chat.title}\nআইডি - <code>{channel_id}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
         except MessageNotModified:
             pass
     except Exception as e:
         logger.error(e)
-        await query.message.reply(f"ᴇʀʀᴏʀ: {e}")
+        await query.message.reply(f"ত্রুটি: {e}")
 
 @Client.on_callback_query(filters.regex(r'^remove_fsub_ui'))
 async def remove_fsub_ui(client, query):
      _, grp_id = query.data.split("#")
      user_id = query.from_user.id if query.from_user else None
      if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
      await delete_group_setting(int(grp_id), 'fsub_id')
-     await query.answer("ꜰᴏʀᴄᴇ ꜱᴜʙ ʀᴇᴍᴏᴠᴇᴅ!", show_alert=True)
+     await query.answer("ফোর্স সাব সরানো হয়েছে!", show_alert=True)
      query.data = f'fsub_setgs#{grp_id}'
      await handle_forcesub_menu(client, query)
 
@@ -249,26 +249,26 @@ async def change_log(client, query):
     grp_id = query.data.split("#")[1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     await query.answer()
     chat = await client.get_chat(int(grp_id))
     invite_link = await get_invite_link(client, grp_id)
     settings = await get_settings(int(grp_id))
     log_channel_id = settings.get('log')
-    log_display = f"<code>{log_channel_id}</code>" if log_channel_id else "ɴᴏᴛ ꜱᴇᴛ"
+    log_display = f"<code>{log_channel_id}</code>" if log_channel_id else "সেট করা হয়নি"
     try:
-        await query.message.edit(f'<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ ʟᴏɢ ᴄʜᴀɴɴᴇʟ.\n\nʟᴏɢ ᴄʜᴀɴɴᴇʟ: {log_display}.</b>')
+        await query.message.edit(f'<b>📌 লগ চ্যানেলের বিবরণ।\n\nলগ চ্যানেল: {log_display}.</b>')
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f'<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ ʟᴏɢ ᴄʜᴀɴɴᴇʟ.\n\nʟᴏɢ ᴄʜᴀɴɴᴇʟ: {log_display}.</b>')
+        await query.message.edit(f'<b>📌 লগ চ্যানেলের বিবরণ।\n\nলগ চ্যানেল: {log_display}.</b>')
     except MessageNotModified:
         pass
 
-    m = await query.message.reply("<b>ꜱᴇɴᴅ ɴᴇᴡ ʟᴏɢ ᴄʜᴀɴɴᴇʟ ɪᴅ ( ᴇxᴀᴍᴘʟᴇ: -100123569303) ᴏʀ ᴜꜱᴇ <code>/cancel</code> ᴛᴏ ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴘʀᴏᴄᴇꜱꜱ</b>")
+    m = await query.message.reply("<b>নতুন লগ চ্যানেল আইডি পাঠান (উদাহরণ: -100123569303) অথবা প্রক্রিয়াটি বাতিল করতে <code>/cancel</code> ব্যবহার করুন</b>")
     while True:
         log_msg = await client.listen(chat_id=query.message.chat.id, user_id=user_id)
         if not log_msg.text:
-            await query.message.reply("<b>⚠️ ᴛᴇxᴛ ᴏɴʟʏ! ᴘʟᴇᴀꜱᴇ ꜱᴇɴᴅ ᴀ ᴄʜᴀɴɴᴇʟ ɪᴅ.</b>")
+            await query.message.reply("<b>⚠️ শুধু লেখা! অনুগ্রহ করে একটি চ্যানেল আইডি পাঠান।</b>")
             continue
         if log_msg.text == "/cancel":
             await m.delete()
@@ -279,9 +279,9 @@ async def change_log(client, query):
                 int(log_msg.text)
                 break
             except ValueError:
-                await query.message.reply("<b>ɪɴᴠᴀʟɪᴅ ᴄʜᴀɴɴᴇʟ ɪᴅ! ᴍᴜꜱᴛ ʙᴇ ᴀ ɴᴜᴍʙᴇʀ ꜱᴛᴀʀᴛɪɴɢ ᴡɪᴛʜ -100 (ᴇxᴀᴍᴘʟᴇ: -100123456789)</b>")
+                await query.message.reply("<b>অবৈধ চ্যানেল আইডি! -100 দিয়ে শুরু হওয়া একটি সংখ্যা হতে হবে (উদাহরণ: -100123456789)</b>")
         else:
-            await query.message.reply("<b>ɪɴᴠᴀʟɪᴅ ᴄʜᴀɴɴᴇʟ ɪᴅ! ᴍᴜꜱᴛ ʙᴇ ᴀ ɴᴜᴍʙᴇʀ ꜱᴛᴀʀᴛɪɴɢ ᴡɪᴛʜ -100 (ᴇxᴀᴍᴘʟᴇ: -100123456789)</b>")
+            await query.message.reply("<b>অবৈধ চ্যানেল আইডি! -100 দিয়ে শুরু হওয়া একটি সংখ্যা হতে হবে (উদাহরণ: -100123456789)</b>")
     try:
         await m.delete()
         await log_msg.delete()
@@ -289,17 +289,17 @@ async def change_log(client, query):
         pass
     await save_group_settings(int(grp_id), 'log', int(log_msg.text))
     try: 
-        await client.send_message(LOG_CHANNEL, f"#Set_Log_Channel\n\nɢʀᴏᴜᴘ ɴᴀᴍᴇ : {chat.title}\n\nɢʀᴏᴜᴘ ɪᴅ: {grp_id}\nɪɴᴠɪᴛᴇ ʟɪɴᴋ : {invite_link}\n\nᴜᴘᴅᴀᴛᴇᴅ ʙʏ : {query.from_user.username or query.from_user.mention}")
+        await client.send_message(LOG_CHANNEL, f"#Set_Log_Channel\n\nগ্রুপের নাম : {chat.title}\n\nগ্রুপ আইডি: {grp_id}\nআমন্ত্রণ লিংক : {invite_link}\n\nআপডেট করেছেন : {query.from_user.username or query.from_user.mention}")
     except Exception as e:
         logger.error(e)
     btn = [
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'log_setgs#{grp_id}')]
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'log_setgs#{grp_id}')]
     ]
     try:
-        await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ʟᴏɢ ᴄʜᴀɴɴᴇʟ ᴠᴀʟᴜᴇ ✅\nʟᴏɢ ᴄʜᴀɴɴᴇʟ: <code>{log_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>লগ চ্যানেলের মান সফলভাবে আপডেট করা হয়েছে ✅\nলগ চ্যানেল: <code>{log_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ʟᴏɢ ᴄʜᴀɴɴᴇʟ ᴠᴀʟᴜᴇ ✅\nʟᴏɢ ᴄʜᴀɴɴᴇʟ: <code>{log_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>লগ চ্যানেলের মান সফলভাবে আপডেট করা হয়েছে ✅\nলগ চ্যানেল: <code>{log_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -308,9 +308,9 @@ async def remove_caption(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     await delete_group_setting(int(grp_id), 'caption')
-    await query.answer("ᴄᴀᴘᴛɪᴏɴ ʀᴇᴍᴏᴠᴇᴅ!", show_alert=True)
+    await query.answer("ক্যাপশন সরানো হয়েছে!", show_alert=True)
     query.data = f'caption_setgs#{grp_id}'
     await handle_custom_caption_menu(client, query)
 
@@ -319,28 +319,28 @@ async def change_caption(client, query):
     grp_id = query.data.split("#")[1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     await query.answer()
     chat = await client.get_chat(int(grp_id))
     invite_link = await get_invite_link(client, grp_id)
     title = chat.title
     settings = await get_settings(int(grp_id))
     current_caption = settings.get('caption')
-    caption_text = f"<code>{current_caption}</code>" if current_caption else "ɴᴏᴛ ꜱᴇᴛ"
+    caption_text = f"<code>{current_caption}</code>" if current_caption else "সেট করা হয়নি"
 
     try:
-        await query.message.edit(f'<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ ᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ.\n\nᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ: {caption_text}.</b>')
+        await query.message.edit(f'<b>📌 কাস্টম ক্যাপশনের বিবরণ।\n\nকাস্টম ক্যাপশন: {caption_text}.</b>')
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f'<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ ᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ.\n\nᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ: {caption_text}.</b>')
+        await query.message.edit(f'<b>📌 কাস্টম ক্যাপশনের বিবরণ।\n\nকাস্টম ক্যাপশন: {caption_text}.</b>')
     except MessageNotModified:
         pass
 
-    m = await query.message.reply("<b>ꜱᴇɴᴅ ɴᴇᴡ ᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ\n\nᴄᴀᴘᴛɪᴏɴ ꜰᴏʀᴍᴀᴛ:\nꜰɪʟᴇ ɴᴀᴍᴇ -<code>{file_name}</code>\nꜰɪʟᴇ ᴄᴀᴘᴛɪᴏɴ - <code>{file_caption}</code>\n<code>ꜰɪʟᴇ ꜱɪᴢᴇ - {file_size}</code>\n\nᴏʀ ᴜꜱᴇ <code>/cancel</code> ᴛᴏ ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴘʀᴏᴄᴇꜱꜱ</b>")
+    m = await query.message.reply("<b>নতুন কাস্টম ক্যাপশন পাঠান\n\nক্যাপশনের ফরম্যাট:\nফাইলের নাম -<code>{file_name}</code>\nফাইলের ক্যাপশন - <code>{file_caption}</code>\n<code>ফাইলের আকার - {file_size}</code>\n\nঅথবা প্রক্রিয়াটি বাতিল করতে <code>/cancel</code> ব্যবহার করুন</b>")
     caption_msg = await client.listen(chat_id=query.message.chat.id, user_id=user_id)
     if not caption_msg.text:
         await m.delete()
-        await query.message.reply("<b>⚠️ ᴛᴇxᴛ ᴏɴʟʏ! ᴘʟᴇᴀꜱᴇ ꜱᴇɴᴅ ᴀ ᴛᴇxᴛ ᴍᴇꜱꜱᴀɢᴇ.</b>")
+        await query.message.reply("<b>⚠️ শুধু লেখা! অনুগ্রহ করে একটি লেখা বার্তা পাঠান।</b>")
         return
     if caption_msg.text == "/cancel":
         await m.delete()
@@ -350,17 +350,17 @@ async def change_caption(client, query):
     await caption_msg.delete()
     await save_group_settings(int(grp_id), 'caption', caption_msg.text)
     try: 
-        await client.send_message(LOG_CHANNEL, f"#Set_Caption\n\nɢʀᴏᴜᴘ ɴᴀᴍᴇ : {title}\n\nɢʀᴏᴜᴘ ɪᴅ: {grp_id}\nɪɴᴠɪᴛᴇ ʟɪɴᴋ : {invite_link}\n\nᴜᴘᴅᴀᴛᴇᴅ ʙʏ : {query.from_user.username or query.from_user.mention}")
+        await client.send_message(LOG_CHANNEL, f"#Set_Caption\n\nগ্রুপের নাম : {title}\n\nগ্রুপ আইডি: {grp_id}\nআমন্ত্রণ লিংক : {invite_link}\n\nআপডেট করেছেন : {query.from_user.username or query.from_user.mention}")
     except Exception as e:
         logger.error(e)
     btn = [
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'caption_setgs#{grp_id}')]
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'caption_setgs#{grp_id}')]
     ]
     try:
-        await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ ᴠᴀʟᴜᴇꜱ ✅\n\nᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ: <code>{caption_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>কাস্টম ক্যাপশনের মান সফলভাবে আপডেট করা হয়েছে ✅\n\nকাস্টম ক্যাপশন: <code>{caption_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ ᴠᴀʟᴜᴇꜱ ✅\n\nᴄᴜꜱᴛᴏᴍ ᴄᴀᴘᴛɪᴏɴ: <code>{caption_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>কাস্টম ক্যাপশনের মান সফলভাবে আপডেট করা হয়েছে ✅\n\nকাস্টম ক্যাপশন: <code>{caption_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -369,10 +369,10 @@ async def toggle_verify(client, query):
     _, set_type, status, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     new_status = not (status == "True")
     await save_group_settings(int(grp_id), set_type, new_status)
-    await query.answer("ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ꜱᴛᴀᴛᴜꜱ ᴄʜᴀɴɢᴇᴅ ✅")
+    await query.answer("যাচাইকরণের অবস্থা পরিবর্তন করা হয়েছে ✅")
 
     # Reload verification settings menu
     await handle_verification_menu(client, query)
@@ -382,18 +382,18 @@ async def change_shortener(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     btn = [
-        [InlineKeyboardButton('ꜱʜᴏʀᴛɴᴇʀ 1', callback_data=f'shortner_menu#1#{grp_id}')],
-        [InlineKeyboardButton('ꜱʜᴏʀᴛɴᴇʀ 2', callback_data=f'shortner_menu#2#{grp_id}')],
-        [InlineKeyboardButton('ꜱʜᴏʀᴛɴᴇʀ 3', callback_data=f'shortner_menu#3#{grp_id}')],
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'verification_setgs#{grp_id}')]
+        [InlineKeyboardButton('শর্টনার 1', callback_data=f'shortner_menu#1#{grp_id}')],
+        [InlineKeyboardButton('শর্টনার 2', callback_data=f'shortner_menu#2#{grp_id}')],
+        [InlineKeyboardButton('শর্টনার 3', callback_data=f'shortner_menu#3#{grp_id}')],
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'verification_setgs#{grp_id}')]
     ]
     try:
-        await query.message.edit("<b>ᴄʜᴏᴏꜱᴇ ꜱʜᴏʀᴛɴᴇʀ ᴛᴏ ᴍᴀɴᴀɢᴇ:</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit("<b>পরিচালনার জন্য শর্টনার বেছে নিন:</b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit("<b>ᴄʜᴏᴏꜱᴇ ꜱʜᴏʀᴛɴᴇʀ ᴛᴏ ᴍᴀɴᴀɢᴇ:</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit("<b>পরিচালনার জন্য শর্টনার বেছে নিন:</b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -402,21 +402,21 @@ async def shortener_menu_handler(client, query):
     _, num, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     settings = await get_settings(int(grp_id))
     suffix = "" if num == "1" else f"_{'two' if num == '2' else 'three'}"
     current_url = settings.get(f'shortner{suffix}')
     current_api = settings.get(f'api{suffix}')
 
-    text = f"<b>ꜱʜᴏʀᴛᴇɴᴇʀ {num} ꜱᴇᴛᴛɪɴɢꜱ:</b>\n\n🌐 ᴅᴏᴍᴀɪɴ: {current_url or 'ɴᴏᴛ ꜱᴇᴛ'}\n🔗 ᴀᴘɪ: {current_api or 'ɴᴏᴛ ꜱᴇᴛ'}"
+    text = f"<b>শর্টনার {num} সেটিংস:</b>\n\n🌐 ডোমেইন: {current_url or 'সেট করা হয়নি'}\n🔗 API: {current_api or 'সেট করা হয়নি'}"
 
-    set_text = "ꜱᴇᴛ"
+    set_text = "সেট করুন"
 
     btn = [
         [InlineKeyboardButton(set_text, callback_data=f'set_verify{num}#{grp_id}')],
-        [InlineKeyboardButton('ʀᴇᴍᴏᴠᴇ', callback_data=f'rm_verify{num}#{grp_id}')],
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'changeshortner#{grp_id}')]
+        [InlineKeyboardButton('সরান', callback_data=f'rm_verify{num}#{grp_id}')],
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'changeshortner#{grp_id}')]
     ]
     try:
         await query.message.edit(text, reply_markup=InlineKeyboardMarkup(btn))
@@ -432,11 +432,11 @@ async def remove_shortener(client, query):
     grp_id = query.data.split("#")[1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     suffix = "" if shortner_num == "1" else f"_{'two' if shortner_num == '2' else 'three'}"
     await delete_group_setting(int(grp_id), f'shortner{suffix}')
     await delete_group_setting(int(grp_id), f'api{suffix}')
-    await query.answer(f"ꜱʜᴏʀᴛᴇɴᴇʀ {shortner_num} ʀᴇᴍᴏᴠᴇᴅ!", show_alert=True)
+    await query.answer(f"শর্টনার {shortner_num} সরানো হয়েছে!", show_alert=True)
     query.data = f'shortner_menu#{shortner_num}#{grp_id}'
     await shortener_menu_handler(client, query)
 
@@ -446,45 +446,45 @@ async def set_shortener(client, query):
     grp_id = query.data.split("#")[1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     await query.answer()
     settings = await get_settings(int(grp_id))
     suffix = "" if shortner_num == "1" else f"_{'two' if shortner_num == '2' else 'three'}"
-    current_url = settings.get(f'shortner{suffix}', "ʏᴏᴜ ᴅɪᴅɴ'ᴛ ꜱᴇᴛ ᴀɴᴅ ᴠᴀʟᴜᴇ ꜱᴏ ᴜꜱɪɴɢ ᴅᴇꜰᴀᴜʟᴛ ᴠᴀʟᴜᴇꜱ")
-    current_api = settings.get(f'api{suffix}', "ʏᴏᴜ ᴅɪᴅɴ'ᴛ ꜱᴇᴛ ᴀɴᴅ ᴠᴀʟᴜᴇ ꜱᴏ ᴜꜱɪɴɢ ᴅᴇꜰᴀᴜʟᴛ ᴠᴀʟᴜᴇꜱ")
+    current_url = settings.get(f'shortner{suffix}', "আপনি কোনো মান সেট করেননি, তাই ডিফল্ট মান ব্যবহার করা হচ্ছে")
+    current_api = settings.get(f'api{suffix}', "আপনি কোনো মান সেট করেননি, তাই ডিফল্ট মান ব্যবহার করা হচ্ছে")
 
     # Set query.data for back handling
     query.data = f'shortner_menu#{shortner_num}#{grp_id}'
 
     try:
-        await query.message.edit(f"<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ ꜱʜᴏʀᴛɴᴇʀ {shortner_num}:\n🌐 ᴡᴇʙꜱɪᴛᴇ: <code>{current_url}</code>\n🔗 ᴀᴘɪ: <code>{current_api}</code></b>")
+        await query.message.edit(f"<b>📌 শর্টনার {shortner_num}-এর বিবরণ:\n🌐 ওয়েবসাইট: <code>{current_url}</code>\n🔗 API: <code>{current_api}</code></b>")
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ ꜱʜᴏʀᴛɴᴇʀ {shortner_num}:\n🌐 ᴡᴇʙꜱɪᴛᴇ: <code>{current_url}</code>\n🔗 ᴀᴘɪ: <code>{current_api}</code></b>")
+        await query.message.edit(f"<b>📌 শর্টনার {shortner_num}-এর বিবরণ:\n🌐 ওয়েবসাইট: <code>{current_url}</code>\n🔗 API: <code>{current_api}</code></b>")
     except MessageNotModified:
         pass
 
-    m = await query.message.reply("<b>ꜱᴇɴᴅ ɴᴇᴡ ꜱʜᴏʀᴛɴᴇʀ ᴡᴇʙꜱɪᴛᴇ (http:// ʏᴀ https:// ꜱᴇ ꜱᴛᴀʀᴛ ʜᴏɴᴀ ᴄʜᴀʜɪᴇ) ᴏʀ ᴜꜱᴇ <code>/cancel</code> ᴛᴏ ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴘʀᴏᴄᴇꜱꜱ</b>")
+    m = await query.message.reply("<b>নতুন শর্টনার ওয়েবসাইট পাঠান (http:// অথবা https:// দিয়ে শুরু হতে হবে) অথবা প্রক্রিয়াটি বাতিল করতে <code>/cancel</code> ব্যবহার করুন</b>")
     while True:
         url_msg = await client.listen(chat_id=query.message.chat.id, user_id=user_id)
         if not url_msg.text:
-            await query.message.reply("<b>⚠️ ᴛᴇxᴛ ᴏɴʟʏ! ᴘʟᴇᴀꜱᴇ ꜱᴇɴᴅ ᴀ ᴜʀʟ.</b>")
+            await query.message.reply("<b>⚠️ শুধু লেখা! অনুগ্রহ করে একটি URL পাঠান।</b>")
             continue
         if url_msg.text == "/cancel":
             await m.delete()
             await shortener_menu_handler(client, query)
             return
         if not (url_msg.text.startswith("http://") or url_msg.text.startswith("https://")):
-            await query.message.reply("<b>⚠️ ɪɴᴠᴀʟɪᴅ ᴜʀʟ! http:// ʏᴀ https:// ꜱᴇ ꜱᴛᴀʀᴛ ᴋᴀʀᴏ.</b>")
+            await query.message.reply("<b>⚠️ অবৈধ URL! http:// অথবা https:// দিয়ে শুরু করুন।</b>")
             continue
         break
     await m.delete()
     await url_msg.delete()
-    n = await query.message.reply("<b>ɴᴏᴡ ꜱᴇɴᴅ ꜱʜᴏʀᴛɴᴇʀ ᴀᴘɪ ᴏʀ ᴜꜱᴇ <code>/cancel</code> ᴛᴏ ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴘʀᴏᴄᴇꜱꜱ</b>")
+    n = await query.message.reply("<b>এখন শর্টনার API পাঠান অথবা প্রক্রিয়াটি বাতিল করতে <code>/cancel</code> ব্যবহার করুন</b>")
     while True:
         key_msg = await client.listen(chat_id=query.message.chat.id, user_id=user_id)
         if not key_msg.text:
-            await query.message.reply("<b>⚠️ ᴛᴇxᴛ ᴏɴʟʏ! ᴘʟᴇᴀꜱᴇ ꜱᴇɴᴅ ᴀɴ ᴀᴘɪ ᴋᴇʏ.</b>")
+            await query.message.reply("<b>⚠️ শুধু লেখা! অনুগ্রহ করে একটি API কী পাঠান।</b>")
             continue
         if key_msg.text == "/cancel":
             await n.delete()
@@ -496,20 +496,20 @@ async def set_shortener(client, query):
     await save_group_settings(int(grp_id), f'shortner{suffix}', url_msg.text)
     await save_group_settings(int(grp_id), f'api{suffix}', key_msg.text)
     invite_link = await get_invite_link(client, grp_id)
-    log_message = f"#New_Shortner_Set\n\n ꜱʜᴏʀᴛɴᴇʀ ɴᴏ - {shortner_num}\nɢʀᴏᴜᴘ ʟɪɴᴋ - `{invite_link}`\n\nɢʀᴏᴜᴘ ɪᴅ : `{grp_id}`\nᴀᴅᴅᴇᴅ ʙʏ - `{user_id}`\nꜱʜᴏʀᴛɴᴇʀ ꜱɪᴛᴇ - {url_msg.text}\nꜱʜᴏʀᴛɴᴇʀ ᴀᴘɪ - `{key_msg.text}`"
+    log_message = f"#New_Shortner_Set\n\n শর্টনার নম্বর - {shortner_num}\nগ্রুপ লিংক - `{invite_link}`\n\nগ্রুপ আইডি : `{grp_id}`\nযোগ করেছেন - `{user_id}`\nশর্টনার সাইট - {url_msg.text}\nশর্টনার API - `{key_msg.text}`"
     try: 
         await client.send_message(LOG_CHANNEL, log_message, link_preview_options=LinkPreviewOptions(is_disabled=True))
     except Exception as e:
         logger.error(e)
 
     btn = [
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'shortner_menu#{shortner_num}#{grp_id}')]
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'shortner_menu#{shortner_num}#{grp_id}')]
     ]
     try:
-        await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ꜱʜᴏʀᴛɴᴇʀ {shortner_num} ᴠᴀʟᴜᴇꜱ ✅\n\nᴡᴇʙꜱɪᴛᴇ: <code>{url_msg.text}</code>\nᴀᴘɪ: <code>{key_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>শর্টনার {shortner_num}-এর মান সফলভাবে আপডেট করা হয়েছে ✅\n\nওয়েবসাইট: <code>{url_msg.text}</code>\nAPI: <code>{key_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ꜱʜᴏʀᴛɴᴇʀ {shortner_num} ᴠᴀʟᴜᴇꜱ ✅\n\nᴡᴇʙꜱɪᴛᴇ: <code>{url_msg.text}</code>\nᴀᴘɪ: <code>{key_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>শর্টনার {shortner_num}-এর মান সফলভাবে আপডেট করা হয়েছে ✅\n\nওয়েবসাইট: <code>{url_msg.text}</code>\nAPI: <code>{key_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -518,17 +518,17 @@ async def change_time(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     btn = [
-        [InlineKeyboardButton('ᴛɪᴍᴇ 1', callback_data=f'time_menu#1#{grp_id}')],
-        [InlineKeyboardButton('ᴛɪᴍᴇ 2', callback_data=f'time_menu#2#{grp_id}')],
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'verification_setgs#{grp_id}')]
+        [InlineKeyboardButton('সময় 1', callback_data=f'time_menu#1#{grp_id}')],
+        [InlineKeyboardButton('সময় 2', callback_data=f'time_menu#2#{grp_id}')],
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'verification_setgs#{grp_id}')]
     ]
     try:
-        await query.message.edit("<b>ᴄʜᴏᴏꜱᴇ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ ᴛᴏ ᴍᴀɴᴀɢᴇ:</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit("<b>পরিচালনার জন্য যাচাইকরণের সময় বেছে নিন:</b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit("<b>ᴄʜᴏᴏꜱᴇ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ ᴛᴏ ᴍᴀɴᴀɢᴇ:</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit("<b>পরিচালনার জন্য যাচাইকরণের সময় বেছে নিন:</b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -537,7 +537,7 @@ async def time_menu_handler(client, query):
     _, num, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     settings = await get_settings(int(grp_id))
     # Mapping: 1->verify_time (old 2nd), 2->third_verify_time (old 3rd)
@@ -546,21 +546,21 @@ async def time_menu_handler(client, query):
     elif num == "2":
         key = "third_verify_time"
     else:
-        return await query.answer("Invalid Time Selection")
+        return await query.answer("অবৈধ সময় নির্বাচন")
 
     val = settings.get(key)
-    set_text = "ꜱᴇᴛ"
+    set_text = "সেট করুন"
 
     btn = [
         [InlineKeyboardButton(set_text, callback_data=f'set_time{num}#{grp_id}')],
-        [InlineKeyboardButton('ʀᴇᴍᴏᴠᴇ', callback_data=f'rm_time{num}#{grp_id}')],
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'changetime#{grp_id}')]
+        [InlineKeyboardButton('সরান', callback_data=f'rm_time{num}#{grp_id}')],
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'changetime#{grp_id}')]
     ]
     try:
-        await query.message.edit(f"<b>⏰ ᴛɪᴍᴇ {num} ꜱᴇᴛᴛɪɴɢꜱ:</b>\n\n⏱️ ᴠᴀʟᴜᴇ: {val or 'ɴᴏᴛ ꜱᴇᴛ'}", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>⏰ সময় {num} সেটিংস:</b>\n\n⏱️ মান: {val or 'সেট করা হয়নি'}", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>⏰ ᴛɪᴍᴇ {num} ꜱᴇᴛᴛɪɴɢꜱ:</b>\n\n⏱️ ᴠᴀʟᴜᴇ: {val or 'ɴᴏᴛ ꜱᴇᴛ'}", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>⏰ সময় {num} সেটিংস:</b>\n\n⏱️ মান: {val or 'সেট করা হয়নি'}", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -570,17 +570,17 @@ async def remove_time(client, query):
     grp_id = query.data.split("#")[1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     if time_num == "1":
         key = "verify_time"
     elif time_num == "2":
         key = "third_verify_time"
     else:
-        return await query.answer("Invalid Time Selection")
+        return await query.answer("অবৈধ সময় নির্বাচন")
 
     await delete_group_setting(int(grp_id), key)
-    await query.answer(f"ᴛɪᴍᴇ {time_num} ʀᴇᴍᴏᴠᴇᴅ!", show_alert=True)
+    await query.answer(f"সময় {time_num} সরানো হয়েছে!", show_alert=True)
 
     query.data = f'time_menu#{time_num}#{grp_id}'
     await time_menu_handler(client, query)
@@ -591,7 +591,7 @@ async def set_time(client, query):
     grp_id = query.data.split("#")[1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     await query.answer()
 
     settings = await get_settings(int(grp_id))
@@ -600,24 +600,24 @@ async def set_time(client, query):
     elif time_num == "2":
         key = "third_verify_time"
     else:
-        return await query.answer("Invalid Time Selection")
+        return await query.answer("অবৈধ সময় নির্বাচন")
 
-    current_time = settings.get(key, 'ɴᴏᴛ ꜱᴇᴛ')
+    current_time = settings.get(key, 'সেট করা হয়নি')
     query.data = f'time_menu#{time_num}#{grp_id}'
 
     try:
-        await query.message.edit(f"<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ {time_num} ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ:\n\n⏱️ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ: {current_time}</b>")
+        await query.message.edit(f"<b>📌 {time_num} নম্বর যাচাইকরণের সময়ের বিবরণ:\n\n⏱️ যাচাইকরণের সময়: {current_time}</b>")
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ {time_num} ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ:\n\n⏱️ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ: {current_time}</b>")
+        await query.message.edit(f"<b>📌 {time_num} নম্বর যাচাইকরণের সময়ের বিবরণ:\n\n⏱️ যাচাইকরণের সময়: {current_time}</b>")
     except MessageNotModified:
         pass
 
-    m = await query.message.reply("<b>ꜱᴇɴᴅ ɴᴇᴡ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ (ɪɴ sᴇᴄᴏɴᴅs) ᴏʀ ᴜꜱᴇ <code>/cancel</code> ᴛᴏ ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴘʀᴏᴄᴇꜱꜱ.</b>")
+    m = await query.message.reply("<b>নতুন যাচাইকরণের সময় পাঠান (সেকেন্ডে) অথবা প্রক্রিয়াটি বাতিল করতে <code>/cancel</code> ব্যবহার করুন।</b>")
     while True:
         time_msg = await client.listen(chat_id=query.message.chat.id, user_id=user_id)
         if not time_msg.text:
-            await query.message.reply("<b>⚠️ ᴛᴇxᴛ ᴏɴʟʏ! ᴘʟᴇᴀꜱᴇ ꜱᴇɴᴅ ᴀ ɴᴜᴍʙᴇʀ.</b>")
+            await query.message.reply("<b>⚠️ শুধু লেখা! অনুগ্রহ করে একটি সংখ্যা পাঠান।</b>")
             continue
         if time_msg.text == "/cancel":
             await m.delete()
@@ -626,25 +626,25 @@ async def set_time(client, query):
         if time_msg.text.isdigit() and int(time_msg.text) > 0:
             break
         else:
-            await query.message.reply("<b>ɪɴᴠᴀʟɪᴅ ᴛɪᴍᴇ! ᴍᴜꜱᴛ ʙᴇ ᴀ ᴘᴏꜱɪᴛɪᴠᴇ ɴᴜᴍʙᴇʀ (ᴇxᴀᴍᴘʟᴇ: 60)</b>")
+            await query.message.reply("<b>অবৈধ সময়! একটি ধনাত্মক সংখ্যা হতে হবে (উদাহরণ: 60)</b>")
     await m.delete()
     await time_msg.delete()
     await save_group_settings(int(grp_id), key, int(time_msg.text))
     invite_link = await get_invite_link(client, grp_id)
-    log_message = f"#New_Time_Set\n\n ᴛɪᴍᴇ ɴᴏ - {time_num}\nɢʀᴏᴜᴘ ʟɪɴᴋ - `{invite_link}`\n\nɢʀᴏᴜᴘ ɪᴅ : `{grp_id}`\nᴀᴅᴅᴇᴅ ʙʏ - `{user_id}`\nᴛɪᴍᴇ - {time_msg.text}"
+    log_message = f"#New_Time_Set\n\n সময় নম্বর - {time_num}\nগ্রুপ লিংক - `{invite_link}`\n\nগ্রুপ আইডি : `{grp_id}`\nযোগ করেছেন - `{user_id}`\nসময় - {time_msg.text}"
     try:
         await client.send_message(LOG_CHANNEL, log_message, link_preview_options=LinkPreviewOptions(is_disabled=True))
     except Exception as e:
         logger.error(e)
 
     btn = [
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'time_menu#{time_num}#{grp_id}')]
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'time_menu#{time_num}#{grp_id}')]
     ]
     try:
-        await query.message.edit(f"<b>{time_num} ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ ᴜᴘᴅᴀᴛᴇ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ✅\n\nᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ: {time_msg.text}</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>{time_num} নম্বর যাচাইকরণের সময় সফলভাবে আপডেট করা হয়েছে ✅\n\nযাচাইকরণের সময়: {time_msg.text}</b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>{time_num} ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ ᴜᴘᴅᴀᴛᴇ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ✅\n\nᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ: {time_msg.text}</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>{time_num} নম্বর যাচাইকরণের সময় সফলভাবে আপডেট করা হয়েছে ✅\n\nযাচাইকরণের সময়: {time_msg.text}</b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -653,18 +653,18 @@ async def change_tutorial(client, query):
     _, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     btn = [
-        [InlineKeyboardButton('ᴛᴜᴛᴏʀɪᴀʟ 1', callback_data=f'tutorial_menu#1#{grp_id}')],
-        [InlineKeyboardButton('ᴛᴜᴛᴏʀɪᴀʟ 2', callback_data=f'tutorial_menu#2#{grp_id}')],
-        [InlineKeyboardButton('ᴛᴜᴛᴏʀɪᴀʟ 3', callback_data=f'tutorial_menu#3#{grp_id}')],
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'verification_setgs#{grp_id}')]
+        [InlineKeyboardButton('টিউটোরিয়াল 1', callback_data=f'tutorial_menu#1#{grp_id}')],
+        [InlineKeyboardButton('টিউটোরিয়াল 2', callback_data=f'tutorial_menu#2#{grp_id}')],
+        [InlineKeyboardButton('টিউটোরিয়াল 3', callback_data=f'tutorial_menu#3#{grp_id}')],
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'verification_setgs#{grp_id}')]
     ]
     try:
-        await query.message.edit("<b>ᴄʜᴏᴏꜱᴇ ᴛᴜᴛᴏʀɪᴀʟ ᴛᴏ ᴍᴀɴᴀɢᴇ:</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit("<b>পরিচালনার জন্য টিউটোরিয়াল বেছে নিন:</b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit("<b>ᴄʜᴏᴏꜱᴇ ᴛᴜᴛᴏʀɪᴀʟ ᴛᴏ ᴍᴀɴᴀɢᴇ:</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit("<b>পরিচালনার জন্য টিউটোরিয়াল বেছে নিন:</b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -673,23 +673,23 @@ async def tutorial_menu_handler(client, query):
     _, num, grp_id = query.data.split("#")
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     settings = await get_settings(int(grp_id))
     suffix = "" if num == "1" else f"_{'2' if num == '2' else '3'}"
     val = settings.get(f'tutorial{suffix}')
-    set_text = "ꜱᴇᴛ"
+    set_text = "সেট করুন"
 
     btn = [
         [InlineKeyboardButton(set_text, callback_data=f'set_tutorial{num}#{grp_id}')],
-        [InlineKeyboardButton('ʀᴇᴍᴏᴠᴇ', callback_data=f'rm_tutorial{num}#{grp_id}')],
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'changetutorial#{grp_id}')]
+        [InlineKeyboardButton('সরান', callback_data=f'rm_tutorial{num}#{grp_id}')],
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'changetutorial#{grp_id}')]
     ]
     try:
-        await query.message.edit(f"<b>📹 ᴛᴜᴛᴏʀɪᴀʟ {num} ꜱᴇᴛᴛɪɴɢꜱ:</b>\n\n🔗 ᴠᴀʟᴜᴇ: {val or 'ɴᴏᴛ ꜱᴇᴛ'}", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>📹 টিউটোরিয়াল {num} সেটিংস:</b>\n\n🔗 মান: {val or 'সেট করা হয়নি'}", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>📹 ᴛᴜᴛᴏʀɪᴀʟ {num} ꜱᴇᴛᴛɪɴɢꜱ:</b>\n\n🔗 ᴠᴀʟᴜᴇ: {val or 'ɴᴏᴛ ꜱᴇᴛ'}", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>📹 টিউটোরিয়াল {num} সেটিংস:</b>\n\n🔗 মান: {val or 'সেট করা হয়নি'}", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -699,11 +699,11 @@ async def remove_tutorial(client, query):
     grp_id = query.data.split("#")[1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     suffix = "" if tutorial_num == "1" else f"_{'2' if tutorial_num == '2' else '3'}"
     await delete_group_setting(int(grp_id), f'tutorial{suffix}')
-    await query.answer(f"ᴛᴜᴛᴏʀɪᴀʟ {tutorial_num} ʀᴇᴍᴏᴠᴇᴅ!", show_alert=True)
+    await query.answer(f"টিউটোরিয়াল {tutorial_num} সরানো হয়েছে!", show_alert=True)
     query.data = f'tutorial_menu#{tutorial_num}#{grp_id}'
     await tutorial_menu_handler(client, query)
 
@@ -713,53 +713,53 @@ async def set_tutorial(client, query):
     grp_id = query.data.split("#")[1]
     user_id = query.from_user.id if query.from_user else None
     if not await is_check_admin(client, int(grp_id), user_id):
-        return await query.answer("ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.", show_alert=True)
+        return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
     await query.answer()
     settings = await get_settings(int(grp_id))
     suffix = "" if tutorial_num == "1" else f"_{'2' if tutorial_num == '2' else '3'}"
-    tutorial_url = settings.get(f'tutorial{suffix}', "ʏᴏᴜ ᴅɪᴅɴ'ᴛ ꜱᴇᴛ ᴀɴᴅ ᴠᴀʟᴜᴇ ꜱᴏ ᴜꜱɪɴɢ ᴅᴇꜰᴀᴜʟᴛ ᴠᴀʟᴜᴇꜱ")
+    tutorial_url = settings.get(f'tutorial{suffix}', "আপনি কোনো মান সেট করেননি, তাই ডিফল্ট মান ব্যবহার করা হচ্ছে")
     query.data = f'tutorial_menu#{tutorial_num}#{grp_id}'
 
     try:
-        await query.message.edit(f"<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ ᴛᴜᴛᴏʀɪᴀʟ {tutorial_num}:\n\n🔗 ᴛᴜᴛᴏʀɪᴀʟ ᴜʀʟ: {tutorial_url}.</b>")
+        await query.message.edit(f"<b>📌 টিউটোরিয়াল {tutorial_num}-এর বিবরণ:\n\n🔗 টিউটোরিয়াল URL: {tutorial_url}.</b>")
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>📌 ᴅᴇᴛᴀɪʟꜱ ᴏꜰ ᴛᴜᴛᴏʀɪᴀʟ {tutorial_num}:\n\n🔗 ᴛᴜᴛᴏʀɪᴀʟ ᴜʀʟ: {tutorial_url}.</b>")
+        await query.message.edit(f"<b>📌 টিউটোরিয়াল {tutorial_num}-এর বিবরণ:\n\n🔗 টিউটোরিয়াল URL: {tutorial_url}.</b>")
     except MessageNotModified:
         pass
 
-    m = await query.message.reply("<b>ꜱᴇɴᴅ ɴᴇᴡ ᴛᴜᴛᴏʀɪᴀʟ ᴜʀʟ (http:// ʏᴀ https:// ꜱᴇ ꜱᴛᴀʀᴛ ʜᴏɴᴀ ᴄʜᴀʜɪᴇ) ᴏʀ ᴜꜱᴇ <code>/cancel</code> ᴛᴏ ᴄᴀɴᴄᴇʟ ᴛʜᴇ ᴘʀᴏᴄᴇꜱꜱ</b>")
+    m = await query.message.reply("<b>নতুন টিউটোরিয়াল URL পাঠান (http:// অথবা https:// দিয়ে শুরু হতে হবে) অথবা প্রক্রিয়াটি বাতিল করতে <code>/cancel</code> ব্যবহার করুন</b>")
     while True:
         tutorial_msg = await client.listen(chat_id=query.message.chat.id, user_id=user_id)
         if not tutorial_msg.text:
-            await query.message.reply("<b>⚠️ ᴛᴇxᴛ ᴏɴʟʏ! ᴘʟᴇᴀꜱᴇ ꜱᴇɴᴅ ᴀ ᴜʀʟ.</b>")
+            await query.message.reply("<b>⚠️ শুধু লেখা! অনুগ্রহ করে একটি URL পাঠান।</b>")
             continue
         if tutorial_msg.text == "/cancel":
             await m.delete()
             await tutorial_menu_handler(client, query)
             return
         if not (tutorial_msg.text.startswith("http://") or tutorial_msg.text.startswith("https://")):
-            await query.message.reply("<b>⚠️ ɪɴᴠᴀʟɪᴅ ᴜʀʟ! http:// ʏᴀ https:// ꜱᴇ ꜱᴛᴀʀᴛ ᴋᴀʀᴏ.</b>")
+            await query.message.reply("<b>⚠️ অবৈধ URL! http:// অথবা https:// দিয়ে শুরু করুন।</b>")
             continue
         break
     await m.delete()
     await tutorial_msg.delete()
     await save_group_settings(int(grp_id), f'tutorial{suffix}', tutorial_msg.text)
     invite_link = await get_invite_link(client, grp_id)
-    log_message = f"#New_Tutorial_Set\n\n ᴛᴜᴛᴏʀɪᴀʟ ɴᴏ - {tutorial_num}\nɢʀᴏᴜᴘ ʟɪɴᴋ - `{invite_link}`\n\nɢʀᴏᴜᴘ ɪᴅ : `{grp_id}`\nᴀᴅᴅᴇᴅ ʙʏ - `{user_id}`\nᴛᴜᴛᴏʀɪᴀʟ - {tutorial_msg.text}"
+    log_message = f"#New_Tutorial_Set\n\n টিউটোরিয়াল নম্বর - {tutorial_num}\nগ্রুপ লিংক - `{invite_link}`\n\nগ্রুপ আইডি : `{grp_id}`\nযোগ করেছেন - `{user_id}`\nটিউটোরিয়াল - {tutorial_msg.text}"
     try:
         await client.send_message(LOG_CHANNEL, log_message, link_preview_options=LinkPreviewOptions(is_disabled=True))
     except Exception as e:
         logger.error(e)
 
     btn = [
-        [InlineKeyboardButton('⇋ ʙᴀᴄᴋ ⇋', callback_data=f'tutorial_menu#{tutorial_num}#{grp_id}')]
+        [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'tutorial_menu#{tutorial_num}#{grp_id}')]
     ]
     try:
-        await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ᴛᴜᴛᴏʀɪᴀʟ {tutorial_num} ᴠᴀʟᴜᴇꜱ ✅\n\nᴛᴜᴛᴏʀɪᴀʟ ᴜʀʟ: {tutorial_msg.text}</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>টিউটোরিয়াল {tutorial_num}-এর মান সফলভাবে আপডেট করা হয়েছে ✅\n\nটিউটোরিয়াল URL: {tutorial_msg.text}</b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ᴛᴜᴛᴏʀɪᴀʟ {tutorial_num} ᴠᴀʟᴜᴇꜱ ✅\n\nᴛᴜᴛᴏʀɪᴀʟ ᴜʀʟ: {tutorial_msg.text}</b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>টিউটোরিয়াল {tutorial_num}-এর মান সফলভাবে আপডেট করা হয়েছে ✅\n\nটিউটোরিয়াল URL: {tutorial_msg.text}</b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 
@@ -769,17 +769,17 @@ async def prompt_group_deletion(client, query):
         _, grp_id = query.data.split("#")
         userid = query.from_user.id
         if not await is_check_admin(client, int(grp_id), userid):
-            await query.answer("<b>ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.</b>", show_alert=True)
+            await query.answer("<b>এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.</b>", show_alert=True)
             return
 
         buttons = [
             [
-                InlineKeyboardButton('ʏᴇs, ᴅᴇʟᴇᴛᴇ', callback_data=f'delete_group#{grp_id}', style=enums.ButtonStyle.DANGER),  
-                InlineKeyboardButton('ᴄᴀɴᴄᴇʟ', callback_data=f'grp_pm#{grp_id}')
+                InlineKeyboardButton('হ্যাঁ, মুছে ফেলুন', callback_data=f'delete_group#{grp_id}', style=enums.ButtonStyle.DANGER),  
+                InlineKeyboardButton('বাতিল', callback_data=f'grp_pm#{grp_id}')
             ]
         ]
         await query.message.edit_text(
-            "<b>⚠️ ᴀʀᴇ ʏᴏᴜ sᴜʀᴇ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ᴅᴇʟᴇᴛᴇ ᴛʜɪs ɢʀᴏᴜᴘ ꜰʀᴏᴍ ᴅᴀᴛᴀʙᴀsᴇ? ᴛʜᴇ ʙᴏᴛ ᴡɪʟʟ ᴀʟsᴏ ʟᴇᴀᴠᴇ ᴛʜᴇ ɢʀᴏᴜᴘ.</b>",
+            "<b>⚠️ আপনি কি নিশ্চিত যে এই গ্রুপটি ডাটাবেস থেকে মুছে ফেলতে চান? বটটিও গ্রুপটি ছেড়ে চলে যাবে।</b>",
             reply_markup=InlineKeyboardMarkup(buttons),
             parse_mode=enums.ParseMode.HTML
         )
@@ -787,7 +787,7 @@ async def prompt_group_deletion(client, query):
         await asyncio.sleep(fw.value)
     except Exception as e:
         logger.error(f"Callback Error - {e}")
-        await query.answer("An error occurred!", show_alert=True)
+        await query.answer("একটি ত্রুটি ঘটেছে!", show_alert=True)
 
 @Client.on_callback_query(filters.regex(r"^delete_group#"))
 async def process_group_deletion(client, query):
@@ -798,11 +798,11 @@ async def process_group_deletion(client, query):
             return
         userid = query.from_user.id
         if not await is_check_admin(client, int(grp_id), userid):
-            await query.answer("<b>ɴᴇᴇᴅ ᴛᴏ ʙᴇ ᴀᴅᴍɪɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ✅.</b>", show_alert=True)
+            await query.answer("<b>এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.</b>", show_alert=True)
             return
         await db.delete_chat(int(grp_id))
-        await query.answer("ɢʀᴏᴜᴘ ᴅᴇʟᴇᴛᴇᴅ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ✅", show_alert=True)
-        await query.message.edit_text("<b>✅ ɢʀᴏᴜᴘ ᴅᴇʟᴇᴛᴇᴅ ꜰʀᴏᴍ ᴅᴀᴛᴀʙᴀsᴇ ᴀɴᴅ ʙᴏᴛ ʟᴇꜰᴛ ᴛʜᴇ ɢʀᴏᴜᴘ.</b>")
+        await query.answer("গ্রুপ সফলভাবে মুছে ফেলা হয়েছে ✅", show_alert=True)
+        await query.message.edit_text("<b>✅ গ্রুপটি ডাটাবেস থেকে মুছে ফেলা হয়েছে এবং বট গ্রুপটি ছেড়ে চলে গেছে।</b>")
         try:
             await client.leave_chat(int(grp_id))
         except Exception as e:
@@ -811,6 +811,5 @@ async def process_group_deletion(client, query):
         await asyncio.sleep(fw.value)
     except Exception as e:
         logger.error(f"Callback Error - {e}")
-        await query.answer("An error occurred!", show_alert=True)
-
+        await query.answer("একটি ত্রুটি ঘটেছে!", show_alert=True)
 

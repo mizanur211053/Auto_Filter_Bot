@@ -21,67 +21,67 @@ post_sessions = {}
 
 USE_GETFILE_BUTTON_BY_DEFAULT = True
 DEFAULT_WATERMARK = "Join [ᴅʀᴇᴀᴍxʙᴏᴛᴢ](https://t.me/dreamxbotz)"
-LANGUAGES_FORMAT = "➥ <b>Languages :</b> <code>{langs}</code>"
-RESOLUTIONS_FORMAT = "\n➥ <b>Qualities :</b> <code>{resolutions}</code>"
-OTT_FORMAT = "\n➥ <b>Available on :</b> <code>{otts}</code>"
+LANGUAGES_FORMAT = "➥ <b>ভাষা :</b> <code>{langs}</code>"
+RESOLUTIONS_FORMAT = "\n➥ <b>কোয়ালিটি :</b> <code>{resolutions}</code>"
+OTT_FORMAT = "\n➥ <b>পাওয়া যাবে :</b> <code>{otts}</code>"
 
 TEMPLATES = {
     "classic_emoji": """<b>{title} ({year})</b>
-⭐️ <b>Rating:</b> {rating}/10
-🎭 <b>Genre:</b> {genres}
-💬 <b>Plot:</b> {plot}""",
+⭐️ <b>রেটিং:</b> {rating}/10
+🎭 <b>ধরণ:</b> {genres}
+💬 <b>কাহিনি:</b> {plot}""",
     "minimalist": """🎬 <b>{title}</b>
-🗓 <b>Year:</b> {year}
-🌟 <b>Rating:</b> {rating}""",
+🗓 <b>বছর:</b> {year}
+🌟 <b>রেটিং:</b> {rating}""",
     "sparkle_header": """✨ <b>{title}</b> ✨
 
-<b>🗓 Year:</b> {year} | <b>⭐️ Rating:</b> {rating}/10
-<b>🎭 Genres:</b> {genres}
+<b>🗓 বছর:</b> {year} | <b>⭐️ রেটিং:</b> {rating}/10
+<b>🎭 ধরণ:</b> {genres}
 
 <i>{plot}</i>""",
     "markdown_style": """🎥 **{title}** ({year})
 
-- **Rating**: {rating} / 10 🌟
-- **Genres**: {genres}
+- **রেটিং**: {rating} / 10 🌟
+- **ধরণ**: {genres}
 
-**Plot Summary**:
+**কাহিনির সারসংক্ষেপ**:
 {plot}""",
     "divider_list": """🎬 <b>{title} {year}</b>
 ━━━━━━━━━━━━━━━━━━
-➥ <b>Rating :</b> <code>★ {rating}/10</code>
-➥ <b>Genres :</b> <code>{genres}</code>
+➥ <b>রেটিং :</b> <code>★ {rating}/10</code>
+➥ <b>ধরণ :</b> <code>{genres}</code>
 """,
 
     "dashed_box": """- - - - - - - - - - - - - - - - - -
 🎥 <b>{title}</b>
 - - - - - - - - - - - - - - - - - -
 
-➛ <b>Year ∥</b> {year}
-➛ <b>Rating ∥</b> {rating}/10
-➛ <b>Genres ∥</b> {genres}
+➛ <b>বছর ∥</b> {year}
+➛ <b>রেটিং ∥</b> {rating}/10
+➛ <b>ধরণ ∥</b> {genres}
 
-<b><u>Synopsis</u></b>
+<b><u>সারসংক্ষেপ</u></b>
 <i>{plot}</i>""",
     "chevron_details": """<b>{title}</b>
 
-» <b>Year ➣</b> {year}
-» <b>Rating ➣</b> ★ {rating}/10
-» <b>Genres ➣</b> {genres}
+» <b>বছর ➣</b> {year}
+» <b>রেটিং ➣</b> ★ {rating}/10
+» <b>ধরণ ➣</b> {genres}
 
-<b>∥ PLOT ∥</b>
+<b>∥ কাহিনি ∥</b>
 └─ <i>{plot}</i>""",
     "bullet_points": """✨ <b><u>{title} ({year})</u></b> ✨
 
-● <b>Rating :</b> {rating}/10
-● <b>Genres :</b> {genres}
+● <b>রেটিং :</b> {rating}/10
+● <b>ধরণ :</b> {genres}
 
-<b>💬 Plot Summary ➥</b>
+<b>💬 কাহিনির সারসংক্ষেপ ➥</b>
 <i>{plot}</i>""",
     "clean_grid": """🎬 {title} ({year})
 
-🗓️ <b>Year ∥</b> {year}
-⭐️ <b>Rating ∥</b> {rating}/10
-🎭 <b>Genres ∥</b> {genres}
+🗓️ <b>বছর ∥</b> {year}
+⭐️ <b>রেটিং ∥</b> {rating}/10
+🎭 <b>ধরণ ∥</b> {genres}
 
 ➣ <i>{plot}</i>"""
 }
@@ -134,7 +134,7 @@ OTT_PLATFORMS = [
 @Client.on_message(filters.command("post") & filters.user(ADMINS), group=-4)
 async def post_command(client: Client, message: Message):
     if len(message.command) == 1:
-        return await message.reply_text("Please provide a movie name. Usage: `/post The Dark Knight`")
+        return await message.reply_text("অনুগ্রহ করে একটি মুভির নাম দিন। ব্যবহার: `/post The Dark Knight`")
 
     movie_name = " ".join(message.command[1:])
     user_id = message.from_user.id
@@ -146,7 +146,7 @@ async def post_command(client: Client, message: Message):
 async def start_post_session(client: Client, message: Message, user_id: int, movie_name: str):
     movie_details = await get_movie_detailsx(movie_name)
     if not movie_details:
-        return await message.reply_text("Could not fetch details for the movie.")
+        return await message.reply_text("মুভিটির বিবরণ আনা যায়নি।")
 
     logger.info(f"User {user_id} is starting post session for '{movie_name}'.")
 
@@ -177,7 +177,7 @@ async def start_post_session(client: Client, message: Message, user_id: int, mov
         movie_year = re.sub(r"[ *:\.]", "-", movie_year)
         url = f"https://telegram.me/{temp.U_NAME}?start=getfile-{movie_year}"
         post_sessions[user_id]["buttons"].append(
-            [InlineKeyboardButton("📥 Get Files 📥", url=url)])
+            [InlineKeyboardButton("📥 ফাইল নিন 📥", url=url)])
         logger.info(f"Default 'Get Files' button added for session {user_id}")
 
     await update_post_preview(client, user_id, message.chat.id, force_resend=True)
@@ -233,7 +233,7 @@ async def update_post_preview(client: Client, session_id: int, chat_id: int, for
             except Exception:
                 pass
         status_msg = await client.send_message(
-            chat_id, "<i>Fetching details...</i>",
+            chat_id, "<i>বিবরণ আনা হচ্ছে...</i>",
             reply_to_message_id=session["original_message_id"]
         )
         session["last_preview_message_id"] = status_msg.id
@@ -241,7 +241,7 @@ async def update_post_preview(client: Client, session_id: int, chat_id: int, for
     final_caption, keyboard, poster_to_use = await _build_final_post_content(session, session_id)
 
     if not final_caption:
-        return await client.edit_message_text(chat_id, session["last_preview_message_id"], "Could not find details for this movie.")
+        return await client.edit_message_text(chat_id, session["last_preview_message_id"], "এই মুভির বিবরণ পাওয়া যায়নি।")
 
     try:
         if session["photo_mode"] and poster_to_use:
@@ -266,20 +266,20 @@ def build_keyboard(session: dict, session_id: int):
         rows.extend(session["buttons"])
 
     rows.extend([
-        [InlineKeyboardButton("✏️ Buttons", callback_data=f"post:buttons_menu:{session_id}"),
-         InlineKeyboardButton("✏️ Caption", callback_data=f"post:edit_caption:{session_id}")],
-        [InlineKeyboardButton("🖼️ Poster", callback_data=f"post:set_poster:{session_id}"),
+        [InlineKeyboardButton("✏️ বোতাম", callback_data=f"post:buttons_menu:{session_id}"),
+         InlineKeyboardButton("✏️ ক্যাপশন", callback_data=f"post:edit_caption:{session_id}")],
+        [InlineKeyboardButton("🖼️ পোস্টার", callback_data=f"post:set_poster:{session_id}"),
          InlineKeyboardButton(
-             "✨ Templates", callback_data=f"post:templates:{session_id}"),
-         InlineKeyboardButton("💧 Watermark", callback_data=f"post:set_watermark:{session_id}")],
-        [InlineKeyboardButton("🗣️ Languages", callback_data=f"post:languages:{session_id}"),
+             "✨ টেমপ্লেট", callback_data=f"post:templates:{session_id}"),
+         InlineKeyboardButton("💧 ওয়াটারমার্ক", callback_data=f"post:set_watermark:{session_id}")],
+        [InlineKeyboardButton("🗣️ ভাষা", callback_data=f"post:languages:{session_id}"),
          InlineKeyboardButton(
-             "📺 Qualities", callback_data=f"post:resolutions:{session_id}"),
+             "📺 কোয়ালিটি", callback_data=f"post:resolutions:{session_id}"),
          InlineKeyboardButton("🌐 OTT", callback_data=f"post:otts:{session_id}")],  
-        [InlineKeyboardButton(f"Mode: {'Photo' if session['photo_mode'] else 'Text'}", callback_data=f"post:toggle_preview:{session_id}"),
-         InlineKeyboardButton(f"Poster: {'Landscape' if session['use_landscape'] else 'Portrait'}", callback_data=f"post:toggle_poster:{session_id}")],
-        [InlineKeyboardButton("✅ Post", callback_data=f"post:finalize:{session_id}"),
-         InlineKeyboardButton("❌ Cancel", callback_data=f"post:cancel:{session_id}")]
+        [InlineKeyboardButton(f"মোড: {'ছবি' if session['photo_mode'] else 'টেক্সট'}", callback_data=f"post:toggle_preview:{session_id}"),
+         InlineKeyboardButton(f"পোস্টার: {'ল্যান্ডস্কেপ' if session['use_landscape'] else 'পোর্ট্রেট'}", callback_data=f"post:toggle_poster:{session_id}")],
+        [InlineKeyboardButton("✅ পোস্ট করুন", callback_data=f"post:finalize:{session_id}"),
+         InlineKeyboardButton("❌ বাতিল করুন", callback_data=f"post:cancel:{session_id}")]
     ])
     return InlineKeyboardMarkup(rows)
 
@@ -292,11 +292,11 @@ async def post_callbacks(client: Client, query: CallbackQuery):
     extra_data = data_parts[3:]
 
     if query.from_user.id != session_id:
-        return await query.answer("This is not for you!", show_alert=True)
+        return await query.answer("এটি আপনার জন্য নয়!", show_alert=True)
 
     session = post_sessions.get(session_id)
     if not session:
-        await query.answer("Session expired or was cancelled.", show_alert=True)
+        await query.answer("সেশন শেষ হয়ে গেছে বা বাতিল করা হয়েছে।", show_alert=True)
         return await query.message.delete()
 
     force_resend = False
@@ -350,7 +350,7 @@ async def post_callbacks(client: Client, query: CallbackQuery):
             await handle_edit_buttons(client, query, session)
         elif action == "add_get_files":
             await handle_add_get_files(session)
-            await query.answer("✅ 'Get Files' button added!")
+            await query.answer("✅ 'ফাইল নিন' বোতাম যোগ করা হয়েছে!")
         elif action == "edit_caption":
             await handle_edit_caption(client, query, session)
         elif action == "set_poster":
@@ -402,10 +402,10 @@ async def show_selection_menu(query: CallbackQuery, session_id: int, menu_type: 
         f"✅ {i}" if i in selected else i, callback_data=f"post:{action_prefix}:{session_id}:{i}") for i in items]
     keyboard = [buttons[i:i+3]
                 for i in range(0, len(buttons), 3)]  
-    keyboard.append([InlineKeyboardButton("⚙️ Change Format",
+    keyboard.append([InlineKeyboardButton("⚙️ ফরম্যাট বদলান",
                     callback_data=f"post:{format_action}:{session_id}")])
     keyboard.append([InlineKeyboardButton(
-        "✅ Done", callback_data=f"post:back:{session_id}")])
+        "✅ সম্পন্ন", callback_data=f"post:back:{session_id}")])
     await query.edit_message_reply_markup(InlineKeyboardMarkup(keyboard))
 
 
@@ -418,7 +418,7 @@ async def get_user_input(client, query, session, prompt_text):
             await response.delete()
             return response
     except asyncio.TimeoutError:
-        await ask_msg.edit("Timeout (5 minutes). The operation was cancelled.")
+        await ask_msg.edit("সময় শেষ (5 মিনিট)। কাজটি বাতিল করা হয়েছে।")
         await asyncio.sleep(5)
         await ask_msg.delete()
     return None
@@ -427,18 +427,18 @@ async def get_user_input(client, query, session, prompt_text):
 async def handle_buttons_menu(query, session_id):
     buttons = [
         [InlineKeyboardButton(
-            "➕ Add/Edit Layout", callback_data=f"post:edit_buttons:{session_id}")],
-        [InlineKeyboardButton("📥 Add 'Get Files' Button",
+            "➕ লেআউট যোগ/সম্পাদনা করুন", callback_data=f"post:edit_buttons:{session_id}")],
+        [InlineKeyboardButton("📥 'ফাইল নিন' বোতাম যোগ করুন",
                               callback_data=f"post:add_get_files:{session_id}")],
         [InlineKeyboardButton(
-            "🗑️ Remove a Button", callback_data=f"post:remove_buttons_menu:{session_id}")],
-        [InlineKeyboardButton("Back", callback_data=f"post:back:{session_id}")]
+            "🗑️ একটি বোতাম সরান", callback_data=f"post:remove_buttons_menu:{session_id}")],
+        [InlineKeyboardButton("ফিরে যান", callback_data=f"post:back:{session_id}")]
     ]
     await query.edit_message_reply_markup(InlineKeyboardMarkup(buttons))
 
 
 async def handle_edit_buttons(client: Client, query: CallbackQuery, session: dict):
-    response = await get_user_input(client, query, session, "Send the button layout. Format:\n`Button 1 - URL1 | Button 2 - URL2` (for same row)\n`Button 3 - URL3` (for new row)")
+    response = await get_user_input(client, query, session, "বোতামের লেআউট পাঠান। ফরম্যাট:\n`Button 1 - URL1 | Button 2 - URL2` (একই সারির জন্য)\n`Button 3 - URL3` (নতুন সারির জন্য)")
     if response and response.text:
         new_layout = []
         for row_str in response.text.strip().split('\n'):
@@ -457,23 +457,23 @@ async def handle_add_get_files(session):
         movie_year = f"{title} {year}".strip()
         url = f"https://telegram.me/{temp.U_NAME}?start=getfile-{movie_year.replace(' ', '-')}"
         session["buttons"].append(
-            [InlineKeyboardButton("📥 Get Files 📥", url=url)])
+            [InlineKeyboardButton("📥 ফাইল নিন 📥", url=url)])
 
 
 async def handle_edit_caption(client: Client, query: CallbackQuery, session: dict):
-    response = await get_user_input(client, query, session, "Send the new caption text.")
+    response = await get_user_input(client, query, session, "নতুন ক্যাপশনের লেখা পাঠান।")
     if response and response.text:
         session["caption"] = response.text
 
 
 async def handle_set_poster(client: Client, query: CallbackQuery, session: dict):
-    response = await get_user_input(client, query, session, "Send a photo or an image URL. Send `/reset` to use the default poster.")
+    response = await get_user_input(client, query, session, "একটি ছবি বা ছবির URL পাঠান। ডিফল্ট পোস্টার ব্যবহার করতে `/reset` পাঠান।")
     if response:
         if response.photo:
             session["custom_poster"] = response.photo.file_id
             if not session["photo_mode"]:
                 session["photo_mode"] = True
-                await query.answer("Switched to Photo mode as you uploaded an image.", show_alert=True)
+                await query.answer("আপনি ছবি আপলোড করায় ছবি মোডে বদলে দেওয়া হয়েছে।", show_alert=True)
         elif response.text and response.text.startswith("http"):
             session["custom_poster"] = response.text
         elif response.text and response.text == "/reset":
@@ -483,9 +483,9 @@ async def handle_set_poster(client: Client, query: CallbackQuery, session: dict)
 
 async def handle_set_watermark(client, query, session):
     prompt_text = (
-        "Send the watermark text. Markdown is supported.\n\n"
-        "• Send `/reset` to remove the watermark.\n"
-        "• Send `/default` to use the default watermark."
+        "ওয়াটারমার্কের লেখা পাঠান। Markdown সমর্থিত।\n\n"
+        "• ওয়াটারমার্ক সরাতে `/reset` পাঠান।\n"
+        "• ডিফল্ট ওয়াটারমার্ক ব্যবহার করতে `/default` পাঠান।"
     )
     response = await get_user_input(client, query, session, prompt_text)
     if response and response.text:
@@ -498,13 +498,13 @@ async def handle_set_watermark(client, query, session):
 
 #code is created by @bharath_boy for public use so atleast don't remove credits
 async def handle_format_lang(client, query, session):
-    response = await get_user_input(client, query, session, "Send the format for languages. Use `{langs}` as a placeholder. Send `/reset` for default.\n\n Current: " + session["lang_format"])
+    response = await get_user_input(client, query, session, "ভাষার ফরম্যাট পাঠান। প্লেসহোল্ডার হিসেবে `{langs}` ব্যবহার করুন। ডিফল্টের জন্য `/reset` পাঠান।\n\n বর্তমান: " + session["lang_format"])
     if response and response.text:
         session["lang_format"] = LANGUAGES_FORMAT if response.text == "/reset" else response.text
 
 
 async def handle_format_res(client, query, session):
-    response = await get_user_input(client, query, session, "Send the format for qualities. Use `{resolutions}` as a placeholder. Send `/reset` for default.\n\n Current: " + session["res_format"])
+    response = await get_user_input(client, query, session, "কোয়ালিটির ফরম্যাট পাঠান। প্লেসহোল্ডার হিসেবে `{resolutions}` ব্যবহার করুন। ডিফল্টের জন্য `/reset` পাঠান।\n\n বর্তমান: " + session["res_format"])
     if response and response.text:
         session["res_format"] = RESOLUTIONS_FORMAT if response.text == "/reset" else response.text
 
@@ -512,7 +512,7 @@ async def handle_format_res(client, query, session):
 
 
 async def handle_format_ott(client, query, session):
-    response = await get_user_input(client, query, session, "Send the format for OTT. Use `{otts}` as a placeholder. Send `/reset` for default.\n\n Current: " + session["ott_format"])
+    response = await get_user_input(client, query, session, "OTT-এর ফরম্যাট পাঠান। প্লেসহোল্ডার হিসেবে `{otts}` ব্যবহার করুন। ডিফল্টের জন্য `/reset` পাঠান।\n\n বর্তমান: " + session["ott_format"])
     if response and response.text:
         session["ott_format"] = OTT_FORMAT if response.text == "/reset" else response.text
 
@@ -524,7 +524,7 @@ async def handle_templates_menu(query, session):
         buttons.append([InlineKeyboardButton(
             text, callback_data=f"post:select_template:{query.from_user.id}:{name}")])
     buttons.append([InlineKeyboardButton(
-        "Back", callback_data=f"post:back:{query.from_user.id}")])
+        "ফিরে যান", callback_data=f"post:back:{query.from_user.id}")])
     await query.edit_message_reply_markup(InlineKeyboardMarkup(buttons))
 
 
@@ -541,9 +541,9 @@ async def handle_remove_buttons_menu(query, session):
                 f"❌ {btn.text}", callback_data=f"post:remove_button:{query.from_user.id}:{i}:{j}")])
     if not buttons:
         buttons.append([InlineKeyboardButton(
-            "No buttons to remove", callback_data="noop")])
+            "সরানোর মতো কোনো বোতাম নেই", callback_data="noop")])
     buttons.append([InlineKeyboardButton(
-        "Back", callback_data=f"post:back:{query.from_user.id}")])
+        "ফিরে যান", callback_data=f"post:back:{query.from_user.id}")])
     await query.edit_message_reply_markup(InlineKeyboardMarkup(buttons))
 
 
@@ -559,7 +559,7 @@ async def handle_remove_button(session, extra_data):
 
 async def handle_toggle_preview(query: CallbackQuery, session: dict):
     if session.get("custom_poster") and not session["custom_poster"].startswith("http"):
-        await query.answer("Cannot switch to Text mode with an uploaded photo.", show_alert=True)
+        await query.answer("আপলোড করা ছবি থাকলে টেক্সট মোডে যাওয়া যাবে না।", show_alert=True)
         return False
     session["photo_mode"] = not session["photo_mode"]
     return True
@@ -575,7 +575,7 @@ async def handle_cancel(client: Client, query: CallbackQuery, session_id: int, _
         if session.get("last_preview_message_id"):
             await client.delete_messages(query.message.chat.id, session["last_preview_message_id"])
     target_msg = query.message.reply_to_message or query.message
-    await target_msg.reply_text("Post creation cancelled.")
+    await target_msg.reply_text("পোস্ট তৈরি বাতিল করা হয়েছে।")
 
 
 async def finalize_and_post(client: Client, query: CallbackQuery, session_id: int, _=None):
@@ -587,7 +587,7 @@ async def finalize_and_post(client: Client, query: CallbackQuery, session_id: in
 
     await client.delete_messages(query.message.chat.id, session["last_preview_message_id"])
     target_msg = query.message.reply_to_message or query.message
-    status_msg = await target_msg.reply_text("<i>Finalizing and posting...</i>")
+    status_msg = await target_msg.reply_text("<i>চূড়ান্ত করে পোস্ট করা হচ্ছে...</i>")
 
     final_caption, _, poster_to_use = await _build_final_post_content(session, session_id)
     final_keyboard = InlineKeyboardMarkup(
@@ -596,7 +596,7 @@ async def finalize_and_post(client: Client, query: CallbackQuery, session_id: in
     if not final_caption:
         logger.error(
             f"Failed to fetch movie details for '{session['movie_name']}' during finalization.")
-        return await status_msg.edit("Could not fetch movie details to post. Aborting.")
+        return await status_msg.edit("পোস্ট করার জন্য মুভির বিবরণ আনা যায়নি। বাতিল করা হচ্ছে।")
 
     mode = "Photo" if session["photo_mode"] and poster_to_use else "Text"
     try:
@@ -612,18 +612,17 @@ async def finalize_and_post(client: Client, query: CallbackQuery, session_id: in
                 reply_markup=final_keyboard, link_preview_options=LinkPreviewOptions(is_disabled=False, show_above_text=ABOVE_PREVIEW)
             )
 
-        await status_msg.edit("✅ Post has been sent to the update channel.")
+        await status_msg.edit("✅ পোস্টটি আপডেট চ্যানেলে পাঠানো হয়েছে।")
         logger.info(
             f"Successfully posted '{session['movie_name']}' to the update channel.")
 
     except MessageTooLong:
-        error_text = "<b>Post Failed</b>\n\nThe final caption is too long for a Telegram message (limit is 4096 characters). Please shorten the plot or other text and try again."
+        error_text = "<b>পোস্ট ব্যর্থ হয়েছে</b>\n\nচূড়ান্ত ক্যাপশনটি Telegram বার্তার জন্য বেশি লম্বা (সীমা 4096 অক্ষর)। অনুগ্রহ করে কাহিনি বা অন্য লেখা ছোট করে আবার চেষ্টা করুন।"
         await status_msg.edit(error_text)
         logger.error(
             f"Failed to post '{session['movie_name']}': MessageTooLong error.", exc_info=True)
     except Exception as e:
-        error_text = f"Failed to post to update channel.\n<b>Error:</b> <code>{e}</code>"
+        error_text = f"আপডেট চ্যানেলে পোস্ট করা যায়নি।\n<b>ত্রুটি:</b> <code>{e}</code>"
         await status_msg.edit(error_text)
         logger.error(
             f"An unexpected error occurred while posting '{session['movie_name']}':", exc_info=True)
-

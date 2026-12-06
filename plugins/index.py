@@ -19,28 +19,28 @@ lock = asyncio.Lock()
 async def index_files(client, query):
     if query.data.startswith('index_cancel'):
         temp.CANCEL = True
-        return await query.answer("Cancelling Indexing")
+        return await query.answer("ইনডেক্সিং বাতিল করা হচ্ছে")
     _, dream, chat, lst_msg_id, from_user = query.data.split("#")
     if dream == 'reject':
         await query.message.delete()
         await client.send_message(int(from_user),
-                               f'Your Submission for indexing {chat} has been declined by our moderators.',
+                               f'{chat} ইনডেক্স করার আপনার জমা দেওয়া অনুরোধ আমাদের মডারেটররা বাতিল করেছেন।',
                                reply_to_message_id=int(lst_msg_id))
         return
 
     if lock.locked():
-        return await query.answer('Wait until previous process complete.', show_alert=True)
+        return await query.answer('আগের প্রক্রিয়া শেষ হওয়া পর্যন্ত অপেক্ষা করুন।', show_alert=True)
     msg = query.message
 
-    await query.answer('Processing...⏳', show_alert=True)
+    await query.answer('প্রক্রিয়াকরণ চলছে...⏳', show_alert=True)
     if int(from_user) not in ADMINS:
         await client.send_message(int(from_user),
-                               f'Your Submission for indexing {chat} has been accepted by our moderators and will be added soon.',
+                               f'{chat} ইনডেক্স করার আপনার জমা দেওয়া অনুরোধ আমাদের মডারেটররা গ্রহণ করেছেন এবং শীঘ্রই যোগ করা হবে।',
                                reply_to_message_id=int(lst_msg_id))
     await msg.edit(
-        "Starting Indexing",
+        "ইনডেক্সিং শুরু হচ্ছে",
         reply_markup=InlineKeyboardMarkup(
-            [[InlineKeyboardButton('Cancel', callback_data='index_cancel')]]
+            [[InlineKeyboardButton('বাতিল', callback_data='index_cancel')]]
         )
     )
     try:
@@ -56,7 +56,7 @@ async def send_for_index(client, message):
         regex = re.compile(r"(https://)?(t\.me/|telegram\.me/|telegram\.dog/)(c/)?(\d+|[a-zA-Z_0-9]+)/(\d+)$")
         match = regex.match(message.text)
         if not match:
-            return await message.reply('Invalid link')
+            return await message.reply('ভুল লিংক')
         chat_id = match.group(4)
         last_msg_id = int(match.group(5))
         if chat_id.isnumeric():
@@ -69,45 +69,45 @@ async def send_for_index(client, message):
     try:
         await client.get_chat(chat_id)
     except (ChannelInvalid, ChannelPrivate):
-        return await message.reply('This may be a private channel / group. Make me an admin over there to index the files.')
+        return await message.reply('এটি একটি প্রাইভেট চ্যানেল / গ্রুপ হতে পারে। ফাইল ইনডেক্স করতে আমাকে সেখানে অ্যাডমিন করুন।')
     except (UsernameInvalid, UsernameNotModified):
-        return await message.reply('Invalid Link specified.')
+        return await message.reply('ভুল লিংক দেওয়া হয়েছে।')
     except Exception as e:
         logger.exception("Error checking chat for index: %s", e)
-        return await message.reply(f'Errors - {e}')
+        return await message.reply(f'ত্রুটি - {e}')
     try:
         k = await client.get_messages(chat_id, last_msg_id)
     except Exception:
-        return await message.reply('Make sure that I am an admin in the channel, if channel is private.')
+        return await message.reply('চ্যানেলটি প্রাইভেট হলে নিশ্চিত করুন যে আমি চ্যানেলে অ্যাডমিন আছি।')
     if k.empty:
-        return await message.reply('This may be a group and I am not an admin of the group.')
+        return await message.reply('এটি একটি গ্রুপ হতে পারে এবং আমি গ্রুপের অ্যাডমিন নই।')
 
     if message.from_user.id in ADMINS:
         buttons = [
-            [InlineKeyboardButton('Yes', callback_data=f'index#accept#{chat_id}#{last_msg_id}#{message.from_user.id}')],
-            [InlineKeyboardButton('Close', callback_data='close_data', style=enums.ButtonStyle.DANGER)]
+            [InlineKeyboardButton('হ্যাঁ', callback_data=f'index#accept#{chat_id}#{last_msg_id}#{message.from_user.id}')],
+            [InlineKeyboardButton('বন্ধ করুন', callback_data='close_data', style=enums.ButtonStyle.DANGER)]
         ]
         reply_markup = InlineKeyboardMarkup(buttons)
         return await message.reply(
-            f'Do you Want To Index This Channel/ Group ?\n\nChat ID/ Username: <code>{chat_id}</code>\nLast Message ID: <code>{last_msg_id}</code>\n\nɴᴇᴇᴅ sᴇᴛsᴋɪᴘ 👉🏻 /setskip',
+            f'আপনি কি এই চ্যানেল/ গ্রুপ ইনডেক্স করতে চান ?\n\nচ্যাট আইডি/ ইউজারনেম: <code>{chat_id}</code>\nশেষ মেসেজ আইডি: <code>{last_msg_id}</code>\n\nসেটস্কিপ দরকার 👉🏻 /setskip',
             reply_markup=reply_markup)
 
     if type(chat_id) is int:
         try:
             link = (await client.create_chat_invite_link(chat_id)).invite_link
         except ChatAdminRequired:
-            return await message.reply('Make sure I am an admin in the chat and have permission to invite users.')
+            return await message.reply('নিশ্চিত করুন যে আমি চ্যাটে অ্যাডমিন আছি এবং ব্যবহারকারীদের ইনভাইট করার অনুমতি আছে।')
     else:
         link = f"@{message.forward_from_chat.username}"
     buttons = [
-        [InlineKeyboardButton('Accept Index', callback_data=f'index#accept#{chat_id}#{last_msg_id}#{message.from_user.id}')],
-        [InlineKeyboardButton('Reject Index', callback_data=f'index#reject#{chat_id}#{message.id}#{message.from_user.id}')]
+        [InlineKeyboardButton('ইনডেক্স গ্রহণ করুন', callback_data=f'index#accept#{chat_id}#{last_msg_id}#{message.from_user.id}')],
+        [InlineKeyboardButton('ইনডেক্স বাতিল করুন', callback_data=f'index#reject#{chat_id}#{message.id}#{message.from_user.id}')]
     ]
     reply_markup = InlineKeyboardMarkup(buttons)
     await client.send_message(LOG_CHANNEL,
                            f'#IndexRequest\n\nBy : {message.from_user.mention} (<code>{message.from_user.id}</code>)\nChat ID/ Username - <code> {chat_id}</code>\nLast Message ID - <code>{last_msg_id}</code>\nInviteLink - {link}',
                            reply_markup=reply_markup)
-    await message.reply('Thank you for the contribution, wait for our moderators to verify the files.')
+    await message.reply('আপনার অবদানের জন্য ধন্যবাদ, আমাদের মডারেটররা ফাইলগুলো যাচাই করা পর্যন্ত অপেক্ষা করুন।')
 
 
 @Client.on_message(filters.command('setskip') & filters.user(ADMINS))
@@ -116,11 +116,11 @@ async def set_skip_number(client, message):
         try:
             skip = int(message.command[1])
         except ValueError:
-            return await message.reply("Skip number should be an integer.")
-        await message.reply(f"Successfully set SKIP number as {skip}")
+            return await message.reply("স্কিপ নম্বর একটি পূর্ণসংখ্যা হতে হবে।")
+        await message.reply(f"সফলভাবে SKIP নম্বর {skip} হিসেবে সেট করা হয়েছে")
         temp.CURRENT = int(skip)
     else:
-        await message.reply("Give me a skip number")
+        await message.reply("আমাকে একটি স্কিপ নম্বর দিন")
 
 def get_progress_bar(percent, length=10):
     """Creates an emoji-based progress bar."""
@@ -146,18 +146,18 @@ async def index_files_to_db(lst_msg_id, chat, msg, client):
             total_fetch = lst_msg_id - current
             if total_messages <= 0:
                 await msg.edit(
-                    "🚫 No Messages To Index.",
-                    reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('Close', callback_data='close_data', style=enums.ButtonStyle.DANGER)]])
+                    "🚫 ইনডেক্স করার মতো কোনো মেসেজ নেই।",
+                    reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('বন্ধ করুন', callback_data='close_data', style=enums.ButtonStyle.DANGER)]])
                 )
                 return
             batches = ceil(total_messages / BATCH_SIZE)
             batch_times = []
             await msg.edit(
-                f"📊 Indexing Starting......\n"
-                f"💬 Total Messages: <code>{total_messages}</code>\n"
-                f"📋 Total Fetch: <code> {total_fetch}</code>\n"
-                f"⏰ Elapsed: <code>{get_readable_time(time.time() - start_time)}</code>",
-                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('Cancel', callback_data='index_cancel')]])
+                f"📊 ইনডেক্সিং শুরু হচ্ছে......\n"
+                f"💬 মোট মেসেজ: <code>{total_messages}</code>\n"
+                f"📋 মোট ফেচ: <code> {total_fetch}</code>\n"
+                f"⏰ অতিবাহিত সময়: <code>{get_readable_time(time.time() - start_time)}</code>",
+                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('বাতিল', callback_data='index_cancel')]])
             )
             for batch in range(batches):
                 if temp.CANCEL:
@@ -220,42 +220,41 @@ async def index_files_to_db(lst_msg_id, chat, msg, client):
                 progress_bar = get_progress_bar(int(percentage))
                 try:
                     await msg.edit(
-                        f"📊 Indexing Progress 📦 Batch {batch + 1}/{batches}\n"
+                        f"📊 ইনডেক্সিং অগ্রগতি 📦 ব্যাচ {batch + 1}/{batches}\n"
                         f"{progress_bar} <code>{percentage:.1f}%</code>\n\n"
-                        f"Total Messages: <code>{total_messages}</code>\n"
-                        f"Total Fetched: <code>{total_fetch}</code>\n"
-                        f"Fetched: <code>{current}</code>\n"
-                        f"Saved: <code>{total_files}</code>\n"
-                        f"Duplicates: <code>{duplicate}</code>\n"
-                        f"Deleted: <code>{deleted}</code>\n"
-                        f"Non-Media: <code>{no_media + unsupported}</code> (Unsupported: <code>{unsupported}</code>)\n"
-                        f"Errors: <code>{errors}</code>\n"
-                        f"⏱️ Elapsed: <code>{get_readable_time(elapsed)}</code>\n"
-                        f"⏰ ETA: <code>{get_readable_time(eta)}</code>",
-                        reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('Cancel', callback_data='index_cancel')]])
+                        f"মোট মেসেজ: <code>{total_messages}</code>\n"
+                        f"মোট ফেচ হয়েছে: <code>{total_fetch}</code>\n"
+                        f"ফেচ হয়েছে: <code>{current}</code>\n"
+                        f"সংরক্ষিত: <code>{total_files}</code>\n"
+                        f"ডুপ্লিকেট: <code>{duplicate}</code>\n"
+                        f"মুছে ফেলা: <code>{deleted}</code>\n"
+                        f"মিডিয়া নয়: <code>{no_media + unsupported}</code> (অসমর্থিত: <code>{unsupported}</code>)\n"
+                        f"ত্রুটি: <code>{errors}</code>\n"
+                        f"⏱️ অতিবাহিত সময়: <code>{get_readable_time(elapsed)}</code>\n"
+                        f"⏰ আনুমানিক বাকি সময়: <code>{get_readable_time(eta)}</code>",
+                        reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('বাতিল', callback_data='index_cancel')]])
                     )
                 except FloodWait as e:
                     await asyncio.sleep(e.value)
                 except (MessageNotModified, Exception):
                     pass
             elapsed = time.time() - start_time
-            status_title = "🛑 Indexing Cancelled!" if temp.CANCEL else "✅ Indexing Completed!"
+            status_title = "🛑 ইনডেক্সিং বাতিল হয়েছে!" if temp.CANCEL else "✅ ইনডেক্সিং সম্পন্ন হয়েছে!"
             await msg.edit(
                 f"{status_title}\n"
-                f"Total Messages: <code>{total_messages}</code>\n"
-                f"Total Fetched: <code>{total_fetch}</code>\n"
-                f"Fetched: <code>{current}</code>\n"
-                f"Saved: <code>{total_files}</code>\n"
-                f"Duplicates: <code>{duplicate}</code>\n"
-                f"Deleted: <code>{deleted}</code>\n"
-                f"Non-Media: <code>{no_media + unsupported}</code> (Unsupported: <code>{unsupported}</code>)\n"
-                f"Errors: <code>{errors}</code>\n"
-                f"⏱️ Elapsed: <code>{get_readable_time(elapsed)}</code>",
-                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('Close', callback_data='close_data', style=enums.ButtonStyle.DANGER)]])
+                f"মোট মেসেজ: <code>{total_messages}</code>\n"
+                f"মোট ফেচ হয়েছে: <code>{total_fetch}</code>\n"
+                f"ফেচ হয়েছে: <code>{current}</code>\n"
+                f"সংরক্ষিত: <code>{total_files}</code>\n"
+                f"ডুপ্লিকেট: <code>{duplicate}</code>\n"
+                f"মুছে ফেলা: <code>{deleted}</code>\n"
+                f"মিডিয়া নয়: <code>{no_media + unsupported}</code> (অসমর্থিত: <code>{unsupported}</code>)\n"
+                f"ত্রুটি: <code>{errors}</code>\n"
+                f"⏱️ অতিবাহিত সময়: <code>{get_readable_time(elapsed)}</code>",
+                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('বন্ধ করুন', callback_data='close_data', style=enums.ButtonStyle.DANGER)]])
             )
         except Exception as e:
             await msg.edit(
-                f"❌ Error: <code>{e}</code>",
-                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('Close', callback_data='close_data', style=enums.ButtonStyle.DANGER)]])
+                f"❌ ত্রুটি: <code>{e}</code>",
+                reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('বন্ধ করুন', callback_data='close_data', style=enums.ButtonStyle.DANGER)]])
             )
-

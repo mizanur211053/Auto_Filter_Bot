@@ -72,7 +72,7 @@ async def start(client, message):
                 verifiedfiles = f"https://telegram.me/{temp.U_NAME}?start=file_{grp_id}_{file_id}"
             await client.send_message(settings['log'], script.VERIFIED_LOG_TEXT.format(m.from_user.mention, user_id, datetime.now(TZ).strftime('%d %B %Y'), num))
             btn = [[
-                InlineKeyboardButton("✅ ᴄʟɪᴄᴋ ʜᴇʀᴇ ᴛᴏ ɢᴇᴛ ꜰɪʟᴇ ✅", url=verifiedfiles),
+                InlineKeyboardButton("✅ ফাইল পেতে এখানে ক্লিক করুন ✅", url=verifiedfiles),
             ]]
             reply_markup = InlineKeyboardMarkup(btn)
             dlt=await m.reply_photo(
@@ -87,9 +87,9 @@ async def start(client, message):
             return         
         if message.chat.type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
             buttons = [[
-                        InlineKeyboardButton('❤️ ᴀᴅᴅ ᴍᴇ ᴛᴏ ʏᴏᴜʀ ɢʀᴏᴜᴘ ❤️', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
+                        InlineKeyboardButton('❤️ আমাকে আপনার গ্রুপে যোগ করুন ❤️', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
                     ],[
-                        InlineKeyboardButton('🍁 Update Channel 🍁', url=UPDATE_CHNL_LNK)
+                        InlineKeyboardButton('🍁 আপডেট চ্যানেল 🍁', url=UPDATE_CHNL_LNK)
                       ]]
             reply_markup = InlineKeyboardMarkup(buttons)
             await message.reply(script.GSTART_TXT.format(message.from_user.mention if message.from_user else message.chat.title, temp.U_NAME, temp.B_NAME), reply_markup=reply_markup, link_preview_options=LinkPreviewOptions(is_disabled=True))
@@ -105,25 +105,25 @@ async def start(client, message):
             await client.send_message(LOG_CHANNEL, script.LOG_TEXT_P.format(message.from_user.id, message.from_user.mention))
         if len(message.command) != 2:
             buttons = [[
-                        InlineKeyboardButton('🔰 ᴀᴅᴅ ᴍᴇ ᴛᴏ ʏᴏᴜʀ ɢʀᴏᴜᴘ 🔰', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
+                        InlineKeyboardButton('🔰 আমাকে আপনার গ্রুপে যোগ করুন 🔰', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
                     ],[
-                        InlineKeyboardButton(' ʜᴇʟᴘ 📢', callback_data='help'),
-                        InlineKeyboardButton(' ᴀʙᴏᴜᴛ 📖', callback_data='about')
+                        InlineKeyboardButton(' সাহায্য 📢', callback_data='help'),
+                        InlineKeyboardButton(' সম্পর্কে 📖', callback_data='about')
                     ],[
-                        InlineKeyboardButton('ᴛᴏᴘ sᴇᴀʀᴄʜɪɴɢ ⭐', callback_data="topsearch"),
-                        InlineKeyboardButton('ᴜᴘɢʀᴀᴅᴇ 🎟', callback_data="premium_info"),
+                        InlineKeyboardButton('শীর্ষ সার্চ ⭐', callback_data="topsearch"),
+                        InlineKeyboardButton('আপগ্রেড 🎟', callback_data="premium_info"),
                     ]]
             reply_markup = InlineKeyboardMarkup(buttons)
             current_time = datetime.now(TZ)
             curr_time = current_time.hour        
             if curr_time < 12:
-                gtxt = "ɢᴏᴏᴅ ᴍᴏʀɴɪɴɢ 🌞" 
+                gtxt = "শুভ সকাল 🌞" 
             elif curr_time < 17:
-                gtxt = "ɢᴏᴏᴅ ᴀғᴛᴇʀɴᴏᴏɴ 🌓" 
+                gtxt = "শুভ দুপুর 🌓" 
             elif curr_time < 21:
-                gtxt = "ɢᴏᴏᴅ ᴇᴠᴇɴɪɴɢ 🌘"
+                gtxt = "শুভ সন্ধ্যা 🌘"
             else:
-                gtxt = "ɢᴏᴏᴅ ɴɪɢʜᴛ 🌑"
+                gtxt = "শুভ রাত্রি 🌑"
             if len(PICS) == 1:
                 PIC = PICS[0]
             else:
@@ -148,25 +148,25 @@ async def start(client, message):
 
         if len(message.command) == 2 and message.command[1] in ["subscribe", "error", "okay", "help"]:
             buttons = [[
-                        InlineKeyboardButton('🔰 ᴀᴅᴅ ᴍᴇ ᴛᴏ ʏᴏᴜʀ ɢʀᴏᴜᴘ 🔰', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
+                        InlineKeyboardButton('🔰 আমাকে আপনার গ্রুপে যোগ করুন 🔰', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
                     ],[
-                        InlineKeyboardButton(' ʜᴇʟᴘ 📢', callback_data='help'),
-                        InlineKeyboardButton(' ᴀʙᴏᴜᴛ 📖', callback_data='about')
+                        InlineKeyboardButton(' সাহায্য 📢', callback_data='help'),
+                        InlineKeyboardButton(' সম্পর্কে 📖', callback_data='about')
                     ],[
-                        InlineKeyboardButton('ᴛᴏᴘ sᴇᴀʀᴄʜɪɴɢ ⭐', callback_data="topsearch"),
-                        InlineKeyboardButton('ᴜᴘɢʀᴀᴅᴇ 🎟', callback_data="premium_info"),
+                        InlineKeyboardButton('শীর্ষ সার্চ ⭐', callback_data="topsearch"),
+                        InlineKeyboardButton('আপগ্রেড 🎟', callback_data="premium_info"),
                     ]]
             reply_markup = InlineKeyboardMarkup(buttons)
             current_time = datetime.now(TZ)
             curr_time = current_time.hour        
             if curr_time < 12:
-                gtxt = "ɢᴏᴏᴅ ᴍᴏʀɴɪɴɢ 🌞" 
+                gtxt = "শুভ সকাল 🌞" 
             elif curr_time < 17:
-                gtxt = "ɢᴏᴏᴅ ᴀғᴛᴇʀɴᴏᴏɴ 🌓" 
+                gtxt = "শুভ দুপুর 🌓" 
             elif curr_time < 21:
-                gtxt = "ɢᴏᴏᴅ ᴇᴠᴇɴɪɴɢ 🌘"
+                gtxt = "শুভ সন্ধ্যা 🌘"
             else:
-                gtxt = "ɢᴏᴏᴅ ɴɪɢʜᴛ 🌑"
+                gtxt = "শুভ রাত্রি 🌑"
             if len(PICS) == 1:
                 PIC = PICS[0]
             else:
@@ -192,7 +192,7 @@ async def start(client, message):
             try:
                 user_id = int(message.command[1].split("_")[1])
             except ValueError:
-                await message.reply_text("<b>‼️ ɪɴᴠᴀʟɪᴅ ʀᴇꜰᴇʀ!</b>")
+                await message.reply_text("<b>‼️ অবৈধ রেফার!</b>")
                 return
             if user_id == message.from_user.id:
                 await message.reply_text(script.REFER_SELF_ALRT)
@@ -220,11 +220,11 @@ async def start(client, message):
                     await db.update_user(user_data)  # Use the update_user method to update or insert user data		    
                     await client.send_message(
                         chat_id=user_id,
-                        text=f"<b>Hᴇʏ {uss.mention}\n\nYᴏᴜ ɢᴏᴛ 1 ᴍᴏɴᴛʜ ᴘʀᴇᴍɪᴜᴍ sᴜʙsᴄʀɪᴘᴛɪᴏɴ ʙʏ ɪɴᴠɪᴛɪɴɢ 10 ᴜsᴇʀs ❗</b>",
+                        text=f"<b>হ্যালো {uss.mention}\n\nআপনি 10 জন ব্যবহারকারীকে আমন্ত্রণ জানিয়ে 1 মাসের প্রিমিয়াম সাবস্ক্রিপশন পেয়েছেন ❗</b>",
                         link_preview_options=LinkPreviewOptions(is_disabled=True)              
                     )
                 for admin in ADMINS:
-                    await client.send_message(chat_id=admin, text=f"Sᴜᴄᴄᴇss ғᴜʟʟʏ ᴛᴀsᴋ ᴄᴏᴍᴘʟᴇᴛᴇᴅ ʙʏ ᴛʜɪs ᴜsᴇʀ:\n\nuser Nᴀᴍᴇ: {uss.mention}\n\nUsᴇʀ ɪᴅ: {uss.id}!")	
+                    await client.send_message(chat_id=admin, text=f"এই ব্যবহারকারী সফলভাবে কাজটি সম্পন্ন করেছেন:\n\nব্যবহারকারীর নাম: {uss.mention}\n\nব্যবহারকারীর আইডি: {uss.id}!")	
             else:
                 referdb.add_refer_points(user_id, fromuse)
                 await message.reply_text(script.REFER_INVITED_ALRT.format(uss.mention))
@@ -233,11 +233,11 @@ async def start(client, message):
 
         if len(message.command) == 2 and message.command[1] in ["premium"]:
             buttons = [[
-                        InlineKeyboardButton('📲 ꜱᴇɴᴅ ᴘᴀʏᴍᴇɴᴛ ꜱᴄʀᴇᴇɴꜱʜᴏᴛ', url=OWNER_LNK)
+                        InlineKeyboardButton('📲 পেমেন্টের স্ক্রিনশট পাঠান', url=OWNER_LNK)
                       ],[
-                        InlineKeyboardButton('UPI ID Copy Karein ??', copy_text=CopyTextButton(text=OWNER_UPI_ID), style=enums.ButtonStyle.PRIMARY)
+                        InlineKeyboardButton('UPI আইডি কপি করুন ??', copy_text=CopyTextButton(text=OWNER_UPI_ID), style=enums.ButtonStyle.PRIMARY)
                       ],[
-                        InlineKeyboardButton('❌ ᴄʟᴏꜱᴇ ❌', callback_data='close_data', style=enums.ButtonStyle.DANGER)
+                        InlineKeyboardButton('❌ বন্ধ করুন ❌', callback_data='close_data', style=enums.ButtonStyle.DANGER)
                       ]]
             reply_markup = InlineKeyboardMarkup(buttons)
             await message.reply_photo(
@@ -295,7 +295,7 @@ async def start(client, message):
                     if len(message.command) > 1 and "_" in message.command[1]:
                         kk, file_id = message.command[1].split("_", 1)
                         btn.append([
-                            InlineKeyboardButton("♻️ ᴛʀʏ ᴀɢᴀɪɴ ♻️", callback_data=f"checksub#{kk}#{file_id}")
+                            InlineKeyboardButton("♻️ আবার চেষ্টা করুন ♻️", callback_data=f"checksub#{kk}#{file_id}")
                         ])
                     reply_markup = InlineKeyboardMarkup(btn)
                     photo = random.choice(FSUB_PICS) if FSUB_PICS else "https://graph.org/file/7478ff3eac37f4329c3d8.jpg"
@@ -335,9 +335,9 @@ async def start(client, message):
                         else:
                             howtodownload = settings.get('tutorial_2', TUTORIAL_2) if is_second_shortener else settings.get('tutorial', TUTORIAL)
                         buttons = [[
-                            InlineKeyboardButton(text="♻️ ᴄʟɪᴄᴋ ʜᴇʀᴇ ᴛᴏ ᴠᴇʀɪꜰʏ ♻️", url=verify)
+                            InlineKeyboardButton(text="♻️ যাচাই করতে এখানে ক্লিক করুন ♻️", url=verify)
                         ],[
-                            InlineKeyboardButton(text="⁉️ ʜᴏᴡ ᴛᴏ ᴠᴇʀɪꜰʏ ⁉️", url=howtodownload)
+                            InlineKeyboardButton(text="⁉️ কীভাবে যাচাই করবেন ⁉️", url=howtodownload)
                         ]]
                         reply_markup=InlineKeyboardMarkup(buttons)
                         if await db.user_verified(user_id): 
@@ -363,7 +363,7 @@ async def start(client, message):
             try:
                 files = temp.GETALL.get(file_id)
                 if not files:
-                    return await message.reply('<b><i>ɴᴏ ꜱᴜᴄʜ ꜰɪʟᴇ ᴇxɪꜱᴛꜱ !</b></i>')
+                    return await message.reply('<b><i>এমন কোনো ফাইল নেই !</b></i>')
                 send_allfiles = []
                 cover = None
                 for file in files:
@@ -408,10 +408,10 @@ async def start(client, message):
                 await asyncio.sleep(DELETE_TIME)
                 if send_allfiles:
                     await client.delete_messages(chat_id=message.from_user.id, message_ids=[x.id for x in send_allfiles])
-                await k.edit_text("<b>ʏᴏᴜʀ ᴀʟʟ ᴠɪᴅᴇᴏꜱ/ꜰɪʟᴇꜱ ᴀʀᴇ ᴅᴇʟᴇᴛᴇᴅ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ !\nᴋɪɴᴅʟʏ ꜱᴇᴀʀᴄʜ ᴀɢᴀɪɴ</b>")
+                await k.edit_text("<b>আপনার সব ভিডিও/ফাইল সফলভাবে মুছে ফেলা হয়েছে !\nঅনুগ্রহ করে আবার সার্চ করুন</b>")
                 return
             except MediaEmpty:
-                await message.reply('<b>⚠️ ꜰɪʟᴇ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ. ᴘʟᴇᴀꜱᴇ ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ!</b>')
+                await message.reply('<b>⚠️ ফাইলটি বর্তমানে পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন!</b>')
                 return
             except Exception as e:
                 logger.exception("Error in allfiles handler: %s", e)
@@ -462,14 +462,14 @@ async def start(client, message):
                 k = await msg.reply(script.DEL_MSG.format(get_time(DELETE_TIME)), parse_mode=enums.ParseMode.HTML)
                 await asyncio.sleep(DELETE_TIME)
                 await msg.delete()
-                await k.edit_text("<b>ʏᴏᴜʀ ᴠɪᴅᴇᴏ / ꜰɪʟᴇ ɪꜱ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴅᴇʟᴇᴛᴇᴅ !!</b>")
+                await k.edit_text("<b>আপনার ভিডিও / ফাইল সফলভাবে মুছে ফেলা হয়েছে !!</b>")
                 return
             except MediaEmpty:
-                return await message.reply('<b>⚠️ ꜰɪʟᴇ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ. ᴘʟᴇᴀꜱᴇ ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ!</b>')
+                return await message.reply('<b>⚠️ ফাইলটি বর্তমানে পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন!</b>')
             except Exception as e:
                 logger.exception("Error in file details: %s", e)
                 pass
-            return await message.reply('<b>❌ ɴᴏ ꜱᴜᴄʜ ꜰɪʟᴇ ᴇxɪꜱᴛꜱ !</b>')
+            return await message.reply('<b>❌ এমন কোনো ফাইল নেই !</b>')
 
         files = files_[0]
         title = clean_filename(files.file_name)
@@ -508,12 +508,12 @@ async def start(client, message):
         k = await msg.reply(script.DEL_MSG.format(get_time(DELETE_TIME)), parse_mode=enums.ParseMode.HTML)
         await asyncio.sleep(DELETE_TIME)
         await msg.delete()
-        await k.edit_text("<b>ʏᴏᴜʀ ᴠɪᴅᴇᴏ / ꜰɪʟᴇ ɪꜱ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴅᴇʟᴇᴛᴇᴅ !!</b>")
+        await k.edit_text("<b>আপনার ভিডিও / ফাইল সফলভাবে মুছে ফেলা হয়েছে !!</b>")
         return
     except StopPropagation:
         raise
     except MediaEmpty:
-        return await message.reply('<b>⚠️ ꜰɪʟᴇ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ. ᴘʟᴇᴀꜱᴇ ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ!</b>')
+        return await message.reply('<b>⚠️ ফাইলটি বর্তমানে পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন!</b>')
     except Exception as e:
         logger.exception(f"Error In /start command - {e}")
         pass
@@ -521,31 +521,31 @@ async def start(client, message):
 async def stream_buttons(user_id: int, file_id: str):
     if STREAM_MODE and not PREMIUM_STREAM_MODE:
         return [
-            [InlineKeyboardButton('🚀 ꜰᴀꜱᴛ ᴅᴏᴡɴʟᴏᴀᴅ / ᴡᴀᴛᴄʜ ᴏɴʟɪɴᴇ 🖥️', callback_data=f'generate_stream_link:{file_id}')],
-            [InlineKeyboardButton('ℹ️ ᴠɪᴇᴡ ᴀᴜᴅɪᴏ & ꜱᴜʙꜱ ɪɴꜰᴏ ℹ️', callback_data=f'extract_data:{file_id}')],
-            [InlineKeyboardButton('📌 ᴊᴏɪɴ ᴜᴘᴅᴀᴛᴇꜱ ᴄʜᴀɴɴᴇʟ 📌', url=UPDATE_CHNL_LNK)]
+            [InlineKeyboardButton('🚀 দ্রুত ডাউনলোড / অনলাইনে দেখুন 🖥️', callback_data=f'generate_stream_link:{file_id}')],
+            [InlineKeyboardButton('ℹ️ অডিও ও সাবটাইটেলের তথ্য দেখুন ℹ️', callback_data=f'extract_data:{file_id}')],
+            [InlineKeyboardButton('📌 আপডেট চ্যানেলে যোগ দিন 📌', url=UPDATE_CHNL_LNK)]
         ]
     elif STREAM_MODE and PREMIUM_STREAM_MODE:
         if not await db.has_premium_access(user_id):
             return [
-                [InlineKeyboardButton('🚀 ꜰᴀꜱᴛ ᴅᴏᴡɴʟᴏᴀᴅ / ᴡᴀᴛᴄʜ ᴏɴʟɪɴᴇ 🖥️', callback_data='prestream')],
-                [InlineKeyboardButton('ℹ️ ᴠɪᴇᴡ ᴀᴜᴅɪᴏ & ꜱᴜʙꜱ ɪɴꜰᴏ ℹ️', callback_data='prestream')],
-                [InlineKeyboardButton('📌 ᴊᴏɪɴ ᴜᴘᴅᴀᴛᴇꜱ ᴄʜᴀɴɴᴇʟ 📌', url=UPDATE_CHNL_LNK)]
+                [InlineKeyboardButton('🚀 দ্রুত ডাউনলোড / অনলাইনে দেখুন 🖥️', callback_data='prestream')],
+                [InlineKeyboardButton('ℹ️ অডিও ও সাবটাইটেলের তথ্য দেখুন ℹ️', callback_data='prestream')],
+                [InlineKeyboardButton('📌 আপডেট চ্যানেলে যোগ দিন 📌', url=UPDATE_CHNL_LNK)]
             ]
         else:
             return [
-                [InlineKeyboardButton('🚀 ꜰᴀꜱᴛ ᴅᴏᴡɴʟᴏᴀᴅ / ᴡᴀᴛᴄʜ ᴏɴʟɪɴᴇ 🖥️', callback_data=f'generate_stream_link:{file_id}')],
-                [InlineKeyboardButton('ℹ️ ᴠɪᴇᴡ ᴀᴜᴅɪᴏ & ꜱᴜʙꜱ ɪɴꜰᴏ ℹ️', callback_data=f'extract_data:{file_id}')],
-                [InlineKeyboardButton('📌 ᴊᴏɪɴ ᴜᴘᴅᴀᴛᴇꜱ ᴄʜᴀɴɴᴇʟ 📌', url=UPDATE_CHNL_LNK)]
+                [InlineKeyboardButton('🚀 দ্রুত ডাউনলোড / অনলাইনে দেখুন 🖥️', callback_data=f'generate_stream_link:{file_id}')],
+                [InlineKeyboardButton('ℹ️ অডিও ও সাবটাইটেলের তথ্য দেখুন ℹ️', callback_data=f'extract_data:{file_id}')],
+                [InlineKeyboardButton('📌 আপডেট চ্যানেলে যোগ দিন 📌', url=UPDATE_CHNL_LNK)]
             ]
     else:
-        return [[InlineKeyboardButton('📌 ᴊᴏɪɴ ᴜᴘᴅᴀᴛᴇꜱ ᴄʜᴀɴɴᴇʟ 📌', url=UPDATE_CHNL_LNK)]]
+        return [[InlineKeyboardButton('📌 আপডেট চ্যানেলে যোগ দিন 📌', url=UPDATE_CHNL_LNK)]]
     
 @Client.on_message(filters.command('logs') & filters.user(ADMINS))
 async def log_file(client, message):
     """Send log file"""
     try:
-        await message.reply_document('DreamXlogs.txt', caption="📑 **ʟᴏɢꜱ**")
+        await message.reply_document('DreamXlogs.txt', caption="📑 **লগ**")
     except Exception as e:
         await message.reply(str(e))
 
@@ -554,9 +554,9 @@ async def save_file_handler(client, message):
     """Save file to database"""
     reply = message.reply_to_message
     if reply and reply.media:
-        msg = await message.reply("Pʀᴏᴄᴇssɪɴɢ...⏳")
+        msg = await message.reply("প্রসেস হচ্ছে...⏳")
     else:
-        await message.reply('Rᴇᴘʟʏ ᴛᴏ ғɪʟᴇ ᴡɪᴛʜ /save ᴡʜɪᴄʜ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ sᴀᴠᴇ')
+        await message.reply('যে ফাইলটি সংরক্ষণ করতে চান, সেটিতে /save দিয়ে রিপ্লাই দিন')
         return
 
     try:
@@ -565,7 +565,7 @@ async def save_file_handler(client, message):
             if media is not None:
                 break
         else:
-            await msg.edit('Tʜɪs ɪs ɴᴏᴛ sᴜᴘᴘᴏʀᴛᴇᴅ ғɪʟᴇ ғᴏʀᴍᴀᴛ')
+            await msg.edit('এটি সমর্থিত ফাইল ফরম্যাট নয়')
             return
         
         file_id, file_ref = unpack_new_file_id(media.file_id)
@@ -573,16 +573,16 @@ async def save_file_handler(client, message):
         media.caption = reply.caption
         success, status = await save_file(media)
         if success:
-            await msg.edit('Fɪʟᴇ ɪs sᴜᴄᴄᴇssғᴜʟʟʏ sᴀᴠᴇᴅ ᴛᴏ ᴅᴀᴛᴀʙᴀsᴇ ✅')
+            await msg.edit('ফাইলটি সফলভাবে ডাটাবেসে সংরক্ষণ করা হয়েছে ✅')
         elif status == 0:
-            await msg.edit('Fɪʟᴇ ᴀʟʀᴇᴀᴅʏ ᴇxɪsᴛs ɪɴ ᴅᴀᴛᴀʙᴀsᴇ ⚠️')
+            await msg.edit('ফাইলটি ইতিমধ্যে ডাটাবেসে আছে ⚠️')
         elif status == 2:
-            await msg.edit('Eʀʀᴏʀ: Fɪʟᴇ ᴠᴀʟɪᴅᴀᴛɪᴏɴ ғᴀɪʟᴇᴅ ❌')
+            await msg.edit('ত্রুটি: ফাইল যাচাই ব্যর্থ হয়েছে ❌')
         else:
-            await msg.edit('Eʀʀᴏʀ: Fᴀɪʟᴇᴅ ᴛᴏ sᴀᴠᴇ ғɪʟᴇ ❌')
+            await msg.edit('ত্রুটি: ফাইল সংরক্ষণ করা যায়নি ❌')
     except Exception as e:
         logger.exception("Error saving file: %s", e)
-        await msg.edit(f'Aɴ ᴜɴᴇxᴘᴇᴄᴛᴇᴅ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ: {e} ❌')
+        await msg.edit(f'একটি অপ্রত্যাশিত ত্রুটি ঘটেছে: {e} ❌')
 
 
 @Client.on_message(filters.command('delete') & filters.user(ADMINS))
@@ -590,9 +590,9 @@ async def delete(client, message):
     """Delete file from database"""
     reply = message.reply_to_message
     if reply and reply.media:
-        msg = await message.reply("Pʀᴏᴄᴇssɪɴɢ...⏳")
+        msg = await message.reply("প্রসেস হচ্ছে...⏳")
     else:
-        await message.reply('Rᴇᴘʟʏ ᴛᴏ ғɪʟᴇ ᴡɪᴛʜ /delete ᴡʜɪᴄʜ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ᴅᴇʟᴇᴛᴇ')
+        await message.reply('যে ফাইলটি মুছতে চান, সেটিতে /delete দিয়ে রিপ্লাই দিন')
         return
 
     for file_type in ("document", "video", "audio"):
@@ -600,7 +600,7 @@ async def delete(client, message):
         if media is not None:
             break
     else:
-        await msg.edit('Tʜɪs ɪs ɴᴏᴛ sᴜᴘᴘᴏʀᴛᴇᴅ ғɪʟᴇ ғᴏʀᴍᴀᴛ')
+        await msg.edit('এটি সমর্থিত ফাইল ফরম্যাট নয়')
         return
     
     file_id, file_ref = unpack_new_file_id(media.file_id)
@@ -613,7 +613,7 @@ async def delete(client, message):
             '_id': file_id,
         })
     if result.deleted_count:
-        await msg.edit('Fɪʟᴇ ɪs sᴜᴄᴄᴇssғᴜʟʟʏ ᴅᴇʟᴇᴛᴇᴅ ғʀᴏᴍ ᴅᴀᴛᴀʙᴀsᴇ ✅')
+        await msg.edit('ফাইলটি সফলভাবে ডাটাবেস থেকে মুছে ফেলা হয়েছে ✅')
     else:
         file_name = re.sub(r"(_|\-|\.|\+)", " ", str(media.file_name))
         result = await Media.collection.delete_many({
@@ -622,7 +622,7 @@ async def delete(client, message):
             'mime_type': media.mime_type
             })
         if result.deleted_count:
-            await msg.edit('Fɪʟᴇ ɪs sᴜᴄᴄᴇssғᴜʟʟʏ ᴅᴇʟᴇᴛᴇᴅ ғʀᴏᴍ ᴅᴀᴛᴀʙᴀsᴇ ✅')
+            await msg.edit('ফাইলটি সফলভাবে ডাটাবেস থেকে মুছে ফেলা হয়েছে ✅')
         else:
             result = await Media2.collection.delete_many({
                 'file_name': file_name,
@@ -630,7 +630,7 @@ async def delete(client, message):
                 'mime_type': media.mime_type
             })
             if result.deleted_count:
-                await msg.edit('Fɪʟᴇ ɪs sᴜᴄᴄᴇssғᴜʟʟʏ ᴅᴇʟᴇᴛᴇᴅ ғʀᴏᴍ ᴅᴀᴛᴀʙᴀsᴇ')
+                await msg.edit('ফাইলটি সফলভাবে ডাটাবেস থেকে মুছে ফেলা হয়েছে')
             else:
                 result = await Media.collection.delete_many({
                     'file_name': media.file_name,
@@ -638,7 +638,7 @@ async def delete(client, message):
                     'mime_type': media.mime_type
                 })
                 if result.deleted_count:
-                    await msg.edit('Fɪʟᴇ ɪs sᴜᴄᴄᴇssғᴜʟʟʏ ᴅᴇʟᴇᴛᴇᴅ ғʀᴏᴍ ᴅᴀᴛᴀʙᴀsᴇ ✅')
+                    await msg.edit('ফাইলটি সফলভাবে ডাটাবেস থেকে মুছে ফেলা হয়েছে ✅')
                 else:
                     result = await Media2.collection.delete_many({
                         'file_name': media.file_name,
@@ -646,25 +646,25 @@ async def delete(client, message):
                         'mime_type': media.mime_type
                     })
                     if result.deleted_count:
-                        await msg.edit('Fɪʟᴇ ɪs sᴜᴄᴄᴇssғᴜʟʟʏ ᴅᴇʟᴇᴛᴇᴅ ғʀᴏᴍ ᴅᴀᴛᴀʙᴀsᴇ ✅')
+                        await msg.edit('ফাইলটি সফলভাবে ডাটাবেস থেকে মুছে ফেলা হয়েছে ✅')
                     else:
-                        await msg.edit('Fɪʟᴇ ɴᴏᴛ ғᴏᴜɴᴅ ɪɴ ᴅᴀᴛᴀʙᴀsᴇ ❌')
+                        await msg.edit('ডাটাবেসে ফাইলটি পাওয়া যায়নি ❌')
 
 
 @Client.on_message(filters.command('deleteall') & filters.user(ADMINS))
 async def delete_all_index(client, message):
     await message.reply_text(
-        'ᴛʜɪꜱ ᴡɪʟʟ ᴅᴇʟᴇᴛᴇ ᴀʟʟ ʏᴏᴜʀ ɪɴᴅᴇxᴇᴅ ꜰɪʟᴇꜱ !\nᴅᴏ ʏᴏᴜ ꜱᴛɪʟʟ ᴡᴀɴᴛ ᴛᴏ ᴄᴏɴᴛɪɴᴜᴇ ?',
+        'এতে আপনার সব ইনডেক্স করা ফাইল মুছে যাবে !\nআপনি কি তবুও চালিয়ে যেতে চান ?',
         reply_markup=InlineKeyboardMarkup(
             [
                 [
                     InlineKeyboardButton(
-                        text="⚠️ ʏᴇꜱ ⚠️", callback_data="autofilter_delete", style=enums.ButtonStyle.DANGER
+                        text="⚠️ হ্যাঁ ⚠️", callback_data="autofilter_delete", style=enums.ButtonStyle.DANGER
                     )
                 ],
                 [
                     InlineKeyboardButton(
-                        text="❌ ɴᴏ ❌", callback_data="close_data"
+                        text="❌ না ❌", callback_data="close_data"
                     )
                 ],
             ]
@@ -675,7 +675,7 @@ async def delete_all_index(client, message):
 async def settings(client, message):
     user_id = message.from_user.id if message.from_user else None
     if not user_id:
-        return await message.reply("ʏᴏᴜ'ʀᴇ ᴀɴᴏɴʏᴍᴏᴜꜱ ᴀᴅᴍɪɴ.")
+        return await message.reply("আপনি বেনামী অ্যাডমিন।")
     chat_type = message.chat.type
     if chat_type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
         grp_id = message.chat.id
@@ -683,12 +683,12 @@ async def settings(client, message):
             return await message.reply_text(script.NT_ADMIN_ALRT_TXT)
         await db.connect_group(grp_id, user_id)
         btn = [[
-                InlineKeyboardButton("👤 ᴏᴘᴇɴ ɪɴ ᴘʀɪᴠᴀᴛᴇ ᴄʜᴀᴛ 👤", callback_data=f"opnsetpm#{grp_id}")
+                InlineKeyboardButton("👤 প্রাইভেট চ্যাটে খুলুন 👤", callback_data=f"opnsetpm#{grp_id}")
               ],[
-                InlineKeyboardButton("👥 ᴏᴘᴇɴ ʜᴇʀᴇ 👥", callback_data=f"opnsetgrp#{grp_id}")
+                InlineKeyboardButton("👥 এখানে খুলুন 👥", callback_data=f"opnsetgrp#{grp_id}")
               ]]
         await message.reply_text(
-                text="<b>ᴡʜᴇʀᴇ ᴅᴏ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ᴏᴘᴇɴ ꜱᴇᴛᴛɪɴɢꜱ ᴍᴇɴᴜ ? ⚙️</b>",
+                text="<b>আপনি কোথায় সেটিংস মেনু খুলতে চান ? ⚙️</b>",
                 reply_markup=InlineKeyboardMarkup(btn),
                 link_preview_options=LinkPreviewOptions(is_disabled=True),
                 parse_mode=enums.ParseMode.HTML
@@ -696,7 +696,7 @@ async def settings(client, message):
     elif chat_type == enums.ChatType.PRIVATE:
         connected_groups = await db.get_connected_grps(user_id)
         if not connected_groups:
-            return await message.reply_text("Nᴏ Cᴏɴɴᴇᴄᴛᴇᴅ Gʀᴏᴜᴘs Fᴏᴜɴᴅ .")
+            return await message.reply_text("কোনো সংযুক্ত গ্রুপ পাওয়া যায়নি ।")
         group_list = []
         for group in connected_groups:
             try:
@@ -705,9 +705,9 @@ async def settings(client, message):
             except Exception:
                 pass
         await message.reply_text(
-                    "⚠️ ꜱᴇʟᴇᴄᴛ ᴛʜᴇ ɢʀᴏᴜᴘ ᴡʜᴏꜱᴇ ꜱᴇᴛᴛɪɴɢꜱ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ᴄʜᴀɴɢᴇ.\n\n"
-                    "ɪꜰ ʏᴏᴜʀ ɢʀᴏᴜᴘ ɪꜱ ɴᴏᴛ ꜱʜᴏᴡɪɴɢ ʜᴇʀᴇ,\n"
-                    "ᴜꜱᴇ /reload ɪɴ ᴛʜᴀᴛ ɢʀᴏᴜᴘ ᴀɴᴅ ɪᴛ ᴡɪʟʟ ᴀᴘᴘᴇᴀʀ ʜᴇʀᴇ.",
+                    "⚠️ যে গ্রুপের সেটিংস পরিবর্তন করতে চান, সেটি নির্বাচন করুন।\n\n"
+                    "আপনার গ্রুপটি এখানে না দেখালে,\n"
+                    "সেই গ্রুপে /reload ব্যবহার করুন, তাহলে এটি এখানে দেখা যাবে।",
                     reply_markup=InlineKeyboardMarkup(group_list)
                 )
 
@@ -716,10 +716,10 @@ async def connect_group(client, message):
     user_id = message.from_user.id
     if message.chat.type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
         await db.connect_group(message.chat.id, user_id)
-        await message.reply_text("Gʀᴏᴜᴘ Rᴇʟᴏᴀᴅᴇᴅ ✅ Nᴏᴡ Yᴏᴜ Cᴀɴ Mᴀɴᴀɢᴇ Tʜɪs Gʀᴏᴜᴘ Fʀᴏᴍ PM.")
+        await message.reply_text("গ্রুপ রিলোড হয়েছে ✅ এখন আপনি PM থেকে এই গ্রুপটি পরিচালনা করতে পারবেন।")
     elif message.chat.type == enums.ChatType.PRIVATE:
         if len(message.command) < 2:
-            await message.reply_text("Example: /reload 123456789")
+            await message.reply_text("উদাহরণ: /reload 123456789")
             return
         try:
             group_id = int(message.command[1])
@@ -728,19 +728,19 @@ async def connect_group(client, message):
                 return
             chat = await client.get_chat(group_id)
             await db.connect_group(group_id, user_id)
-            await message.reply_text(f"Lɪɴᴋᴇᴅ sᴜᴄᴄᴇssғᴜʟʟʏ ✅ {chat.title} ᴛᴏ PM.")
+            await message.reply_text(f"সফলভাবে সংযুক্ত হয়েছে ✅ {chat.title} PM-এর সাথে।")
         except Exception:
-            await message.reply_text("Invalid group ID or error occurred.")
+            await message.reply_text("অবৈধ গ্রুপ আইডি অথবা ত্রুটি ঘটেছে।")
 
 @Client.on_message(filters.command('set_template'))
 async def save_template(client, message):
-    sts = await message.reply("ᴄʜᴇᴄᴋɪɴɢ ᴛᴇᴍᴘʟᴀᴛᴇ...")
+    sts = await message.reply("টেমপ্লেট যাচাই করা হচ্ছে...")
     user_id = message.from_user.id if message.from_user else None
     if not user_id:
-        return await message.reply("ʏᴏᴜ'ʀᴇ ᴀɴᴏɴʏᴍᴏᴜꜱ ᴀᴅᴍɪɴ.")
+        return await message.reply("আপনি বেনামী অ্যাডমিন।")
 
     if message.chat.type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        return await sts.edit("⚠️ ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ɪɴ ᴀ ɢʀᴏᴜᴘ ᴄʜᴀᴛ.")
+        return await sts.edit("⚠️ এই কমান্ডটি গ্রুপ চ্যাটে ব্যবহার করুন।")
 
     group_id = message.chat.id
     title = message.chat.title
@@ -748,12 +748,12 @@ async def save_template(client, message):
         await message.reply_text(script.NT_ADMIN_ALRT_TXT)
         return
     if len(message.command) < 2:
-        return await sts.edit("⚠️ ɴᴏ ᴛᴇᴍᴘʟᴀᴛᴇ ᴘʀᴏᴠɪᴅᴇᴅ!")
+        return await sts.edit("⚠️ কোনো টেমপ্লেট দেওয়া হয়নি!")
 
     template = message.text.split(" ", 1)[1]
     await save_group_settings(group_id, 'template', template)
     await sts.edit(
-        f"✅ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴜᴘᴅᴀᴛᴇᴅ ᴛᴇᴍᴘʟᴀᴛᴇ ꜰᴏʀ <code>{title}</code> ᴛᴏ:\n\n{template}"
+        f"✅ <code>{title}</code>-এর টেমপ্লেট সফলভাবে আপডেট করা হয়েছে:\n\n{template}"
     )
 
 
@@ -763,7 +763,7 @@ async def requests(client, message):
     if message.chat.id != SUPPORT_CHAT_ID:
         return
     if not message.from_user:
-        return await message.reply_text("<b>⚠️ ᴜɴᴀʙʟᴇ ᴛᴏ ɪᴅᴇɴᴛɪꜰʏ ʏᴏᴜ.</b>")
+        return await message.reply_text("<b>⚠️ আপনাকে শনাক্ত করা যাচ্ছে না।</b>")
     
     reporter = str(message.from_user.id)
     mention = message.from_user.mention
@@ -779,16 +779,16 @@ async def requests(client, message):
 
     content = content.strip()
     if len(content) < 3:
-        return await message.reply_text("<b>ʏᴏᴜ ᴍᴜꜱᴛ ᴛʏᴘᴇ ᴀʙᴏᴜᴛ ʏᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ [ᴍɪɴɪᴍᴜᴍ 3 ᴄʜᴀʀᴀᴄᴛᴇʀꜱ]. ʀᴇǫᴜᴇꜱᴛꜱ ᴄᴀɴ'ᴛ ʙᴇ ᴇᴍᴘᴛʏ.</b>")
+        return await message.reply_text("<b>আপনার অনুরোধ সম্পর্কে লিখতে হবে [কমপক্ষে 3টি অক্ষর]। অনুরোধ খালি রাখা যাবে না।</b>")
     
     reported_post: Message | None = None
     try:
         btn = [[
-            InlineKeyboardButton('ᴠɪᴇᴡ ʀᴇǫᴜᴇꜱᴛ', url=msg_link),
-            InlineKeyboardButton('ꜱʜᴏᴡ ᴏᴘᴛɪᴏɴꜱ', callback_data=f'show_option#{reporter}')
+            InlineKeyboardButton('অনুরোধ দেখুন', url=msg_link),
+            InlineKeyboardButton('অপশন দেখুন', callback_data=f'show_option#{reporter}')
         ]]
-        req_text = f"<b>📝 ʀᴇǫᴜᴇꜱᴛ : <u>{content}</u>\n\n📚 ʀᴇᴘᴏʀᴛᴇᴅ ʙʏ : {mention}\n📖 ʀᴇᴘᴏʀᴛᴇʀ ɪᴅ : {reporter}\n\n</b>"
-        warning_text = "<b>⚠️ ʀᴇǫᴜᴇꜱᴛ ᴄʜᴀɴɴᴇʟ ɪꜱ ɴᴏᴛ ꜱᴇᴛ.</b>"
+        req_text = f"<b>📝 অনুরোধ : <u>{content}</u>\n\n📚 অনুরোধ করেছেন : {mention}\n📖 অনুরোধকারীর আইডি : {reporter}\n\n</b>"
+        warning_text = "<b>⚠️ অনুরোধ চ্যানেল সেট করা হয়নি।</b>"
         if REQST_CHANNEL is not None:
             try:
                 reported_post = await client.send_message(chat_id=REQST_CHANNEL, text=req_text, reply_markup=InlineKeyboardMarkup(btn))
@@ -802,7 +802,7 @@ async def requests(client, message):
                 reported_post = await client.send_message(chat_id=admin, text=req_text, reply_markup=InlineKeyboardMarkup(btn))
     except Exception:
         logger.exception("Request failed")
-        return await message.reply_text( "<b>⚠️ ꜱᴏᴍᴇᴛʜɪɴɢ ᴡᴇɴᴛ ᴡʀᴏɴɢ. ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ.</b>")
+        return await message.reply_text( "<b>⚠️ কিছু একটা সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।</b>")
 
     if reported_post and REQST_CHANNEL is not None:
         try:
@@ -816,22 +816,22 @@ async def requests(client, message):
                     logger.exception("Failed to create invite link")
                     invite_link = None
             if invite_link:
-                btn = [[InlineKeyboardButton('ᴊᴏɪɴ ᴄʜᴀɴɴᴇʟ', url=invite_link)]]
+                btn = [[InlineKeyboardButton('চ্যানেলে যোগ দিন', url=invite_link)]]
                 if getattr(reported_post, "link", None):
-                    btn[0].append(InlineKeyboardButton('ᴠɪᴇᴡ ʀᴇǫᴜᴇꜱᴛ', url=reported_post.link))
-                await message.reply_text("<b>ʏᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ʜᴀꜱ ʙᴇᴇɴ ᴀᴅᴅᴇᴅ! ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ ꜰᴏʀ ꜱᴏᴍᴇ ᴛɪᴍᴇ.\n\nᴊᴏɪɴ ᴄʜᴀɴɴᴇʟ ꜰɪʀꜱᴛ & ᴠɪᴇᴡ ʀᴇǫᴜᴇꜱᴛ.</b>", reply_markup=InlineKeyboardMarkup(btn))
+                    btn[0].append(InlineKeyboardButton('অনুরোধ দেখুন', url=reported_post.link))
+                await message.reply_text("<b>আপনার অনুরোধ যোগ করা হয়েছে! অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।\n\nআগে চ্যানেলে যোগ দিন এবং অনুরোধটি দেখুন।</b>", reply_markup=InlineKeyboardMarkup(btn))
             else:
-                await message.reply_text("<b>ʏᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ʜᴀꜱ ʙᴇᴇɴ ᴀᴅᴅᴇᴅ! ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ ꜰᴏʀ ꜱᴏᴍᴇ ᴛɪᴍᴇ.</b>")
+                await message.reply_text("<b>আপনার অনুরোধ যোগ করা হয়েছে! অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করুন।</b>")
         except Exception:
             logger.exception("Failed to send request confirmation")
-            await message.reply_text("<b>⚠️ ꜱᴏᴍᴇᴛʜɪɴɢ ᴡᴇɴᴛ ᴡʀᴏɴɢ. ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ.</b>")
+            await message.reply_text("<b>⚠️ কিছু একটা সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।</b>")
 
 @Client.on_message(filters.command("send") & filters.user(ADMINS))
 async def send_msg(client, message):
     if message.reply_to_message:
         parts = message.text.split(" ", 1)
         if len(parts) < 2:
-            return await message.reply_text("<b>ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ᴀꜱ ᴀ ʀᴇᴘʟʏ ᴛᴏ ᴀɴʏ ᴍᴇꜱꜱᴀɢᴇ ᴜꜱɪɴɢ ᴛʜᴇ ᴛᴀʀɢᴇᴛ ᴄʜᴀᴛ ɪᴅ. ꜰᴏʀ ᴇɢ:  /send ᴜꜱᴇʀɪᴅ</b>")
+            return await message.reply_text("<b>টার্গেট চ্যাট আইডি ব্যবহার করে যেকোনো মেসেজের রিপ্লাই হিসেবে এই কমান্ডটি ব্যবহার করুন। যেমন:  /send ইউজারআইডি</b>")
         try:
             target_id = int(parts[1])
         except ValueError:
@@ -840,46 +840,46 @@ async def send_msg(client, message):
             user = await client.get_users(target_id)
             if await db.is_user_exist(user.id):
                 await message.reply_to_message.copy(int(user.id))
-                await message.reply_text(f"<b>ʏᴏᴜʀ ᴍᴇꜱꜱᴀɢᴇ ʜᴀꜱ ʙᴇᴇɴ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ꜱᴇɴᴛ ᴛᴏ {user.mention}.</b>")
+                await message.reply_text(f"<b>আপনার মেসেজ সফলভাবে পাঠানো হয়েছে {user.mention}-এর কাছে।</b>")
             else:
-                await message.reply_text("<b>ᴛʜɪꜱ ᴜꜱᴇʀ ʜᴀꜱɴ'ᴛ ꜱᴛᴀʀᴛᴇᴅ ᴛʜɪꜱ ʙᴏᴛ ʏᴇᴛ !</b>")
+                await message.reply_text("<b>এই ব্যবহারকারী এখনো এই বটটি চালু করেননি !</b>")
         except UserIsBlocked:
-            await message.reply_text("<b>ᴛʜɪꜱ ᴜꜱᴇʀ ʜᴀꜱ ʙʟᴏᴄᴋᴇᴅ ᴛʜᴇ ʙᴏᴛ !</b>")
+            await message.reply_text("<b>এই ব্যবহারকারী বটটিকে ব্লক করেছেন !</b>")
         except PeerIdInvalid:
-            await message.reply_text("<b>ɪɴᴠᴀʟɪᴅ ᴜꜱᴇʀ ɪᴅ, ᴏʀ ᴛʜᴇ ʙᴏᴛ ʜᴀꜱɴ'ᴛ ᴍᴇᴛ ᴛʜɪꜱ ᴜꜱᴇʀ ʏᴇᴛ !</b>")
+            await message.reply_text("<b>অবৈধ ইউজার আইডি, অথবা বট এখনো এই ব্যবহারকারীর সঙ্গে পরিচিত হয়নি !</b>")
         except InputUserDeactivated:
-            await message.reply_text("<b>ᴛʜɪꜱ ᴜꜱᴇʀ ᴀᴄᴄᴏᴜɴᴛ ɪꜱ ᴅᴇʟᴇᴛᴇᴅ / ᴅᴇᴀᴄᴛɪᴠᴀᴛᴇᴅ !</b>")
+            await message.reply_text("<b>এই ব্যবহারকারীর অ্যাকাউন্ট মুছে ফেলা হয়েছে / নিষ্ক্রিয় করা হয়েছে !</b>")
         except Exception as e:
-            await message.reply_text(f"<b>Error: {e}</b>")
+            await message.reply_text(f"<b>ত্রুটি: {e}</b>")
     else:
-        await message.reply_text("<b>ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ᴀꜱ ᴀ ʀᴇᴘʟʏ ᴛᴏ ᴀɴʏ ᴍᴇꜱꜱᴀɢᴇ ᴜꜱɪɴɢ ᴛʜᴇ ᴛᴀʀɢᴇᴛ ᴄʜᴀᴛ ɪᴅ. ꜰᴏʀ ᴇɢ:  /send ᴜꜱᴇʀɪᴅ</b>")
+        await message.reply_text("<b>টার্গেট চ্যাট আইডি ব্যবহার করে যেকোনো মেসেজের রিপ্লাই হিসেবে এই কমান্ডটি ব্যবহার করুন। যেমন:  /send ইউজারআইডি</b>")
 
 @Client.on_message(filters.command("deletefiles") & filters.user(ADMINS))
 async def deletemultiplefiles(client, message):
     chat_type = message.chat.type
     if chat_type != enums.ChatType.PRIVATE:
-        return await message.reply_text(f"<b>Hey {message.from_user.mention}, This command won't work in groups. It only works on my PM !</b>")
+        return await message.reply_text(f"<b>হ্যালো {message.from_user.mention}, এই কমান্ডটি গ্রুপে কাজ করবে না। এটি শুধু আমার PM-এ কাজ করে !</b>")
 
     try:
         keyword = message.text.split(" ", 1)[1]
     except Exception:
-        return await message.reply_text(f"<b>Hey {message.from_user.mention}, Give me a keyword along with the command to delete files.</b>")
-    k = await client.send_message(chat_id=message.chat.id, text=f"<b>Fetching Files for your query {keyword} on DB... Please wait...</b>")
+        return await message.reply_text(f"<b>হ্যালো {message.from_user.mention}, ফাইল মুছতে কমান্ডের সঙ্গে একটি কীওয়ার্ড দিন।</b>")
+    k = await client.send_message(chat_id=message.chat.id, text=f"<b>ডাটাবেসে আপনার অনুসন্ধান {keyword}-এর জন্য ফাইল খোঁজা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন...</b>")
     files, total = await get_bad_files(keyword)
     total = len(files)
     if total == 0:
-        await k.edit_text(f"<b>No files found for your query {keyword} !</b>")
+        await k.edit_text(f"<b>আপনার অনুসন্ধান {keyword}-এর জন্য কোনো ফাইল পাওয়া যায়নি !</b>")
         await asyncio.sleep(DELETE_TIME)
         await k.delete()
         return
     await k.delete()
     btn = [[
-       InlineKeyboardButton("⚠️ Yes, Continue ! ⚠️", callback_data=f"killfilesdq#{keyword}")
+       InlineKeyboardButton("⚠️ হ্যাঁ, চালিয়ে যান ! ⚠️", callback_data=f"killfilesdq#{keyword}")
        ],[
-       InlineKeyboardButton("❌ No, Abort operation ! ❌", callback_data="close_data", style=enums.ButtonStyle.DANGER)
+       InlineKeyboardButton("❌ না, কাজটি বাতিল করুন ! ❌", callback_data="close_data", style=enums.ButtonStyle.DANGER)
     ]]
     await message.reply_text(
-        text=f"<b>Found {total} files for your query {keyword} !\n\nDo you want to delete?</b>",
+        text=f"<b>আপনার অনুসন্ধান {keyword}-এর জন্য {total}টি ফাইল পাওয়া গেছে !\n\nআপনি কি মুছতে চান?</b>",
         reply_markup=InlineKeyboardMarkup(btn),
         parse_mode=enums.ParseMode.HTML
     )
@@ -907,10 +907,10 @@ async def topsearch_callback(client, callback_query):
         keyboard,
         one_time_keyboard=True,
         resize_keyboard=True,
-        placeholder="Most searches of the day"
+        placeholder="দিনের সবচেয়ে বেশি সার্চ"
     )
     await callback_query.message.reply_text(
-        "<b>Tᴏᴘ Sᴇᴀʀᴄʜᴇs Oғ Tʜᴇ Dᴀʏ 👇</b>",
+        "<b>দিনের শীর্ষ সার্চ 👇</b>",
         reply_markup=reply_markup
     )
     await callback_query.answer()
@@ -939,10 +939,10 @@ async def top(_, message):
         keyboard,
         one_time_keyboard=True,
         resize_keyboard=True,
-        placeholder="Most searches of the day"
+        placeholder="দিনের সবচেয়ে বেশি সার্চ"
     )
     await message.reply_text(
-        "<b>Tᴏᴘ Sᴇᴀʀᴄʜᴇs Oғ Tʜᴇ Dᴀʏ 👇</b>",
+        "<b>দিনের শীর্ষ সার্চ 👇</b>",
         reply_markup=reply_markup
     )
 
@@ -956,17 +956,17 @@ async def trendlist(client, message):
             limit = int(message.command[1])
         except ValueError:
             await message.reply_text(
-                "Invalid number format.\nPlease provide a valid number after the /trendlist command."
+                "অবৈধ সংখ্যার ফরম্যাট।\nঅনুগ্রহ করে /trendlist কমান্ডের পরে একটি সঠিক সংখ্যা দিন।"
             )
             return
     try:
         top_messages = await mdb.get_top_messages(limit)
     except Exception as e:
-        await message.reply_text(f"Error retrieving messages: {str(e)}")
+        await message.reply_text(f"মেসেজ আনতে ত্রুটি: {str(e)}")
         return
 
     if not top_messages:
-        await message.reply_text("No top messages found.")
+        await message.reply_text("কোনো শীর্ষ মেসেজ পাওয়া যায়নি।")
         return
     seen_messages = set()
     truncated_messages = []
@@ -978,16 +978,16 @@ async def trendlist(client, message):
             truncated_messages.append(msg[:32] + '...' if len(msg) > 35 else msg)
 
     if not truncated_messages:
-        await message.reply_text("No valid top messages found.")
+        await message.reply_text("কোনো বৈধ শীর্ষ মেসেজ পাওয়া যায়নি।")
         return
     formatted_list = "\n".join([f"{i+1}. <b>{msg}</b>" for i, msg in enumerate(truncated_messages)])
     additional_message = (
-        "⚡️ 𝑨𝒍𝒍 𝒕𝒉𝒆 𝒓𝒆𝒔𝒖𝒍𝒕𝒔 𝒂𝒃𝒐𝒗𝒆 𝒄𝒐𝒎𝒆 𝒇𝒓𝒐𝒎 𝒘𝒉𝒂𝒕 𝒖𝒔𝒆𝒓𝒔 𝒉𝒂𝒗𝒆 𝒔𝒆𝒂𝒓𝒄𝒉𝒆𝒅 𝒇𝒐𝒓. "
-        "𝑻𝒉𝒆𝒚'𝒓𝒆 𝒔𝒉𝒐𝒘𝒏 𝒕𝒐 𝒚𝒐𝒖 𝒆𝒙𝒂𝒄𝒕𝒍𝒚 𝒂𝒔 𝒕𝒉𝒆𝒚 𝒘𝒆𝒓𝒆 𝒔𝒆𝒂𝒓𝒄𝒉𝒆𝒅, "
-        "𝒘𝒊𝒕𝒉𝒐𝒖𝒕 𝒂𝒏𝒚 𝒄𝒉𝒂𝒏𝒈𝒆𝒔 𝒃𝒚 𝒕𝒉𝒆 𝒐𝒘𝒏𝒆𝒓."
+        "⚡️ উপরের সব ফলাফল এসেছে ব্যবহারকারীরা যা সার্চ করেছেন তা থেকে। "
+        "সেগুলো ঠিক যেভাবে সার্চ করা হয়েছিল সেভাবেই আপনাকে দেখানো হয়েছে, "
+        "মালিকের পক্ষ থেকে কোনো পরিবর্তন ছাড়াই।"
     )
     formatted_list += f"\n\n{additional_message}"
-    reply_text = f"<b>Top {len(truncated_messages)} Tʀᴀɴᴅɪɴɢ ᴏғ ᴛʜᴇ ᴅᴀʏ 👇:</b>\n\n{formatted_list}"
+    reply_text = f"<b>দিনের শীর্ষ {len(truncated_messages)} ট্রেন্ডিং 👇:</b>\n\n{formatted_list}"
     await message.reply_text(reply_text)
 
 @Client.on_message(filters.private & filters.command("pm_search") & filters.user(ADMINS))
@@ -997,18 +997,18 @@ async def set_pm_search(client, message):
         option = message.text.split(" ", 1)[1].strip().lower()
         enable_status = option in ['on', 'true']
     except (IndexError, ValueError):
-        await message.reply_text("<b>💔 Invalid option. Please send 'on' or 'off' after the command..</b>")
+        await message.reply_text("<b>💔 অবৈধ অপশন। কমান্ডের পরে 'on' অথবা 'off' পাঠান।.</b>")
         return
     try:
         await db.update_pm_search_status(bot_id, enable_status)
         response_text = (
-            "<b> ᴘᴍ ꜱᴇᴀʀᴄʜ ᴇɴᴀʙʟᴇᴅ ✅</b>" if enable_status
-            else "<b> ᴘᴍ ꜱᴇᴀʀᴄʜ ᴅɪꜱᴀʙʟᴇᴅ ❌</b>"
+            "<b> PM সার্চ চালু হয়েছে ✅</b>" if enable_status
+            else "<b> PM সার্চ বন্ধ হয়েছে ❌</b>"
         )
         await message.reply_text(response_text)
     except Exception as e:
         logger.error(f"Error in set_pm_search: {e}")
-        await message.reply_text(f"<b>❗ An error occurred: {e}</b>")
+        await message.reply_text(f"<b>❗ একটি ত্রুটি ঘটেছে: {e}</b>")
 
 @Client.on_message(filters.private & filters.command("movie_update") & filters.user(ADMINS))
 async def set_movie_update_notification(client, message):
@@ -1017,34 +1017,34 @@ async def set_movie_update_notification(client, message):
         option = message.text.split(" ", 1)[1].strip().lower()
         enable_status = option in ['on', 'true']
     except (IndexError, ValueError):
-        await message.reply_text("<b>💔 Invalid option. Please send 'on' or 'off' after the command.</b>")
+        await message.reply_text("<b>💔 অবৈধ অপশন। কমান্ডের পরে 'on' অথবা 'off' পাঠান।</b>")
         return
     try:
         await db.update_movie_update_status(bot_id, enable_status)
         response_text = (
-            "<b>ᴍᴏᴠɪᴇ ᴜᴘᴅᴀᴛᴇ ɴᴏᴛɪꜰɪᴄᴀᴛɪᴏɴ ᴇɴᴀʙʟᴇᴅ ✅</b>" if enable_status
-            else "<b>ᴍᴏᴠɪᴇ ᴜᴘᴅᴀᴛᴇ ɴᴏᴛɪꜰɪᴄᴀᴛɪᴏɴ ᴅɪꜱᴀʙʟᴇᴅ ❌</b>"
+            "<b>মুভি আপডেট নোটিফিকেশন চালু হয়েছে ✅</b>" if enable_status
+            else "<b>মুভি আপডেট নোটিফিকেশন বন্ধ হয়েছে ❌</b>"
         )
         await message.reply_text(response_text)
     except Exception as e:
         logger.error(f"Error in set_movie_update_notification: {e}")
-        await message.reply_text(f"<b>❗ An error occurred: {e}</b>")
+        await message.reply_text(f"<b>❗ একটি ত্রুটি ঘটেছে: {e}</b>")
 
 @Client.on_message(filters.command("restart") & filters.user(ADMINS))
 async def stop_button(client, message):
-    msg = await client.send_message(text="<b><i>ʙᴏᴛ ɪꜱ ʀᴇꜱᴛᴀʀᴛɪɴɢ</i></b>", chat_id=message.chat.id)
+    msg = await client.send_message(text="<b><i>বট রিস্টার্ট হচ্ছে</i></b>", chat_id=message.chat.id)
     await asyncio.sleep(3)
-    await msg.edit("<b><i><u>ʙᴏᴛ ɪꜱ ʀᴇꜱᴛᴀʀᴛᴇᴅ</u> ✅</i></b>")
+    await msg.edit("<b><i><u>বট রিস্টার্ট হয়েছে</u> ✅</i></b>")
     os.execl(sys.executable, sys.executable, *sys.argv)
 
 @Client.on_message(filters.command("del_msg") & filters.user(ADMINS))
 async def del_msg(client, message):
     confirm_markup = InlineKeyboardMarkup([[
-        InlineKeyboardButton("Yes", callback_data="confirm_del_yes"),
-        InlineKeyboardButton("No", callback_data="confirm_del_no")
+        InlineKeyboardButton("হ্যাঁ", callback_data="confirm_del_yes"),
+        InlineKeyboardButton("না", callback_data="confirm_del_no")
     ]])
     sent_message = await message.reply_text(
-        "⚠️ Aʀᴇ ʏᴏᴜ sᴜʀᴇ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ᴄʟᴇᴀʀ ᴛʜᴇ ᴜᴘᴅᴀᴛᴇs ᴄʜᴀɴɴᴇʟ ʟɪsᴛ ?\n\n ᴅᴏ ʏᴏᴜ ꜱᴛɪʟʟ ᴡᴀɴᴛ ᴛᴏ ᴄᴏɴᴛɪɴᴜᴇ ?",
+        "⚠️ আপনি কি নিশ্চিত যে আপডেট চ্যানেলের তালিকা মুছে ফেলতে চান ?\n\n আপনি কি তবুও চালিয়ে যেতে চান ?",
         reply_markup=confirm_markup
     )
     await asyncio.sleep(60)
@@ -1058,7 +1058,7 @@ async def confirmation_handler(client, callback_query):
     action = callback_query.data.split("_")[-1]
     if action == "yes":
         await db.delete_all_msg()
-        await callback_query.message.edit_text('🧹 ᴜᴘᴅᴀᴛᴇꜱ ᴄʜᴀɴɴᴇʟ ʟɪsᴛ ʜᴀs ʙᴇᴇɴ ᴄʟᴇᴀʀᴇᴅ sᴜᴄᴄᴇssғᴜʟʟʏ ✅')
+        await callback_query.message.edit_text('🧹 আপডেট চ্যানেলের তালিকা সফলভাবে মুছে ফেলা হয়েছে ✅')
     elif action == "no":
         await callback_query.message.delete()
     await callback_query.answer()
@@ -1067,7 +1067,7 @@ async def confirmation_handler(client, callback_query):
 async def save_caption(client, message):
     chat_type = message.chat.type
     if chat_type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        return await message.reply_text("<b>ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ɪɴ ɢʀᴏᴜᴘ...</b>")
+        return await message.reply_text("<b>এই কমান্ডটি গ্রুপে ব্যবহার করুন...</b>")
     grp_id = message.chat.id
     title = message.chat.title
     if not await is_check_admin(client, grp_id, message.from_user.id):
@@ -1079,10 +1079,10 @@ async def save_caption(client, message):
     try:
         caption = message.text.split(" ", 1)[1]
     except Exception:
-        return await message.reply_text("<code>ɢɪᴠᴇ ᴍᴇ ᴀ ᴄᴀᴘᴛɪᴏɴ ᴀʟᴏɴɢ ᴡɪᴛʜ ɪᴛ.\n\nᴇxᴀᴍᴘʟᴇ -\n\nꜰᴏʀ ꜰɪʟᴇ ɴᴀᴍᴇ ꜱᴇɴᴅ <code>{file_name}</code>\nꜰᴏʀ ꜰɪʟᴇ ꜱɪᴢᴇ ꜱᴇɴᴅ <code>{file_size}</code>\n\n<code>/set_caption {file_name}</code></code>")
+        return await message.reply_text("<code>এর সঙ্গে একটি ক্যাপশন দিন।\n\nউদাহরণ -\n\nফাইলের নামের জন্য পাঠান <code>{file_name}</code>\nফাইলের আকারের জন্য পাঠান <code>{file_size}</code>\n\n<code>/set_caption {file_name}</code></code>")
     await save_group_settings(grp_id, 'caption', caption)
-    await message.reply_text(f"ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴄʜᴀɴɢᴇᴅ ᴄᴀᴘᴛɪᴏɴ ꜰᴏʀ {title}\n\nᴄᴀᴘᴛɪᴏɴ - {caption}", link_preview_options=LinkPreviewOptions(is_disabled=True))
-    await client.send_message(LOG_CHANNEL, f"#Set_Caption\n\nɢʀᴏᴜᴘ ɴᴀᴍᴇ : {title}\n\nɢʀᴏᴜᴘ ɪᴅ: {grp_id}\nɪɴᴠɪᴛᴇ ʟɪɴᴋ : {invite_link}\n\nᴜᴘᴅᴀᴛᴇᴅ ʙʏ : {message.from_user.username}")
+    await message.reply_text(f"{title}-এর ক্যাপশন সফলভাবে পরিবর্তন করা হয়েছে\n\nক্যাপশন - {caption}", link_preview_options=LinkPreviewOptions(is_disabled=True))
+    await client.send_message(LOG_CHANNEL, f"#Set_Caption\n\nগ্রুপের নাম : {title}\n\nগ্রুপ আইডি: {grp_id}\nইনভাইট লিংক : {invite_link}\n\nআপডেট করেছেন : {message.from_user.username}")
 
 
 @Client.on_message(filters.command(["set_tutorial", "set_tutorial_2", "set_tutorial_3"]))
@@ -1092,7 +1092,7 @@ async def set_tutorial(client, message: Message):
     chat_type = message.chat.type
     if chat_type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
         return await message.reply_text(
-            f"<b>ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ɪɴ ɢʀᴏᴜᴘ...\n\nGroup Name: {title}\nGroup ID: {grp_id}</b>"
+            f"<b>এই কমান্ডটি গ্রুপে ব্যবহার করুন...\n\nগ্রুপের নাম: {title}\nগ্রুপ আইডি: {grp_id}</b>"
         )
     if not await is_check_admin(client, grp_id, message.from_user.id):
         return await message.reply_text(script.NT_ADMIN_ALRT_TXT)
@@ -1101,7 +1101,7 @@ async def set_tutorial(client, message: Message):
         tutorial_link = message.text.split(" ", 1)[1]
     except IndexError:
         return await message.reply_text(
-            f"<b>ᴄᴏᴍᴍᴀɴᴅ ɪɴᴄᴏᴍᴘʟᴇᴛᴇ !!\n\nᴜꜱᴇ ʟɪᴋᴇ ᴛʜɪꜱ -</b>\n\n"
+            f"<b>কমান্ড অসম্পূর্ণ !!\n\nএভাবে ব্যবহার করুন -</b>\n\n"
             f"<code>/{message.command[0]} https://t.me/dreamxbotz</code>"
         )
     if message.command[0] == "set_tutorial":
@@ -1112,17 +1112,17 @@ async def set_tutorial(client, message: Message):
     await save_group_settings(grp_id, tutorial_key, tutorial_link)
     invite_link = await client.export_chat_invite_link(grp_id)
     await message.reply_text(
-        f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴄʜᴀɴɢᴇᴅ {tutorial_key.replace('_', ' ').title()} ꜰᴏʀ {title}</b>\n\n"
-        f"ʟɪɴᴋ - {tutorial_link}",
+        f"<b>{title}-এর জন্য {tutorial_key.replace('_', ' ').title()} সফলভাবে পরিবর্তন করা হয়েছে</b>\n\n"
+        f"লিংক - {tutorial_link}",
         link_preview_options=LinkPreviewOptions(is_disabled=True)
     )
     await client.send_message(
         LOG_CHANNEL,
         f"#Set_{tutorial_key.title()}_Video\n\n"
-        f"ɢʀᴏᴜᴘ ɴᴀᴍᴇ : {title}\n"
-        f"ɢʀᴏᴜᴘ ɪᴅ : {grp_id}\n"
-        f"ɪɴᴠɪᴛᴇ ʟɪɴᴋ : {invite_link}\n"
-        f"ᴜᴘᴅᴀᴛᴇᴅ ʙʏ : {message.from_user.mention()}"
+        f"গ্রুপের নাম : {title}\n"
+        f"গ্রুপ আইডি : {grp_id}\n"
+        f"ইনভাইট লিংক : {invite_link}\n"
+        f"আপডেট করেছেন : {message.from_user.mention()}"
     )
 
 
@@ -1132,13 +1132,13 @@ async def handle_shortner_command(c, m, shortner_key, api_key, log_prefix, fallb
         return await m.reply_text(script.NT_ADMIN_ALRT_TXT)
     if len(m.command) != 3:
         return await m.reply(
-            f"<b>ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ʟɪᴋᴇ -\n\n`/{m.command[0]} your-shortener-domain.com your_api_key_here`</b>"
+            f"<b>এই কমান্ডটি এভাবে ব্যবহার করুন -\n\n`/{m.command[0]} your-shortener-domain.com your_api_key_here`</b>"
         )
-    sts = await m.reply("<b>♻️ ᴄʜᴇᴄᴋɪɴɢ...</b>")
+    sts = await m.reply("<b>♻️ যাচাই করা হচ্ছে...</b>")
     await asyncio.sleep(1.2)
     await sts.delete()
     if m.chat.type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        return await m.reply_text("<b>ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ɪɴ ɢʀᴏᴜᴘ...</b>")
+        return await m.reply_text("<b>এই কমান্ডটি গ্রুপে ব্যবহার করুন...</b>")
     custom_flag = 'custom_shortner' if shortner_key == 'shortner' else f'custom_{shortner_key}'
     try:
         URL = m.command[1]
@@ -1146,15 +1146,15 @@ async def handle_shortner_command(c, m, shortner_key, api_key, log_prefix, fallb
         await save_group_settings(grp_id, shortner_key, URL)
         await save_group_settings(grp_id, api_key, API)
         await save_group_settings(grp_id, custom_flag, True)
-        await m.reply_text(f"<b><u>✅ sʜᴏʀᴛɴᴇʀ ᴀᴅᴅᴇᴅ</u>\n\nꜱɪᴛᴇ - `{URL}`\nᴀᴘɪ - `{API}`</b>")
+        await m.reply_text(f"<b><u>✅ শর্টনার যোগ করা হয়েছে</u>\n\nসাইট - `{URL}`\nএপিআই - `{API}`</b>")
         user_id = m.from_user.id
         user_info = f"@{m.from_user.username}" if m.from_user.username else f"{m.from_user.mention}"
         link = (await c.get_chat(m.chat.id)).invite_link
         grp_link = f"[{m.chat.title}]({link})"
         log_message = (
-            f"#{log_prefix}\n\nɴᴀᴍᴇ - {user_info}\n\nɪᴅ - `{user_id}`"
-            f"\n\nꜱɪᴛᴇ - {URL}\n\nᴀᴘɪ - `{API}`"
-            f"\n\nɢʀᴏᴜᴘ - {grp_link}\nɢʀᴏᴜᴘ ɪᴅ - `{grp_id}`"
+            f"#{log_prefix}\n\nনাম - {user_info}\n\nআইডি - `{user_id}`"
+            f"\n\nসাইট - {URL}\n\nএপিআই - `{API}`"
+            f"\n\nগ্রুপ - {grp_link}\nগ্রুপ আইডি - `{grp_id}`"
         )
         await c.send_message(LOG_CHANNEL, log_message, link_preview_options=LinkPreviewOptions(is_disabled=True))
     except Exception as e:
@@ -1162,11 +1162,11 @@ async def handle_shortner_command(c, m, shortner_key, api_key, log_prefix, fallb
         await save_group_settings(grp_id, api_key, fallback_api)
         await save_group_settings(grp_id, custom_flag, False)
         await m.reply_text(
-            f"<b><u>💢 ᴇʀʀᴏʀ ᴏᴄᴄᴜʀᴇᴅ!</u>\n\n"
-            f"ᴅᴇꜰᴀᴜʟᴛ ꜱʜᴏʀᴛɴᴇʀ ᴀᴘᴘʟɪᴇᴅ\n"
-            f"ɪꜰ ʏᴏᴜ ᴡᴀɴᴛ ᴛᴏ ᴄʜᴀɴɢᴇ ᴛʀʏ ᴀ ᴠᴀʟɪᴅ ꜱɪᴛᴇ ᴀɴᴅ ᴀᴘɪ ᴋᴇʏ.\n\n"
-            f"ʟɪᴋᴇ:\n\n`/{m.command[0]} your-shortener-domain.com your_api_key_here`\n\n"
-            f"💔 ᴇʀʀᴏʀ - <code>{e}</code></b>"
+            f"<b><u>💢 ত্রুটি ঘটেছে!</u>\n\n"
+            f"ডিফল্ট শর্টনার প্রয়োগ করা হয়েছে\n"
+            f"পরিবর্তন করতে চাইলে একটি বৈধ সাইট ও এপিআই কী দিয়ে চেষ্টা করুন।\n\n"
+            f"যেমন:\n\n`/{m.command[0]} your-shortener-domain.com your_api_key_here`\n\n"
+            f"💔 ত্রুটি - <code>{e}</code></b>"
         )
 
 @Client.on_message(filters.command('set_shortner'))
@@ -1188,33 +1188,33 @@ async def set_log(client, message):
     if not await is_check_admin(client, grp_id, message.from_user.id):
         return await message.reply_text(script.NT_ADMIN_ALRT_TXT)
     if len(message.text.split()) == 1:
-        await message.reply("<b>ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ʟɪᴋᴇ ᴛʜɪꜱ - \n\n`/set_log_channel -100******`</b>")
+        await message.reply("<b>এই কমান্ডটি এভাবে ব্যবহার করুন - \n\n`/set_log_channel -100******`</b>")
         return
-    sts = await message.reply("<b>♻️ ᴄʜᴇᴄᴋɪɴɢ...</b>")
+    sts = await message.reply("<b>♻️ যাচাই করা হচ্ছে...</b>")
     await asyncio.sleep(1.2)
     await sts.delete()
     chat_type = message.chat.type
     if chat_type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        return await message.reply_text("<b>ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ɪɴ ɢʀᴏᴜᴘ...</b>")
+        return await message.reply_text("<b>এই কমান্ডটি গ্রুপে ব্যবহার করুন...</b>")
     try:
         log = int(message.text.split(" ", 1)[1])
     except IndexError:
-        return await message.reply_text("<b><u>ɪɴᴠᴀɪʟᴅ ꜰᴏʀᴍᴀᴛ!!</u>\n\nᴜsᴇ ʟɪᴋᴇ ᴛʜɪs - `/set_log_channel -100xxxxxxxx`</b>")
+        return await message.reply_text("<b><u>অবৈধ ফরম্যাট!!</u>\n\nএভাবে ব্যবহার করুন - `/set_log_channel -100xxxxxxxx`</b>")
     except ValueError:
-        return await message.reply_text('<b>ᴍᴀᴋᴇ sᴜʀᴇ ɪᴅ ɪs ɪɴᴛᴇɢᴇʀ...</b>')
+        return await message.reply_text('<b>নিশ্চিত করুন আইডিটি একটি পূর্ণসংখ্যা...</b>')
     try:
-        t = await client.send_message(chat_id=log, text="<b>ʜᴇʏ ᴡʜᴀᴛ's ᴜᴘ!!</b>")
+        t = await client.send_message(chat_id=log, text="<b>হ্যালো, কেমন আছেন!!</b>")
         await asyncio.sleep(3)
         await t.delete()
     except Exception as e:
-        return await message.reply_text(f'<b><u>😐 ᴍᴀᴋᴇ sᴜʀᴇ ᴛʜɪs ʙᴏᴛ ᴀᴅᴍɪɴ ɪɴ ᴛʜᴀᴛ ᴄʜᴀɴɴᴇʟ...</u>\n\n💔 ᴇʀʀᴏʀ - <code>{e}</code></b>')
+        return await message.reply_text(f'<b><u>😐 নিশ্চিত করুন এই বটটি সেই চ্যানেলে অ্যাডমিন...</u>\n\n💔 ত্রুটি - <code>{e}</code></b>')
     await save_group_settings(grp_id, 'log', log)
-    await message.reply_text(f"<b>✅ sᴜᴄᴄᴇssꜰᴜʟʟʏ sᴇᴛ ʏᴏᴜʀ ʟᴏɢ ᴄʜᴀɴɴᴇʟ ꜰᴏʀ {title}\n\nɪᴅ - `{log}`</b>", link_preview_options=LinkPreviewOptions(is_disabled=True))
+    await message.reply_text(f"<b>✅ {title}-এর জন্য আপনার লগ চ্যানেল সফলভাবে সেট করা হয়েছে\n\nআইডি - `{log}`</b>", link_preview_options=LinkPreviewOptions(is_disabled=True))
     user_id = message.from_user.id
     user_info = f"@{message.from_user.username}" if message.from_user.username else f"{message.from_user.mention}"
     link = (await client.get_chat(message.chat.id)).invite_link
     grp_link = f"[{message.chat.title}]({link})"
-    log_message = f"#New_Log_Channel_Set\n\nɴᴀᴍᴇ - {user_info}\n\nɪᴅ - `{user_id}`\n\nʟᴏɢ ᴄʜᴀɴɴᴇʟ ɪᴅ - `{log}`\nɢʀᴏᴜᴘ ʟɪɴᴋ - `{grp_link}`\n\nɢʀᴏᴜᴘ ɪᴅ : `{grp_id}`"
+    log_message = f"#New_Log_Channel_Set\n\nনাম - {user_info}\n\nআইডি - `{user_id}`\n\nলগ চ্যানেল আইডি - `{log}`\nগ্রুপ লিংক - `{grp_link}`\n\nগ্রুপ আইডি : `{grp_id}`"
     await client.send_message(LOG_CHANNEL, log_message, link_preview_options=LinkPreviewOptions(is_disabled=True)) 
 
 
@@ -1222,7 +1222,7 @@ async def set_log(client, message):
 async def set_time(client, message):
     chat_type = message.chat.type
     if chat_type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        return await message.reply_text("<b>ᴜsᴇ ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ ɪɴ ɢʀᴏᴜᴘ...</b>")       
+        return await message.reply_text("<b>এই কমান্ডটি গ্রুপে ব্যবহার করুন...</b>")       
     grp_id = message.chat.id
     title = message.chat.title
     invite_link = await client.export_chat_invite_link(grp_id)
@@ -1231,15 +1231,15 @@ async def set_time(client, message):
     try:
         time = int(message.text.split(" ", 1)[1])
     except Exception:
-        return await message.reply_text("<b>ᴄᴏᴍᴍᴀɴᴅ ɪɴᴄᴏᴍᴘʟᴇᴛᴇ\n\nᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ʟɪᴋᴇ ᴛʜɪꜱ - <code>/set_time 600</code> [ ᴛɪᴍᴇ ᴍᴜꜱᴛ ʙᴇ ɪɴ ꜱᴇᴄᴏɴᴅꜱ ]</b>")   
+        return await message.reply_text("<b>কমান্ড অসম্পূর্ণ\n\nএই কমান্ডটি এভাবে ব্যবহার করুন - <code>/set_time 600</code> [ সময় সেকেন্ডে হতে হবে ]</b>")   
     await save_group_settings(grp_id, 'verify_time', time)
-    await message.reply_text(f"<b>✅️ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ꜱᴇᴛ 2ɴᴅ ᴠᴇʀɪꜰʏ ᴛɪᴍᴇ ꜰᴏʀ {title}\n\nᴛɪᴍᴇ - <code>{time}</code></b>")
-    await client.send_message(LOG_CHANNEL, f"#Set_2nd_Verify_Time\n\nɢʀᴏᴜᴘ ɴᴀᴍᴇ : {title}\n\nɢʀᴏᴜᴘ ɪᴅ : {grp_id}\n\nɪɴᴠɪᴛᴇ ʟɪɴᴋ : {invite_link}\n\nᴜᴘᴅᴀᴛᴇᴅ ʙʏ : {message.from_user.username}")
+    await message.reply_text(f"<b>✅️ {title}-এর জন্য 2য় যাচাইয়ের সময় সফলভাবে সেট করা হয়েছে\n\nসময় - <code>{time}</code></b>")
+    await client.send_message(LOG_CHANNEL, f"#Set_2nd_Verify_Time\n\nগ্রুপের নাম : {title}\n\nগ্রুপ আইডি : {grp_id}\n\nইনভাইট লিংক : {invite_link}\n\nআপডেট করেছেন : {message.from_user.username}")
 @Client.on_message(filters.command('set_time_2'))
 async def set_time_2(client, message):
     chat_type = message.chat.type
     if chat_type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        return await message.reply_text("<b>ᴜsᴇ ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ ɪɴ ɢʀᴏᴜᴘ...</b>")       
+        return await message.reply_text("<b>এই কমান্ডটি গ্রুপে ব্যবহার করুন...</b>")       
     grp_id = message.chat.id
     title = message.chat.title
     invite_link = await client.export_chat_invite_link(grp_id)
@@ -1248,16 +1248,16 @@ async def set_time_2(client, message):
     try:
         time = int(message.text.split(" ", 1)[1])
     except Exception:
-        return await message.reply_text("<b>ᴄᴏᴍᴍᴀɴᴅ ɪɴᴄᴏᴍᴘʟᴇᴛᴇ\n\nᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ ʟɪᴋᴇ ᴛʜɪꜱ - <code>/set_time 3600</code> [ ᴛɪᴍᴇ ᴍᴜꜱᴛ ʙᴇ ɪɴ ꜱᴇᴄᴏɴᴅꜱ ]</b>")   
+        return await message.reply_text("<b>কমান্ড অসম্পূর্ণ\n\nএই কমান্ডটি এভাবে ব্যবহার করুন - <code>/set_time 3600</code> [ সময় সেকেন্ডে হতে হবে ]</b>")   
     await save_group_settings(grp_id, 'third_verify_time', time)
-    await message.reply_text(f"<b>✅️ ꜱᴜᴄᴄESꜱꜰᴜʟʟʏ ꜱᴇᴛ 3ʀᴅ ᴠᴇʀɪꜰʏ ᴛɪᴍᴇ ꜰᴏʀ {title}\n\nᴛɪᴍᴇ - <code>{time}</code></b>")
-    await client.send_message(LOG_CHANNEL, f"#Set_3rd_Verify_Time\n\nɢʀᴏᴜᴘ ɴᴀᴍᴇ : {title}\n\nɢʀᴏᴜᴘ ɪᴅ : {grp_id}\n\nɪɴᴠɪᴛᴇ ʟɪɴᴋ : {invite_link}\n\nᴜᴘᴅᴀᴛᴇᴅ ʙʏ : {message.from_user.username}")
+    await message.reply_text(f"<b>✅️ {title}-এর জন্য 3য় যাচাইয়ের সময় সফলভাবে সেট করা হয়েছে\n\nসময় - <code>{time}</code></b>")
+    await client.send_message(LOG_CHANNEL, f"#Set_3rd_Verify_Time\n\nগ্রুপের নাম : {title}\n\nগ্রুপ আইডি : {grp_id}\n\nইনভাইট লিংক : {invite_link}\n\nআপডেট করেছেন : {message.from_user.username}")
 
 
 @Client.on_message(filters.command('details'))
 async def all_settings(client, message):
     if message.chat.type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-        return await message.reply_text("<b>ᴜsᴇ ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ ɪɴ ɢʀᴏᴜᴘ...</b>")
+        return await message.reply_text("<b>এই কমান্ডটি গ্রুপে ব্যবহার করুন...</b>")
     grp_id = message.chat.id
     title = message.chat.title
     if not await is_check_admin(client, grp_id, message.from_user.id):
@@ -1265,11 +1265,11 @@ async def all_settings(client, message):
     try:
         settings = await get_settings(grp_id)
     except Exception as e:
-        return await message.reply_text(f"<b>⚠️ ᴇʀʀᴏʀ ꜰᴇᴛᴄʜɪɴɢ ꜱᴇᴛᴛɪɴɢꜱ:</b>\n<code>{e}</code>")
+        return await message.reply_text(f"<b>⚠️ সেটিংস আনতে ত্রুটি:</b>\n<code>{e}</code>")
     text = generate_settings_text(settings, title)
     btn = [
-        [InlineKeyboardButton("♻️ ʀᴇꜱᴇᴛ ꜱᴇᴛᴛɪɴɢꜱ", callback_data=f"reset_group_{grp_id}")],
-        [InlineKeyboardButton("🚫 ᴄʟᴏꜱᴇ", callback_data="close_data", style=enums.ButtonStyle.DANGER)]
+        [InlineKeyboardButton("♻️ সেটিংস রিসেট করুন", callback_data=f"reset_group_{grp_id}")],
+        [InlineKeyboardButton("🚫 বন্ধ করুন", callback_data="close_data", style=enums.ButtonStyle.DANGER)]
     ]
     dlt = await message.reply_text(text, reply_markup=InlineKeyboardMarkup(btn), link_preview_options=LinkPreviewOptions(is_disabled=True))
     await asyncio.sleep(300)
@@ -1281,7 +1281,7 @@ async def reset_group_callback(client, callback_query):
     user_id = callback_query.from_user.id
     if not await is_check_admin(client, grp_id, user_id):
         return await callback_query.answer(script.NT_ADMIN_ALRT_TXT, show_alert=True)
-    await callback_query.answer("♻️ ʀᴇꜱᴇᴛᴛɪɴɢ ꜱᴇᴛᴛɪɴɢꜱ...")
+    await callback_query.answer("♻️ সেটিংস রিসেট করা হচ্ছে...")
     defaults = {
         'shortner': SHORTENER_WEBSITE,
         'api': SHORTENER_API,
@@ -1305,15 +1305,15 @@ async def reset_group_callback(client, callback_query):
     }
     current = await get_settings(grp_id)
     if current == defaults:
-        return await callback_query.answer("✅ ꜱᴇᴛᴛɪɴɢꜱ ᴀʟʀᴇᴀᴅʏ ᴅᴇꜰᴀᴜʟᴛ.", show_alert=True)
+        return await callback_query.answer("✅ সেটিংস ইতিমধ্যে ডিফল্ট আছে।", show_alert=True)
     for key, value in defaults.items():
         await save_group_settings(grp_id, key, value)
     updated = await get_settings(grp_id)
     title = callback_query.message.chat.title
     text = generate_settings_text(updated, title, reset_done=True)
     buttons = [
-        [InlineKeyboardButton("♻️ ʀᴇꜱᴇᴛ ꜱᴇᴛᴛɪɴɢꜱ", callback_data=f"reset_group_{grp_id}")],
-        [InlineKeyboardButton("🚫 ᴄʟᴏꜱᴇ", callback_data="close_data", style=enums.ButtonStyle.DANGER)]
+        [InlineKeyboardButton("♻️ সেটিংস রিসেট করুন", callback_data=f"reset_group_{grp_id}")],
+        [InlineKeyboardButton("🚫 বন্ধ করুন", callback_data="close_data", style=enums.ButtonStyle.DANGER)]
     ]
     await callback_query.message.edit_text(text, reply_markup=InlineKeyboardMarkup(buttons), link_preview_options=LinkPreviewOptions(is_disabled=True))
 
@@ -1322,30 +1322,30 @@ async def verify(client, message):
     try:
         chat_type = message.chat.type
         if chat_type == enums.ChatType.PRIVATE:
-            return await message.reply_text("ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ ᴡᴏʀᴋs ᴏɴʟʏ ɪɴ ɢʀᴏᴜᴘs!")
+            return await message.reply_text("এই কমান্ডটি শুধু গ্রুপে কাজ করে!")
         if chat_type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
             grpid = message.chat.id
             command_text = message.text.split(' ')[1] if len(message.text.split(' ')) > 1 else None
             if command_text == "off":
                 await save_group_settings(grpid, 'is_verify', False)
-                return await message.reply_text("✓ ᴠᴇʀɪꜰʏ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴅɪsᴀʙʟᴇᴅ.")
+                return await message.reply_text("✓ যাচাই সফলভাবে বন্ধ করা হয়েছে।")
             elif command_text == "on":
                 await save_group_settings(grpid, 'is_verify', True)
-                return await message.reply_text("✗ ᴠᴇʀɪꜰʏ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴇɴᴀʙʟᴇᴅ.")
+                return await message.reply_text("✗ যাচাই সফলভাবে চালু করা হয়েছে।")
             else:
-                return await message.reply_text("ʜɪ, ᴛᴏ ᴇɴᴀʙʟᴇ ᴠᴇʀɪꜰʏ, ᴜsᴇ <code>/verify on</code> ᴀɴᴅ ᴛᴏ ᴅɪsᴀʙʟᴇ ᴠᴇʀɪꜰʏ, ᴜsᴇ <code>/verify off</code>.")
+                return await message.reply_text("হ্যালো, যাচাই চালু করতে <code>/verify on</code> ব্যবহার করুন এবং যাচাই বন্ধ করতে <code>/verify off</code> ব্যবহার করুন।")
     except Exception as e:
         logger.error("Error: %s", e)
-        await message.reply_text(f"Error: {e}")
+        await message.reply_text(f"ত্রুটি: {e}")
 
 @Client.on_message(filters.command('set_fsub'))
 async def set_fsub(client, message):
     try:
         userid = message.from_user.id if message.from_user else None
         if not userid:
-            return await message.reply("<b>You are Anonymous admin you can't use this command !</b>")
+            return await message.reply("<b>আপনি বেনামী অ্যাডমিন, আপনি এই কমান্ডটি ব্যবহার করতে পারবেন না !</b>")
         if message.chat.type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-            return await message.reply_text("ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ ᴄᴀɴ ᴏɴʟʏ ʙᴇ ᴜsᴇᴅ ɪɴ ɢʀᴏᴜᴘs")
+            return await message.reply_text("এই কমান্ডটি শুধু গ্রুপে ব্যবহার করা যাবে")
         grp_id = message.chat.id
         title = message.chat.title
         if not await is_check_admin(client, grp_id, userid):
@@ -1353,37 +1353,37 @@ async def set_fsub(client, message):
         args = message.text.split(maxsplit=1)
         if len(args) < 2:
             return await message.reply_text(
-                "ᴄᴏᴍᴍᴀɴᴅ ɪɴᴄᴏᴍᴘʟᴇᴛᴇ!\n\n"
-                "ᴄᴀɴ ᴀᴅᴅ ᴍᴜʟᴛɪᴘʟᴇ ᴄʜᴀɴɴᴇʟs sᴇᴘᴀʀᴀᴛᴇᴅ ʙʏ sᴘᴀᴄᴇs. ʟɪᴋᴇ: /sᴇᴛ_ғsᴜʙ ɪᴅ1 ɪᴅ2 ɪᴅ3\n"
+                "কমান্ড অসম্পূর্ণ!\n\n"
+                "স্পেস দিয়ে আলাদা করে একাধিক চ্যানেল যোগ করা যাবে। যেমন: /set_fsub আইডি1 আইডি2 আইডি3\n"
             )
         option = args[1].strip()
         try:
             fsub_ids = [int(x) for x in option.split()]
         except ValueError:
-            return await message.reply_text('ᴍᴀᴋᴇ sᴜʀᴇ ᴀʟʟ ɪᴅs ᴀʀᴇ ɪɴᴛᴇɢᴇʀs.')
+            return await message.reply_text('নিশ্চিত করুন সব আইডি পূর্ণসংখ্যা।')
         if len(fsub_ids) > 5:
-            return await message.reply_text("ᴍᴀxɪᴍᴜᴍ 5 ᴄʜᴀɴɴᴇʟs ᴀʟʟᴏᴡᴇᴅ.")
-        channels = "ᴄʜᴀɴɴᴇʟs:\n"
+            return await message.reply_text("সর্বোচ্চ 5টি চ্যানেল অনুমোদিত।")
+        channels = "চ্যানেলসমূহ:\n"
         channel_titles = []
         for id in fsub_ids:
             try:
                 chat = await client.get_chat(id)
             except Exception as e:
                 return await message.reply_text(
-                    f"{id} ɪs ɪɴᴠᴀʟɪᴅ!\nᴍᴀᴋᴇ sᴜʀᴇ ᴛʜɪs ʙᴏᴛ ɪs ᴀᴅᴍɪɴ ɪɴ ᴛʜᴀᴛ ᴄʜᴀɴɴᴇʟ.\n\nError - {e}"
+                    f"{id} অবৈধ!\nনিশ্চিত করুন এই বটটি সেই চ্যানেলে অ্যাডমিন।\n\nত্রুটি - {e}"
                 )
             if chat.type != enums.ChatType.CHANNEL:
-                return await message.reply_text(f"{id} ɪs ɴᴏᴛ ᴀ ᴄʜᴀɴɴᴇʟ.")
+                return await message.reply_text(f"{id} কোনো চ্যানেল নয়।")
             channel_titles.append(f"{chat.title} (`{id}`)")
             channels += f'{chat.title}\n'
         await save_group_settings(grp_id, 'fsub', fsub_ids)
-        await message.reply_text(f"sᴜᴄᴄᴇssғᴜʟʟʏ sᴇᴛ ꜰꜱᴜʙ ᴄʜᴀɴɴᴇʟ(ꜱ) ғᴏʀ {title} ᴛᴏ\n\n{channels}")
+        await message.reply_text(f"{title}-এর জন্য ফোর্স-সাব চ্যানেল সফলভাবে সেট করা হয়েছে\n\n{channels}")
         mention = message.from_user.mention if message.from_user else "Unknown"
         await client.send_message(
             LOG_CHANNEL,
             f"#Fsub_Channel_set\n\n"
-            f"ᴜꜱᴇʀ - {mention} ꜱᴇᴛ ᴛʜᴇ ꜰᴏʀᴄᴇ ᴄʜᴀɴɴᴇʟ(ꜱ) ꜰᴏʀ {title}:\n\n"
-            f"ꜰꜱᴜʙ ᴄʜᴀɴɴᴇʟ(ꜱ):\n" + '\n'.join(channel_titles)
+            f"ব্যবহারকারী - {mention} {title}-এর জন্য ফোর্স চ্যানেল সেট করেছেন:\n\n"
+            f"ফোর্স-সাব চ্যানেল:\n" + '\n'.join(channel_titles)
         )
     except Exception as e:
         err_text = f"⚠️ Error in set_fSub :\n{e}"
@@ -1395,31 +1395,31 @@ async def reset_all_settings(client, message):
     try:
         reset_count = await db.dreamx_reset_settings()
         await message.reply_text(
-            f"<b>ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ᴅᴇʟᴇᴛᴇᴅ ꜱᴇᴛᴛɪɴɢꜱ ꜰᴏʀ  <code>{reset_count}</code> ɢʀᴏᴜᴘꜱ. ᴅᴇꜰᴀᴜʟᴛ ᴠᴀʟᴜᴇꜱ ᴡɪʟʟ ʙᴇ ᴜꜱᴇᴅ ✅</b>"
+            f"<b><code>{reset_count}</code>টি গ্রুপের সেটিংস সফলভাবে মুছে ফেলা হয়েছে। ডিফল্ট মান ব্যবহার করা হবে ✅</b>"
         )
     except Exception as e:
         logger.error("reset_all_settings: %s", e)
         await message.reply_text(
-            "<b>🚫 An error occurred while resetting group settings.\nPlease try again later.</b>"
+            "<b>🚫 গ্রুপ সেটিংস রিসেট করার সময় একটি ত্রুটি ঘটেছে।\nঅনুগ্রহ করে পরে আবার চেষ্টা করুন।</b>"
         )
 
 @Client.on_message(filters.command("trial_reset"))
 async def reset_trial(client, message):
     user_id = message.from_user.id
     if user_id not in ADMINS:
-        await message.reply("ʏᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴀɴʏ ᴘᴇʀᴍɪꜱꜱɪᴏɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ.")
+        await message.reply("এই কমান্ডটি ব্যবহার করার কোনো অনুমতি আপনার নেই।")
         return
     try:
         if len(message.command) > 1:
             target_user_id = int(message.command[1])
             updated_count = await db.reset_free_trial(target_user_id)
-            message_text = f"ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ʀᴇꜱᴇᴛ ꜰʀᴇᴇ ᴛʀᴀɪʟ ꜰᴏʀ ᴜꜱᴇʀꜱ {target_user_id}." if updated_count else f"ᴜꜱᴇʀ {target_user_id} ɴᴏᴛ ꜰᴏᴜɴᴅ ᴏʀ ᴅᴏɴ'ᴛ ᴄʟᴀɪᴍ ꜰʀᴇᴇ ᴛʀᴀɪʟ ʏᴇᴛ."
+            message_text = f"ব্যবহারকারী {target_user_id}-এর ফ্রি ট্রায়াল সফলভাবে রিসেট করা হয়েছে।" if updated_count else f"ব্যবহারকারী {target_user_id} পাওয়া যায়নি অথবা এখনো ফ্রি ট্রায়াল নেননি।"
         else:
             updated_count = await db.reset_free_trial()
-            message_text = f"ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ ʀᴇꜱᴇᴛ ꜰʀᴇᴇ ᴛʀᴀɪʟ ꜰᴏʀ {updated_count} ᴜꜱᴇʀꜱ."
+            message_text = f"{updated_count} জন ব্যবহারকারীর ফ্রি ট্রায়াল সফলভাবে রিসেট করা হয়েছে।"
         await message.reply_text(message_text)
     except Exception as e:
-        await message.reply_text(f"An error occurred: {e}")
+        await message.reply_text(f"একটি ত্রুটি ঘটেছে: {e}")
 
 
 @Client.on_message(filters.command('remove_fsub'))
@@ -1427,9 +1427,9 @@ async def remove_fsub(client, message):
     try:
         user = message.from_user
         if not user:
-            return await message.reply("ʏᴏᴜ ᴀʀᴇ ᴀɴᴏɴʏᴍᴏᴜs ᴀᴅᴍɪɴ — ʏᴏᴜ ᴄᴀɴ'ᴛ ᴜsᴇ ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ!")
+            return await message.reply("আপনি বেনামী অ্যাডমিন — আপনি এই কমান্ডটি ব্যবহার করতে পারবেন না!")
         if message.chat.type not in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
-            return await message.reply_text("ᴛʜɪs ᴄᴏᴍᴍᴀɴᴅ ᴄᴀɴ ᴏɴʟʏ ʙᴇ ᴜsᴇᴅ ɪɴ ɢʀᴏᴜᴘs.")
+            return await message.reply_text("এই কমান্ডটি শুধু গ্রুপে ব্যবহার করা যাবে।")
         grp_id = message.chat.id
         title = message.chat.title
         if not await is_check_admin(client, grp_id, user.id):
@@ -1437,31 +1437,31 @@ async def remove_fsub(client, message):
         args = message.text.split(maxsplit=1)
         if len(args) < 2:
             return await message.reply_text(
-                "ᴜsᴀɢᴇ:\n"
-                "• /remove_fsub ᴀʟʟ → ʀᴇᴍᴏᴠᴇ ᴀʟʟ ғsᴜʙ ᴄʜᴀɴɴᴇʟs\n"
-                "• /remove_fsub ɪᴅ1 ɪᴅ2 ... → ʀᴇᴍᴏᴠᴇ sᴘᴇᴄɪғɪᴄ ᴄʜᴀɴɴᴇʟ ɪᴅs"
+                "ব্যবহার:\n"
+                "• /remove_fsub all → সব ফোর্স-সাব চ্যানেল সরান\n"
+                "• /remove_fsub আইডি1 আইডি2 ... → নির্দিষ্ট চ্যানেল আইডি সরান"
             )
         option = args[1].strip()
         settings = await get_settings(grp_id)
         cr_fsubs = settings.get("fsub", []) if settings else []
         if not cr_fsubs:
-            return await message.reply_text("ɴᴏ ғsᴜʙ ᴄʜᴀɴɴᴇʟs ᴀʀᴇ sᴇᴛ ғᴏʀ ᴛʜɪs ɢʀᴏᴜᴘ.")
+            return await message.reply_text("এই গ্রুপের জন্য কোনো ফোর্স-সাব চ্যানেল সেট করা নেই।")
         if option.lower() == "all":
             await save_group_settings(grp_id, 'fsub', [])
-            await message.reply_text(f"✅ ᴀʟʟ ғsᴜʙ ᴄʜᴀɴɴᴇʟs ʀᴇᴍᴏᴠᴇᴅ ғᴏʀ {title}")
+            await message.reply_text(f"✅ {title}-এর সব ফোর্স-সাব চ্যানেল সরানো হয়েছে")
             return await client.send_message(
                 LOG_CHANNEL,
-                f"#ғsᴜʙ_ʀᴇᴍᴏᴠᴇᴅ\n\n👤 {user.mention} ʀᴇᴍᴏᴠᴇᴅ ᴀʟʟ ғsᴜʙ ᴄʜᴀɴɴᴇʟs ғᴏʀ {title}."
+                f"#fsub_removed\n\n👤 {user.mention} {title}-এর সব ফোর্স-সাব চ্যানেল সরিয়েছেন।"
             )
         try:
             remove_ids = [int(x) for x in option.split()]
         except ValueError:
-            return await message.reply_text("ᴍᴀᴋᴇ sᴜʀᴇ ᴀʟʟ ɪᴅs ᴀʀᴇ ᴠᴀʟɪᴅ ɪɴᴛᴇɢᴇʀs.")
+            return await message.reply_text("নিশ্চিত করুন সব আইডি বৈধ পূর্ণসংখ্যা।")
 
         new_fsubs = [cid for cid in cr_fsubs if cid not in remove_ids]
         r_id = [cid for cid in cr_fsubs if cid in remove_ids]
         if not r_id:
-            return await message.reply_text("ɴᴏɴᴇ ᴏғ ᴛʜᴇ ɢɪᴠᴇɴ ɪᴅs ᴡᴇʀᴇ ғᴏᴜɴᴅ ɪɴ ᴛʜᴇ ᴄᴜʀʀᴇɴᴛ ғsᴜʙ ʟɪsᴛ.")
+            return await message.reply_text("প্রদত্ত কোনো আইডিই বর্তমান ফোর্স-সাব তালিকায় পাওয়া যায়নি।")
         await save_group_settings(grp_id, 'fsub', new_fsubs)
         r_t = []
         for cid in r_id:
@@ -1469,24 +1469,24 @@ async def remove_fsub(client, message):
                 chat = await client.get_chat(cid)
                 r_t.append(f"• {chat.title} ({cid})")
             except Exception:
-                r_t.append(f"• ᴜɴᴋɴᴏᴡɴ ({cid})")
+                r_t.append(f"• অজানা ({cid})")
 
         await message.reply_text(
-            f"✅ ʀᴇᴍᴏᴠᴇᴅ {len(r_id)} ғsᴜʙ ᴄʜᴀɴɴᴇʟ(s) ғʀᴏᴍ {title}:\n" +
+            f"✅ {title} থেকে {len(r_id)}টি ফোর্স-সাব চ্যানেল সরানো হয়েছে:\n" +
             "\n".join(r_t)
         )
         await client.send_message(
             LOG_CHANNEL,
-            f"#ғsᴜʙ_ᴄʜᴀɴɴᴇʟ_ʀᴇᴍᴏᴠᴇᴅ\n\n👤 {user.mention} ʀᴇᴍᴏᴠᴇᴅ ғsᴜʙ ᴄʜᴀɴɴᴇʟ(s) ғʀᴏᴍ {title}:\n" +
+            f"#fsub_channel_removed\n\n👤 {user.mention} {title} থেকে ফোর্স-সাব চ্যানেল সরিয়েছেন:\n" +
             "\n".join(r_t)
         )
     except Exception as e:
         logger.error("remove_fsub: %s", e)
-        await message.reply_text(f"⚠️ ᴀɴ ᴇʀʀᴏʀ ᴏᴄᴄᴜʀʀᴇᴅ: {e}")
+        await message.reply_text(f"⚠️ একটি ত্রুটি ঘটেছে: {e}")
 
 @Client.on_message(filters.command('clean_groups') & filters.user(ADMINS))
 async def clean_groups_handler(client, message):
-    msg = await message.reply('Cleaning groups... This may take a while.')
+    msg = await message.reply('গ্রুপ পরিষ্কার করা হচ্ছে... এতে কিছুক্ষণ সময় লাগতে পারে।')
     deleted_count = 0
     total_groups = await db.total_chat_count()
     processed = 0
@@ -1515,11 +1515,11 @@ async def clean_groups_handler(client, message):
                 pass
             if processed % batch_size == 0:
                 try:
-                    await msg.edit(f'Progress: {processed}/{total_groups}\nDeleted: {deleted_count}')
+                    await msg.edit(f'অগ্রগতি: {processed}/{total_groups}\nমুছে ফেলা হয়েছে: {deleted_count}')
                     await asyncio.sleep(2)
                 except FloodWait as e:
                     await asyncio.sleep(e.value)
-                    await msg.edit(f'Progress: {processed}/{total_groups}\nDeleted: {deleted_count}')
+                    await msg.edit(f'অগ্রগতি: {processed}/{total_groups}\nমুছে ফেলা হয়েছে: {deleted_count}')
         except Exception as e:
             logger.error("Error in clean_groups loop: %s", e)
-    await msg.edit(f'**Clean Groups Complete**\n\nTotal Processed: {processed}\nDeleted: {deleted_count}')
+    await msg.edit(f'**গ্রুপ পরিষ্কার সম্পন্ন**\n\nমোট প্রসেস হয়েছে: {processed}\nমুছে ফেলা হয়েছে: {deleted_count}')

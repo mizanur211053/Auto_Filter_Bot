@@ -9,14 +9,14 @@ IMGBB_API_KEY = "d4cc3d793cb68b2c6cdc2197588e895c"
 async def c_upload(client, message: Message):
     reply = message.reply_to_message
     if not reply.media:
-        return await message.reply_text("Reply to a media to upload it to Cloud.")
+        return await message.reply_text("ক্লাউডে আপলোড করতে একটি মিডিয়ায় রিপ্লাই দিন।")
     if reply.document and reply.document.file_size > 5 * 1024 * 1024:  # 5 MB
-        return await message.reply_text("File size limit is 5 MB.")
-    msg = await message.reply_text("Processing...")
+        return await message.reply_text("ফাইলের আকারের সীমা 5 MB।")
+    msg = await message.reply_text("প্রক্রিয়াকরণ চলছে...")
     try:
         downloaded_media = await reply.download()
         if not downloaded_media:
-            return await msg.edit_text("Something went wrong during download.")
+            return await msg.edit_text("ডাউনলোডের সময় কিছু ভুল হয়েছে।")
         with open(downloaded_media, "rb") as f:
             img_bytes = f.read()
         os.remove(downloaded_media)
@@ -35,9 +35,9 @@ async def c_upload(client, message: Message):
             if result.get("success"):
                 await msg.edit_text(f"{result['data']['url']}")
             else:
-                await msg.edit_text("Something went wrong. Please try again later.")
+                await msg.edit_text("কিছু ভুল হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।")
         else:
-            await msg.edit_text("Something went wrong. Please try again later.")
+            await msg.edit_text("কিছু ভুল হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।")
 
     except Exception as e:
-        await msg.edit_text(f"Error: {str(e)}")
+        await msg.edit_text(f"ত্রুটি: {str(e)}")

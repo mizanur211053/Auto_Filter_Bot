@@ -15,7 +15,7 @@ banned_user = filters.create(banned_users)
 async def get_banned(client, message):
     banned_users, _ = await db.get_banned()
     if not banned_users:
-        await message.reply_text("No banned users found.")
+        await message.reply_text("কোনো নিষিদ্ধ ব্যবহারকারী পাওয়া যায়নি।")
         return
     
     text = ""
@@ -24,7 +24,7 @@ async def get_banned(client, message):
             user = await client.get_users(user_id)
             text += f"{user.mention} (`{user.id}`)\n"
         except Exception:
-            text += f"Undefined (`{user_id}`)\n"
+            text += f"অজানা (`{user_id}`)\n"
     
     if len(text) > 4096:
         with open('banned_users.txt', 'w', encoding='utf-8') as f:
@@ -41,18 +41,18 @@ disabled_group=filters.create(disabled_chat)
 @Client.on_message(filters.private & banned_user & filters.incoming , group=-1)
 async def ban_reply(client, message):
     ban = await db.get_ban_status(message.from_user.id)
-    await message.reply(f'Sorry Dude, You are Banned from using Me. \nBan Reason : {ban["ban_reason"]}')
+    await message.reply(f'দুঃখিত বন্ধু, আমাকে ব্যবহার করা থেকে আপনাকে নিষিদ্ধ করা হয়েছে। \nনিষেধাজ্ঞার কারণ : {ban["ban_reason"]}')
     raise StopPropagation
 
 @Client.on_message(filters.group & disabled_group & filters.incoming , group=-1)
 async def grp_bd(client, message):
     buttons = [[
-        InlineKeyboardButton('Support', url=SUPPORT_CHAT)
+        InlineKeyboardButton('সাপোর্ট', url=SUPPORT_CHAT)
     ]]
     reply_markup=InlineKeyboardMarkup(buttons)
     vazha = await db.get_chat(message.chat.id)
     k = await message.reply(
-        text=f"CHAT NOT ALLOWED 🐞\n\nMy admins have restricted me from working here ! If you want to know more about it contact support..\nReason : <code>{vazha['reason']}</code>.",
+        text=f"চ্যাট অনুমোদিত নয় 🐞\n\nআমার অ্যাডমিনরা আমাকে এখানে কাজ করা থেকে বিরত রেখেছেন ! এ সম্পর্কে আরও জানতে চাইলে সাপোর্টে যোগাযোগ করুন..\nকারণ : <code>{vazha['reason']}</code>.",
         reply_markup=reply_markup)
     try:
         await k.pin()
