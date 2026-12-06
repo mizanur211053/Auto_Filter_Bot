@@ -12,28 +12,28 @@ logger = logging.getLogger(__name__)
 
 def build_maintenance_panel(bot_mention: str, is_maintenance: bool):
     """Generate aesthetic UI text and inline keyboard for Maintenance Mode panel."""
-    status_badge = "🟢 <b>ᴏɴ (ᴇɴᴀʙʟᴇᴅ)</b>" if is_maintenance else "🔴 <b>ᴏғғ (ᴅɪꜱᴀʙʟᴇᴅ)</b>"
+    status_badge = "🟢 <b>চালু (সক্রিয়)</b>" if is_maintenance else "🔴 <b>বন্ধ (নিষ্ক্রিয়)</b>"
     
     text = (
-        "<b>╭────────[ 🛠️ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ ᴘᴀɴᴇʟ ]────────⍟</b>\n"
-        f"<b>├⍟ ʙᴏᴛ :</b> {bot_mention}\n"
-        f"<b>├⍟ ꜱᴛᴀᴛᴜꜱ :</b> {status_badge}\n"
+        "<b>╭────────[ 🛠️ রক্ষণাবেক্ষণ প্যানেল ]────────⍟</b>\n"
+        f"<b>├⍟ বট :</b> {bot_mention}\n"
+        f"<b>├⍟ অবস্থা :</b> {status_badge}\n"
         "<b>╰─────────────────────────────────────⍟</b>\n\n"
-        "<blockquote>⚙️ <i>ᴡʜᴇɴ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ ᴍᴏᴅᴇ ɪꜱ <b>ᴏɴ</b>, ɴᴏʀᴍᴀʟ ᴜꜱᴇʀꜱ ᴡɪʟʟ ʙᴇ ʙʟᴏᴄᴋᴇᴅ ᴡɪᴛʜ ᴀɴ ᴜᴘᴅᴀᴛᴇ ɴᴏᴛɪᴄᴇ. ᴀᴅᴍɪɴꜱ ᴄᴀɴ ꜱᴛɪʟʟ ᴀᴄᴄᴇꜱꜱ ᴀʟʟ ꜰᴇᴀᴛᴜʀᴇꜱ.</i></blockquote>\n\n"
-        "<b>👇 ᴜꜱᴇ ᴛʜᴇ ʙᴜᴛᴛᴏɴꜱ ʙᴇʟᴏᴡ ᴛᴏ ᴛᴏɢɢʟᴇ :</b>"
+        "<blockquote>⚙️ <i>রক্ষণাবেক্ষণ মোড <b>চালু</b> থাকলে, সাধারণ ব্যবহারকারীরা একটি আপডেট নোটিশ দেখে ব্লক হয়ে যাবেন। অ্যাডমিনরা তখনও সব ফিচার ব্যবহার করতে পারবেন।</i></blockquote>\n\n"
+        "<b>👇 টগল করতে নিচের বোতামগুলো ব্যবহার করুন :</b>"
     )
 
     toggle_btn = (
-        InlineKeyboardButton("🔴 ᴛᴜʀɴ ᴏғғ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ", callback_data="maintenance_off")
+        InlineKeyboardButton("🔴 রক্ষণাবেক্ষণ বন্ধ করুন", callback_data="maintenance_off")
         if is_maintenance
-        else InlineKeyboardButton("🟢 ᴛᴜʀɴ ᴏɴ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ", callback_data="maintenance_on")
+        else InlineKeyboardButton("🟢 রক্ষণাবেক্ষণ চালু করুন", callback_data="maintenance_on")
     )
 
     buttons = [
         [toggle_btn],
         [
-            InlineKeyboardButton("🔄 ʀᴇꜰʀᴇꜱʜ", callback_data="maintenance_refresh"),
-            InlineKeyboardButton("🚫 ᴄʟᴏꜱᴇ", callback_data="close_data")
+            InlineKeyboardButton("🔄 রিফ্রেশ", callback_data="maintenance_refresh"),
+            InlineKeyboardButton("🚫 বন্ধ করুন", callback_data="close_data")
         ]
     ]
     return text, InlineKeyboardMarkup(buttons)
@@ -56,7 +56,7 @@ async def maintenance_callback_interceptor(client: Client, query: CallbackQuery)
     bot_id = temp.ME or getattr(client.me, "id", None)
     if bot_id and await db.maintenance_status(bot_id):
         await query.answer(
-            text="⚠️ ᴛʜɪꜱ ꜱᴇʀᴠɪᴄᴇ ɪꜱ ᴄᴜʀʀᴇɴᴛʟʏ ᴜɴᴅᴇʀ ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ! ᴘʟᴇᴀꜱᴇ ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ. 😊",
+            text="⚠️ এই সার্ভিসটি বর্তমানে রক্ষণাবেক্ষণের অধীনে আছে! অনুগ্রহ করে পরে আবার চেষ্টা করুন। 😊",
             show_alert=True
         )
         raise StopPropagation
@@ -83,12 +83,12 @@ async def maintenance_toggle_callback(client: Client, query: CallbackQuery):
 
     if action == "on":
         await db.update_maintenance_status(bot_id, True)
-        await query.answer("🟢 ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ ᴍᴏᴅᴇ ᴇɴᴀʙʟᴇᴅ!", show_alert=True)
+        await query.answer("🟢 রক্ষণাবেক্ষণ মোড চালু হয়েছে!", show_alert=True)
     elif action == "off":
         await db.update_maintenance_status(bot_id, False)
-        await query.answer("🔴 ᴍᴀɪɴᴛᴇɴᴀɴᴄᴇ ᴍᴏᴅᴇ ᴅɪꜱᴀʙʟᴇᴅ!", show_alert=True)
+        await query.answer("🔴 রক্ষণাবেক্ষণ মোড বন্ধ হয়েছে!", show_alert=True)
     elif action == "refresh":
-        await query.answer("🔄 ꜱᴛᴀᴛᴜꜱ ʀᴇꜰʀᴇꜱʜᴇᴅ!")
+        await query.answer("🔄 অবস্থা রিফ্রেশ হয়েছে!")
 
     # Refresh the UI panel
     is_maintenance = await db.maintenance_status(bot_id)

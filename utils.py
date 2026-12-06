@@ -108,7 +108,7 @@ async def is_req_subscribed(client, user_id, rqfsub_channels):
                 invite_link = invite.invite_link
                 temp.REQ_LINKS[ch_id] = invite_link
 
-            return [InlineKeyboardButton(f"⛔️ Join {chat.title}", url=invite_link)]
+            return [InlineKeyboardButton(f"⛔️ যোগ দিন {chat.title}", url=invite_link)]
         except ChatAdminRequired:
             logger.warning(f"Bot not admin in {ch_id}")
         except Exception as e:
@@ -145,7 +145,7 @@ async def is_subscribed(client, user_id, fsub_channels):
             try:
                 chat = await client.get_chat(int(channel_id))
                 invite_link = await client.create_chat_invite_link(channel_id)
-                return InlineKeyboardButton(f"📢 Join {chat.title}", url=invite_link.invite_link)
+                return InlineKeyboardButton(f"📢 যোগ দিন {chat.title}", url=invite_link.invite_link)
             except Exception as e:
                 logger.warning(f"Failed to create invite for {channel_id}: {e}")
         except Exception as e:
@@ -490,44 +490,44 @@ def extract_request_content(message_text):
     return message_text.strip()
 
 def generate_settings_text(settings, title, reset_done=False):
-    note = "\n<b>📌 ɴᴏᴛᴇ :- ʀᴇꜱᴇᴛ ꜱᴜᴄᴄᴇꜱꜱғᴜʟʟʏ ✅</b>" if reset_done else ""
-    return f"""<b>⚙️ ʏᴏᴜʀ sᴇᴛᴛɪɴɢs ꜰᴏʀ - {title}</b>
+    note = "\n<b>📌 নোট :- সফলভাবে রিসেট হয়েছে ✅</b>" if reset_done else ""
+    return f"""<b>⚙️ আপনার সেটিংস - {title} এর জন্য</b>
 
-✅️ <b><u>1sᴛ ᴠᴇʀɪꜰʏ sʜᴏʀᴛɴᴇʀ</u></b>
-<b>ɴᴀᴍᴇ</b> - <code>{settings.get("shortner", "N/A")}</code>
-<b>ᴀᴘɪ</b> - <code>{settings.get("api", "N/A")}</code>
+✅️ <b><u>১ম যাচাইকরণ শর্টনার</u></b>
+<b>নাম</b> - <code>{settings.get("shortner", "N/A")}</code>
+<b>এপিআই</b> - <code>{settings.get("api", "N/A")}</code>
 
-✅️ <b><u>2ɴᴅ ᴠᴇʀɪꜰʏ sʜᴏʀᴛɴᴇʀ</u></b>
-<b>ɴᴀᴍᴇ</b> - <code>{settings.get("shortner_two", "N/A")}</code>
-<b>ᴀᴘɪ</b> - <code>{settings.get("api_two", "N/A")}</code>
+✅️ <b><u>২য় যাচাইকরণ শর্টনার</u></b>
+<b>নাম</b> - <code>{settings.get("shortner_two", "N/A")}</code>
+<b>এপিআই</b> - <code>{settings.get("api_two", "N/A")}</code>
 
-✅️ <b><u>𝟹ʀᴅ ᴠᴇʀɪꜰʏ sʜᴏʀᴛɴᴇʀ</u></b>
-<b>ɴᴀᴍᴇ</b> - <code>{settings.get("shortner_three", "N/A")}</code>
-<b>ᴀᴘɪ</b> - <code>{settings.get("api_three", "N/A")}</code>
+✅️ <b><u>৩য় যাচাইকরণ শর্টনার</u></b>
+<b>নাম</b> - <code>{settings.get("shortner_three", "N/A")}</code>
+<b>এপিআই</b> - <code>{settings.get("api_three", "N/A")}</code>
 
-⏰ <b>2ɴᴅ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ</b> - <code>{settings.get("verify_time", "N/A")}</code>
-⏰ <b>𝟹ʀᴅ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ ᴛɪᴍᴇ</b> - <code>{settings.get("third_verify_time", "N/A")}</code>
+⏰ <b>২য় যাচাইকরণের সময়</b> - <code>{settings.get("verify_time", "N/A")}</code>
+⏰ <b>৩য় যাচাইকরণের সময়</b> - <code>{settings.get("third_verify_time", "N/A")}</code>
 
-1️⃣ <b>ᴛᴜᴛᴏʀɪᴀʟ ʟɪɴᴋ 1</b> - {settings.get("tutorial", TUTORIAL)}
-2️⃣ <b>ᴛᴜᴛᴏʀɪᴀʟ ʟɪɴᴋ 2</b> - {settings.get("tutorial_2", TUTORIAL_2)}
-3️⃣ <b>ᴛᴜᴛᴏʀɪᴀʟ ʟɪɴᴋ 3</b> - {settings.get("tutorial_3", TUTORIAL_3)}
+1️⃣ <b>টিউটোরিয়াল লিংক 1</b> - {settings.get("tutorial", TUTORIAL)}
+2️⃣ <b>টিউটোরিয়াল লিংক 2</b> - {settings.get("tutorial_2", TUTORIAL_2)}
+3️⃣ <b>টিউটোরিয়াল লিংক 3</b> - {settings.get("tutorial_3", TUTORIAL_3)}
 
-📝 <b>ʟᴏɢ ᴄʜᴀɴɴᴇʟ ɪᴅ</b> - <code>{settings.get("log", "N/A")}</code>
-🚫 <b>ꜰꜱᴜʙ ᴄʜᴀɴɴᴇʟ ɪᴅ</b> - <code>{settings.get("fsub", "N/A")}</code>
+📝 <b>লগ চ্যানেল আইডি</b> - <code>{settings.get("log", "N/A")}</code>
+🚫 <b>ফোর্স সাবস্ক্রাইব চ্যানেল আইডি</b> - <code>{settings.get("fsub", "N/A")}</code>
 
 
-🎯 <b>ɪᴍᴅʙ ᴛᴇᴍᴘʟᴀᴛᴇ</b> - <code>{settings.get("template", "N/A")}</code>
+🎯 <b>আইএমডিবি টেমপ্লেট</b> - <code>{settings.get("template", "N/A")}</code>
 
-📂 <b>ꜰɪʟᴇ ᴄᴀᴘᴛɪᴏɴ</b> - <code>{settings.get("caption", "N/A")}</code>
+📂 <b>ফাইল ক্যাপশন</b> - <code>{settings.get("caption", "N/A")}</code>
 {note}
 """
 
 async def get_settings_text(grp_id, title):
     settings = await get_settings(grp_id)
     verify_status = settings.get('is_verify', IS_VERIFY)
-    verify_text = "ᴏɴ" if verify_status else "ᴏꜰꜰ"
+    verify_text = "চালু" if verify_status else "বন্ধ"
     log_channel = settings.get('log')
-    log_text = f"<code>{log_channel}</code>" if log_channel else "ɴᴏᴛ ꜱᴇᴛ"
+    log_text = f"<code>{log_channel}</code>" if log_channel else "সেট করা হয়নি"
     fsub_ids = settings.get('fsub')
     if fsub_ids:
         if isinstance(fsub_ids, list):
@@ -535,51 +535,51 @@ async def get_settings_text(grp_id, title):
         else:
             fsub_text = f"<code>{fsub_ids}</code>"
     else:
-        fsub_text = "ɴᴏᴛ ꜱᴇᴛ"
+        fsub_text = "সেট করা হয়নি"
     text = (
-        f"<b>ᴄʜᴀɴɢᴇ ʏᴏᴜʀ ꜱᴇᴛᴛɪɴɢꜱ ꜰᴏʀ {title} ᴀꜱ ʏᴏᴜ ᴡɪꜱʜ ⚙\n\n"
-        f"✅ ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ : {verify_text}\n"
-        f"📝 ʟᴏɢ ᴄʜᴀɴɴᴇʟ : {log_text}\n"
-        f"🚫 ꜰꜱᴜʙ ᴄʜᴀɴɴᴇʟ : {fsub_text}</b>"
+        f"<b>আপনার পছন্দমতো {title} এর সেটিংস পরিবর্তন করুন ⚙\n\n"
+        f"✅ যাচাইকরণ : {verify_text}\n"
+        f"📝 লগ চ্যানেল : {log_text}\n"
+        f"🚫 ফোর্স সাবস্ক্রাইব চ্যানেল : {fsub_text}</b>"
     )
     return text
 
 async def group_setting_buttons(grp_id):
     settings = await get_settings(grp_id)
     buttons = [[
-                InlineKeyboardButton('ʀᴇꜱᴜʟᴛ ᴘᴀɢᴇ', callback_data=f'setgs#button#{settings.get("button")}#{grp_id}',),
-                InlineKeyboardButton('ʙᴜᴛᴛᴏɴ' if settings.get("button") else 'ᴛᴇxᴛ', callback_data=f'setgs#button#{settings.get("button")}#{grp_id}',),
+                InlineKeyboardButton('ফলাফল পেজ', callback_data=f'setgs#button#{settings.get("button")}#{grp_id}',),
+                InlineKeyboardButton('বোতাম' if settings.get("button") else 'টেক্সট', callback_data=f'setgs#button#{settings.get("button")}#{grp_id}',),
             ],[
-                InlineKeyboardButton('ꜰɪʟᴇ ꜱᴇᴄᴜʀᴇ', callback_data=f'setgs#file_secure#{settings["file_secure"]}#{grp_id}',),
-                InlineKeyboardButton('✔ Oɴ' if settings["file_secure"] else '✘ Oғғ', callback_data=f'setgs#file_secure#{settings["file_secure"]}#{grp_id}',),
+                InlineKeyboardButton('ফাইল সুরক্ষা', callback_data=f'setgs#file_secure#{settings["file_secure"]}#{grp_id}',),
+                InlineKeyboardButton('✔ চালু' if settings["file_secure"] else '✘ বন্ধ', callback_data=f'setgs#file_secure#{settings["file_secure"]}#{grp_id}',),
             ],[
-                InlineKeyboardButton('ɪᴍᴅʙ ᴘᴏꜱᴛᴇʀ', callback_data=f'setgs#imdb#{settings["imdb"]}#{grp_id}',),
-                InlineKeyboardButton('✔ Oɴ' if settings["imdb"] else '✘ Oғғ', callback_data=f'setgs#imdb#{settings["imdb"]}#{grp_id}',),
+                InlineKeyboardButton('আইএমডিবি পোস্টার', callback_data=f'setgs#imdb#{settings["imdb"]}#{grp_id}',),
+                InlineKeyboardButton('✔ চালু' if settings["imdb"] else '✘ বন্ধ', callback_data=f'setgs#imdb#{settings["imdb"]}#{grp_id}',),
             ],[
-                InlineKeyboardButton('ᴡᴇʟᴄᴏᴍᴇ ᴍꜱɢ', callback_data=f'setgs#welcome#{settings["welcome"]}#{grp_id}',),
-                InlineKeyboardButton('✔ Oɴ' if settings["welcome"] else '✘ Oғғ', callback_data=f'setgs#welcome#{settings["welcome"]}#{grp_id}',),
+                InlineKeyboardButton('স্বাগত বার্তা', callback_data=f'setgs#welcome#{settings["welcome"]}#{grp_id}',),
+                InlineKeyboardButton('✔ চালু' if settings["welcome"] else '✘ বন্ধ', callback_data=f'setgs#welcome#{settings["welcome"]}#{grp_id}',),
             ],[
-                InlineKeyboardButton('ᴀᴜᴛᴏ ᴅᴇʟᴇᴛᴇ', callback_data=f'setgs#auto_delete#{settings["auto_delete"]}#{grp_id}',),
-                InlineKeyboardButton('✔ Oɴ' if settings["auto_delete"] else '✘ Oғғ', callback_data=f'setgs#auto_delete#{settings["auto_delete"]}#{grp_id}',),
+                InlineKeyboardButton('অটো ডিলিট', callback_data=f'setgs#auto_delete#{settings["auto_delete"]}#{grp_id}',),
+                InlineKeyboardButton('✔ চালু' if settings["auto_delete"] else '✘ বন্ধ', callback_data=f'setgs#auto_delete#{settings["auto_delete"]}#{grp_id}',),
             ],[
-                InlineKeyboardButton('ᴍᴀx ʙᴜᴛᴛᴏɴꜱ', callback_data=f'setgs#max_btn#{settings["max_btn"]}#{grp_id}',),
+                InlineKeyboardButton('সর্বোচ্চ বোতাম', callback_data=f'setgs#max_btn#{settings["max_btn"]}#{grp_id}',),
                 InlineKeyboardButton('10' if settings["max_btn"] else f'{MAX_B_TN}', callback_data=f'setgs#max_btn#{settings["max_btn"]}#{grp_id}',),
             ],[
-                InlineKeyboardButton('ꜱᴘᴇʟʟ ᴄʜᴇᴄᴋ',callback_data=f'setgs#spell_check#{settings["spell_check"]}#{str(grp_id)}'),
-                InlineKeyboardButton('✔ Oɴ' if settings["spell_check"] else '✘ Oғғ',callback_data=f'setgs#spell_check#{settings["spell_check"]}#{str(grp_id)}')
+                InlineKeyboardButton('বানান যাচাই',callback_data=f'setgs#spell_check#{settings["spell_check"]}#{str(grp_id)}'),
+                InlineKeyboardButton('✔ চালু' if settings["spell_check"] else '✘ বন্ধ',callback_data=f'setgs#spell_check#{settings["spell_check"]}#{str(grp_id)}')
             ],[
-                InlineKeyboardButton('Vᴇʀɪғʏ', callback_data=f'setgs#is_verify#{settings.get("is_verify", IS_VERIFY)}#{grp_id}'),
-                InlineKeyboardButton('✔ Oɴ' if settings.get("is_verify", IS_VERIFY) else '✘ Oғғ', callback_data=f'setgs#is_verify#{settings.get("is_verify", IS_VERIFY)}#{grp_id}'),
+                InlineKeyboardButton('যাচাইকরণ', callback_data=f'setgs#is_verify#{settings.get("is_verify", IS_VERIFY)}#{grp_id}'),
+                InlineKeyboardButton('✔ চালু' if settings.get("is_verify", IS_VERIFY) else '✘ বন্ধ', callback_data=f'setgs#is_verify#{settings.get("is_verify", IS_VERIFY)}#{grp_id}'),
             ],[
-                InlineKeyboardButton('ᴠᴇʀɪꜰɪᴄᴀᴛɪᴏɴ', callback_data=f'verification_setgs#{grp_id}'),
-                InlineKeyboardButton('ʟᴏɢ ᴄʜᴀɴɴᴇʟ', callback_data=f'log_setgs#{grp_id}'),
+                InlineKeyboardButton('যাচাইকরণ', callback_data=f'verification_setgs#{grp_id}'),
+                InlineKeyboardButton('লগ চ্যানেল', callback_data=f'log_setgs#{grp_id}'),
             ],[
-                InlineKeyboardButton('ꜱᴇᴛ ᴄᴀᴘᴛɪᴏɴ', callback_data=f'caption_setgs#{grp_id}'),
-                InlineKeyboardButton('ᴄᴜꜱᴛᴏᴍ ꜰꜱᴜʙ', callback_data=f'fsub_setgs#{grp_id}'),
+                InlineKeyboardButton('ক্যাপশন সেট করুন', callback_data=f'caption_setgs#{grp_id}'),
+                InlineKeyboardButton('কাস্টম ফোর্স সাবস্ক্রাইব', callback_data=f'fsub_setgs#{grp_id}'),
             ],[
-                InlineKeyboardButton("Dᴇʟᴇᴛᴇ Gʀᴏᴜᴘ", callback_data=f"delete_group_check#{grp_id}", style=enums.ButtonStyle.DANGER)
+                InlineKeyboardButton("গ্রুপ মুছুন", callback_data=f"delete_group_check#{grp_id}", style=enums.ButtonStyle.DANGER)
             ],[
-                InlineKeyboardButton('⇋ ᴄʟᴏꜱᴇ ꜱᴇᴛᴛɪɴɢꜱ ᴍᴇɴᴜ ⇋', callback_data='close_data', style=enums.ButtonStyle.DANGER)
+                InlineKeyboardButton('⇋ সেটিংস মেনু বন্ধ করুন ⇋', callback_data='close_data', style=enums.ButtonStyle.DANGER)
     ]]
     return buttons
 
@@ -631,7 +631,7 @@ def extract_user(message: Message) -> Union[int, str]:
 
 
 def get_time(seconds):
-    periods = [(' ᴅᴀʏs', 86400), (' ʜᴏᴜʀ', 3600), (' ᴍɪɴᴜᴛᴇ', 60), (' sᴇᴄᴏɴᴅ', 1)]
+    periods = [(' দিন', 86400), (' ঘণ্টা', 3600), (' মিনিট', 60), (' সেকেন্ড', 1)]
     result = ''
     for period_name, period_seconds in periods:
         if seconds >= period_seconds:
@@ -715,7 +715,7 @@ async def get_cap(settings, remaining_seconds, files, query, total_results, sear
             IMDB_CAP = temp.IMDB_CAP.get(query.from_user.id)
             if IMDB_CAP:
                 cap = IMDB_CAP
-                cap += "\n\n<u>Your Requested Files Are Here</u>\n\n</b>"
+                cap += "\n\n<u>আপনার অনুরোধ করা ফাইলগুলো এখানে আছে</u>\n\n</b>"
                 for idx, file in enumerate(files, start=offset + 1):
                         cap += (
                             f"<b>{idx}. "
@@ -776,20 +776,20 @@ async def get_cap(settings, remaining_seconds, files, query, total_results, sear
                 else:
                     if ULTRA_FAST_MODE:
                         cap = (
-                            f"<b>🏷 ᴛɪᴛʟᴇ : <code>{search}</code>\n"
-                            f"⏰ ʀᴇsᴜʟᴛ ɪɴ : <code>{remaining_seconds} Sᴇᴄᴏɴᴅs</code>\n\n"
-                            f"📝 ʀᴇǫᴜᴇsᴛᴇᴅ ʙʏ : {query.from_user.mention}\n"
-                            f"⚜️ ᴘᴏᴡᴇʀᴇᴅ ʙʏ :⚡ {query.message.chat.title or temp.B_LINK or 'ᴅʀᴇᴀᴍxʙᴏᴛᴢ'}\n</b>"
+                            f"<b>🏷 শিরোনাম : <code>{search}</code>\n"
+                            f"⏰ ফলাফল এসেছে : <code>{remaining_seconds} সেকেন্ডে</code>\n\n"
+                            f"📝 অনুরোধ করেছেন : {query.from_user.mention}\n"
+                            f"⚜️ পরিচালিত :⚡ {query.message.chat.title or temp.B_LINK or 'ᴅʀᴇᴀᴍxʙᴏᴛᴢ'}\n</b>"
                         )
                     else:
                         cap = (
-                            f"<b>🏷 ᴛɪᴛʟᴇ : <code>{search}</code>\n"
-                            f"🧱 ᴛᴏᴛᴀʟ ꜰɪʟᴇꜱ : <code>{total_results}</code>\n"
-                            f"⏰ ʀᴇsᴜʟᴛ ɪɴ : <code>{remaining_seconds} Sᴇᴄᴏɴᴅs</code>\n\n"
-                            f"📝 ʀᴇǫᴜᴇsᴛᴇᴅ ʙʏ : {query.from_user.mention}\n"
-                            f"⚜️ ᴘᴏᴡᴇʀᴇᴅ ʙʏ :⚡ {query.message.chat.title or temp.B_LINK or 'ᴅʀᴇᴀᴍxʙᴏᴛᴢ'}\n</b>"
+                            f"<b>🏷 শিরোনাম : <code>{search}</code>\n"
+                            f"🧱 মোট ফাইল : <code>{total_results}</code>\n"
+                            f"⏰ ফলাফল এসেছে : <code>{remaining_seconds} সেকেন্ডে</code>\n\n"
+                            f"📝 অনুরোধ করেছেন : {query.from_user.mention}\n"
+                            f"⚜️ পরিচালিত :⚡ {query.message.chat.title or temp.B_LINK or 'ᴅʀᴇᴀᴍxʙᴏᴛᴢ'}\n</b>"
                         )
-                    cap += "\n\n<u>Your Requested Files Are Here</u> \n\n</b>"
+                    cap += "\n\n<u>আপনার অনুরোধ করা ফাইলগুলো এখানে আছে</u> \n\n</b>"
                     for idx, file in enumerate(files, start=offset + 1):
                         cap += (
                             f"<b>{idx}. "
@@ -803,20 +803,20 @@ async def get_cap(settings, remaining_seconds, files, query, total_results, sear
         else:
             if ULTRA_FAST_MODE:
                 cap = (
-                    f"<b>🏷 ᴛɪᴛʟᴇ : <code>{search}</code>\n"
-                    f"⏰ ʀᴇsᴜʟᴛ ɪɴ : <code>{remaining_seconds} Sᴇᴄᴏɴᴅs</code>\n\n"
-                    f"⚜️ ᴘᴏᴡᴇʀᴇᴅ ʙʏ : ⚡ {query.message.chat.title or temp.B_LINK or 'ᴅʀᴇᴀᴍxʙᴏᴛᴢ'}\n</b>"
+                    f"<b>🏷 শিরোনাম : <code>{search}</code>\n"
+                    f"⏰ ফলাফল এসেছে : <code>{remaining_seconds} সেকেন্ডে</code>\n\n"
+                    f"⚜️ পরিচালিত : ⚡ {query.message.chat.title or temp.B_LINK or 'ᴅʀᴇᴀᴍxʙᴏᴛᴢ'}\n</b>"
                 )
             else:
                 cap = (
-                    f"<b>🏷 ᴛɪᴛʟᴇ : <code>{search}</code>\n"
-                    f"🧱 ᴛᴏᴛᴀʟ ꜰɪʟᴇꜱ : <code>{total_results}</code>\n"
-                    f"⏰ ʀᴇsᴜʟᴛ ɪɴ : <code>{remaining_seconds} Sᴇᴄᴏɴᴅs</code>\n\n"
-                    f"📝 ʀᴇǫᴜᴇsᴛᴇᴅ ʙʏ : {query.from_user.mention}\n"
-                    f"⚜️ ᴘᴏᴡᴇʀᴇᴅ ʙʏ : ⚡ {query.message.chat.title or temp.B_LINK or 'ᴅʀᴇᴀᴍxʙᴏᴛᴢ'}\n</b>"
+                    f"<b>🏷 শিরোনাম : <code>{search}</code>\n"
+                    f"🧱 মোট ফাইল : <code>{total_results}</code>\n"
+                    f"⏰ ফলাফল এসেছে : <code>{remaining_seconds} সেকেন্ডে</code>\n\n"
+                    f"📝 অনুরোধ করেছেন : {query.from_user.mention}\n"
+                    f"⚜️ পরিচালিত : ⚡ {query.message.chat.title or temp.B_LINK or 'ᴅʀᴇᴀᴍxʙᴏᴛᴢ'}\n</b>"
                 )
 
-            cap += "\n\n<u>Your Requested Files Are Here</u>\n\n</b>"
+            cap += "\n\n<u>আপনার অনুরোধ করা ফাইলগুলো এখানে আছে</u>\n\n</b>"
             for idx, file in enumerate(files, start=offset + 1):
                         cap += (
                             f"<b>{idx}. "
@@ -830,5 +830,3 @@ async def get_cap(settings, remaining_seconds, files, query, total_results, sear
     except Exception as e:
         logger.error(f"Error in get_cap: {e}")
         pass
-
-

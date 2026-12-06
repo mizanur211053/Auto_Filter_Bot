@@ -28,7 +28,7 @@ async def save_group(client, message):
             await db.add_chat(message.chat.id, message.chat.title)
         if message.chat.id in temp.BANNED_CHATS:
 
-            buttons = [[InlineKeyboardButton('📌 ᴄᴏɴᴛᴀᴄᴛ ꜱᴜᴘᴘᴏʀᴛ 📌', url=OWNER_LNK)]]
+            buttons = [[InlineKeyboardButton('📌 সহায়তার জন্য যোগাযোগ করুন 📌', url=OWNER_LNK)]]
             reply_markup=InlineKeyboardMarkup(buttons)
             k = await message.reply(text=script.CHAT_RESTRICTED_TXT, reply_markup=reply_markup)
             try:
@@ -38,7 +38,7 @@ async def save_group(client, message):
             await client.leave_chat(message.chat.id)
             return
         buttons = [[
-                    InlineKeyboardButton("👩‍🌾 Bot Owner 👩‍🌾", url=OWNER_LNK)
+                    InlineKeyboardButton("👩‍🌾 বটের মালিক 👩‍🌾", url=OWNER_LNK)
                   ]]
         reply_markup=InlineKeyboardMarkup(buttons)
         await message.reply_text(
@@ -65,7 +65,7 @@ async def save_group(client, message):
                         caption=script.MELCOW_ENG.format(u.mention, message.chat.title),
                         reply_markup=InlineKeyboardMarkup([
                                 [
-                                    InlineKeyboardButton("📌 ᴄᴏɴᴛᴀᴄᴛ ꜱᴜᴘᴘᴏʀᴛ 📌", url=OWNER_LNK)
+                                    InlineKeyboardButton("📌 সহায়তার জন্য যোগাযোগ করুন 📌", url=OWNER_LNK)
                                 ]]),parse_mode=enums.ParseMode.HTML)
                 except Exception as e:
                     logger.error("Welcome photo send failed: %s", e)
@@ -81,7 +81,7 @@ async def save_group(client, message):
 @Client.on_message(filters.command('leave') & filters.user(ADMINS))
 async def leave_a_chat(client, message):
     if len(message.command) == 1:
-        return await message.reply('Give me a chat id')
+        return await message.reply('আমাকে একটি চ্যাট আইডি দিন')
     chat = message.command[1]
     try:
         chat = int(chat)
@@ -89,7 +89,7 @@ async def leave_a_chat(client, message):
         chat = chat
     try:
         buttons = [[
-                  InlineKeyboardButton("📌 ᴄᴏɴᴛᴀᴄᴛ ꜱᴜᴘᴘᴏʀᴛ 📌", url=OWNER_LNK)
+                  InlineKeyboardButton("📌 সহায়তার জন্য যোগাযোগ করুন 📌", url=OWNER_LNK)
                   ]]
         reply_markup=InlineKeyboardMarkup(buttons)
         await client.send_message(
@@ -99,72 +99,72 @@ async def leave_a_chat(client, message):
         )
 
         await client.leave_chat(chat)
-        await message.reply(f"left the chat `{chat}`")
+        await message.reply(f"চ্যাটটি ছেড়ে দেওয়া হয়েছে `{chat}`")
     except Exception as e:
-        await message.reply(f'Error - {e}')
+        await message.reply(f'ত্রুটি - {e}')
 
 @Client.on_message(filters.command('disable') & filters.user(ADMINS))
 async def disable_chat(client, message):
     if len(message.command) == 1:
-        return await message.reply('Give me a chat id')
+        return await message.reply('আমাকে একটি চ্যাট আইডি দিন')
     r = message.text.split(None)
     if len(r) > 2:
         reason = message.text.split(None, 2)[2]
         chat = message.text.split(None, 2)[1]
     else:
         chat = message.command[1]
-        reason = "No reason Provided"
+        reason = "কোনো কারণ দেওয়া হয়নি"
     try:
         chat_ = int(chat)
     except Exception:
-        return await message.reply('Give Me A Valid Chat ID')
+        return await message.reply('আমাকে একটি বৈধ চ্যাট আইডি দিন')
     cha_t = await db.get_chat(int(chat_))
     if not cha_t:
-        return await message.reply("Chat Not Found In DB")
+        return await message.reply("ডাটাবেসে চ্যাটটি পাওয়া যায়নি")
     if cha_t['is_disabled']:
-        return await message.reply(f"This chat is already disabled:\nReason-<code> {cha_t['reason']} </code>")
+        return await message.reply(f"এই চ্যাটটি ইতিমধ্যে নিষ্ক্রিয় করা আছে:\nকারণ-<code> {cha_t['reason']} </code>")
     await db.disable_chat(int(chat_), reason)
     if int(chat_) not in temp.BANNED_CHATS:
         temp.BANNED_CHATS.add(int(chat_))
-    await message.reply('Chat Successfully Disabled')
+    await message.reply('চ্যাটটি সফলভাবে নিষ্ক্রিয় করা হয়েছে')
     try:
         buttons = [[
-            InlineKeyboardButton('📌 ᴄᴏɴᴛᴀᴄᴛ ꜱᴜᴘᴘᴏʀᴛ 📌', url=OWNER_LNK)
+            InlineKeyboardButton('📌 সহায়তার জন্য যোগাযোগ করুন 📌', url=OWNER_LNK)
         ]]
         reply_markup=InlineKeyboardMarkup(buttons)
         await client.send_message(
             chat_id=chat_, 
-            text=script.LEAVE_CHAT_TXT + f"\nReason : <code>{reason}</code>",
+            text=script.LEAVE_CHAT_TXT + f"\nকারণ : <code>{reason}</code>",
             reply_markup=reply_markup)
         await client.leave_chat(chat_)
     except Exception as e:
-        await message.reply(f"Error - {e}")
+        await message.reply(f"ত্রুটি - {e}")
 
 
 @Client.on_message(filters.command('enable') & filters.user(ADMINS))
 async def re_enable_chat(client, message):
     if len(message.command) == 1:
-        return await message.reply('Give me a chat id')
+        return await message.reply('আমাকে একটি চ্যাট আইডি দিন')
     chat = message.command[1]
     try:
         chat_ = int(chat)
     except Exception:
-        return await message.reply('Give Me A Valid Chat ID')
+        return await message.reply('আমাকে একটি বৈধ চ্যাট আইডি দিন')
     sts = await db.get_chat(int(chat))
     if not sts:
-        return await message.reply("Chat Not Found In DB !")
+        return await message.reply("ডাটাবেসে চ্যাটটি পাওয়া যায়নি !")
     if not sts.get('is_disabled'):
-        return await message.reply('This chat is not yet disabled.')
+        return await message.reply('এই চ্যাটটি এখনো নিষ্ক্রিয় করা হয়নি।')
     await db.re_enable_chat(int(chat_))
     if int(chat_) in temp.BANNED_CHATS:
         temp.BANNED_CHATS.remove(int(chat_))
-    await message.reply("Chat Successfully re-enabled")
+    await message.reply("চ্যাটটি সফলভাবে পুনরায় সক্রিয় করা হয়েছে")
 
 
 @Client.on_message(filters.command('stats') & filters.user(ADMINS))
 async def get_stats(client, message):
     try:
-        msg = await message.reply('ᴀᴄᴄᴇꜱꜱɪɴɢ ꜱᴛᴀᴛᴜꜱ ᴅᴇᴛᴀɪʟꜱ...')
+        msg = await message.reply('স্ট্যাটাসের বিবরণ লোড করা হচ্ছে...')
         total_users = await db.total_users_count()
         totl_chats = await db.total_chat_count()
         premium = await db.all_premium_users()
@@ -222,31 +222,31 @@ async def get_stats(client, message):
 @Client.on_message(filters.command('invite') & filters.user(ADMINS))
 async def gen_invite(client, message):
     if len(message.command) == 1:
-        return await message.reply('Give me a chat id')
+        return await message.reply('আমাকে একটি চ্যাট আইডি দিন')
     chat = message.command[1]
     try:
         chat = int(chat)
     except Exception:
-        return await message.reply('Give Me A Valid Chat ID')
+        return await message.reply('আমাকে একটি বৈধ চ্যাট আইডি দিন')
     try:
         link = await client.create_chat_invite_link(chat)
     except ChatAdminRequired:
-        return await message.reply("Invite Link Generation Failed, I do not have sufficient rights.")
+        return await message.reply("আমন্ত্রণ লিংক তৈরি করা যায়নি, আমার পর্যাপ্ত অধিকার নেই।")
     except Exception as e:
-        return await message.reply(f'Error {e}')
-    await message.reply(f'Here is your Invite Link {link.invite_link}')
+        return await message.reply(f'ত্রুটি {e}')
+    await message.reply(f'এই নিন আপনার আমন্ত্রণ লিংক {link.invite_link}')
 
 @Client.on_message(filters.command('ban') & filters.user(ADMINS))
 async def ban_a_user(client, message):
     if len(message.command) == 1:
-        return await message.reply('Give me a user id / username')
+        return await message.reply('আমাকে একটি ব্যবহারকারী আইডি / ইউজারনেম দিন')
     r = message.text.split(None)
     if len(r) > 2:
         reason = message.text.split(None, 2)[2]
         chat = message.text.split(None, 2)[1]
     else:
         chat = message.command[1]
-        reason = "No reason Provided"
+        reason = "কোনো কারণ দেওয়া হয়নি"
     try:
         chat = int(chat)
     except Exception:
@@ -254,28 +254,28 @@ async def ban_a_user(client, message):
     try:
         k = await client.get_users(chat)
     except PeerIdInvalid:
-        return await message.reply("This is an invalid user, make sure I have met him before.")
+        return await message.reply("এটি একটি অবৈধ ব্যবহারকারী, নিশ্চিত করুন আমি আগে তার সঙ্গে পরিচিত হয়েছি।")
     except IndexError:
-        return await message.reply("This might be a channel, make sure its a user.")
+        return await message.reply("এটি একটি চ্যানেল হতে পারে, নিশ্চিত করুন এটি একজন ব্যবহারকারী।")
     except Exception as e:
-        return await message.reply(f'Error - {e}')
+        return await message.reply(f'ত্রুটি - {e}')
     else:
         if str(k.id) in {str(admin) for admin in ADMINS}:
-            return await message.reply(f"Nice try 😏 {k.mention} is my admin. Boss ko ban nahi kar sakta!")
+            return await message.reply(f"ভালো চেষ্টা 😏 {k.mention} আমার অ্যাডমিন। বসকে ব্যান করা যাবে না!")
         jar = await db.get_ban_status(k.id)
         if jar['is_banned']:
-            return await message.reply(f"{k.mention} is already banned\nReason: {jar['ban_reason']}")
+            return await message.reply(f"{k.mention} ইতিমধ্যে ব্যান করা আছে\nকারণ: {jar['ban_reason']}")
         await db.ban_user(k.id, reason)
         if k.id not in temp.BANNED_USERS:
             temp.BANNED_USERS.add(k.id)
-        await message.reply(f"Successfully banned {k.mention}")
+        await message.reply(f"{k.mention}-কে সফলভাবে ব্যান করা হয়েছে")
 
 
     
 @Client.on_message(filters.command('unban') & filters.user(ADMINS))
 async def unban_a_user(client, message):
     if len(message.command) == 1:
-        return await message.reply('Give me a user id / username')
+        return await message.reply('আমাকে একটি ব্যবহারকারী আইডি / ইউজারনেম দিন')
     chat = message.command[1]
     try:
         chat = int(chat)
@@ -284,55 +284,55 @@ async def unban_a_user(client, message):
     try:
         k = await client.get_users(chat)
     except PeerIdInvalid:
-        return await message.reply("This is an invalid user, make sure I have met him before.")
+        return await message.reply("এটি একটি অবৈধ ব্যবহারকারী, নিশ্চিত করুন আমি আগে তার সঙ্গে পরিচিত হয়েছি।")
     except IndexError:
-        return await message.reply("This might be a channel, make sure its a user.")
+        return await message.reply("এটি একটি চ্যানেল হতে পারে, নিশ্চিত করুন এটি একজন ব্যবহারকারী।")
     except Exception as e:
-        return await message.reply(f'Error - {e}')
+        return await message.reply(f'ত্রুটি - {e}')
     else:
         jar = await db.get_ban_status(k.id)
         if not jar['is_banned']:
-            return await message.reply(f"{k.mention} is not yet banned.")
+            return await message.reply(f"{k.mention} এখনো ব্যান করা হয়নি।")
         await db.remove_ban(k.id)
         if k.id in temp.BANNED_USERS:
             temp.BANNED_USERS.remove(k.id)
-        await message.reply(f"Successfully unbanned {k.mention}")
+        await message.reply(f"{k.mention}-এর ব্যান সফলভাবে তুলে নেওয়া হয়েছে")
 
 
     
 @Client.on_message(filters.command('users') & filters.user(ADMINS))
 async def list_users(client, message):
-    dreamxbotz = await message.reply('Getting List Of Users')
+    dreamxbotz = await message.reply('ব্যবহারকারীদের তালিকা আনা হচ্ছে')
     users = await db.get_all_users()
-    out = "Users Saved In DB Are:\n\n"
+    out = "ডাটাবেসে সংরক্ষিত ব্যবহারকারীরা হলেন:\n\n"
     async for user in users:
         out += f"<a href=tg://user?id={user['id']}>{user['name']}</a>"
         if user['ban_status']['is_banned']:
-            out += '( Banned User )'
+            out += '( ব্যান করা ব্যবহারকারী )'
         out += '\n'
     try:
         await dreamxbotz.edit_text(out)
     except MessageTooLong:
         with open('users.txt', 'w+', encoding='utf-8') as outfile:
             outfile.write(out)
-        await message.reply_document('users.txt', caption="List Of Users")
+        await message.reply_document('users.txt', caption="ব্যবহারকারীদের তালিকা")
 
 @Client.on_message(filters.command('chats') & filters.user(ADMINS))
 async def list_chats(client, message):
-    dreamxbotz = await message.reply('Getting List Of chats')
+    dreamxbotz = await message.reply('চ্যাটের তালিকা আনা হচ্ছে')
     chats = await db.get_all_chats()
-    out = "Chats Saved In DB Are:\n\n"
+    out = "ডাটাবেসে সংরক্ষিত চ্যাটগুলো হলো:\n\n"
     async for chat in chats:
-        out += f"**Title:** `{chat['title']}`\n**- ID:** `{chat['id']}`"
+        out += f"**শিরোনাম:** `{chat['title']}`\n**- ID:** `{chat['id']}`"
         if chat['chat_status']['is_disabled']:
-            out += '( Disabled Chat )'
+            out += '( নিষ্ক্রিয় চ্যাট )'
         out += '\n'
     try:
         await dreamxbotz.edit_text(out)
     except MessageTooLong:
         with open('chats.txt', 'w+', encoding='utf-8') as outfile:
             outfile.write(out)
-        await message.reply_document('chats.txt', caption="List Of Chats")
+        await message.reply_document('chats.txt', caption="চ্যাটের তালিকা")
 
 
 @Client.on_message(filters.command('group_cmd'))

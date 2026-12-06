@@ -19,35 +19,35 @@ async def broadcast_cancel(client, query):
     _, target = query.data.split("#", 1)
     if target == 'users':
         temp.B_USERS_CANCEL = True
-        await query.message.edit("🛑 ᴛʀʏɪɴɢ ᴛᴏ ᴄᴀɴᴄᴇʟ ᴜꜱᴇʀꜱ ʙʀᴏᴀᴅᴄᴀꜱᴛɪɴɢ...")
+        await query.message.edit("🛑 ব্যবহারকারীদের ব্রডকাস্ট বাতিল করার চেষ্টা করা হচ্ছে...")
     elif target == 'groups':
         temp.B_GROUPS_CANCEL = True
-        await query.message.edit("🛑 ᴛʀʏɪɴɢ ᴛᴏ ᴄᴀɴᴄᴇʟ ɢʀᴏᴜᴘꜱ ʙʀᴏᴀᴅᴄᴀꜱᴛɪɴɢ...")
+        await query.message.edit("🛑 গ্রুপগুলোর ব্রডকাস্ট বাতিল করার চেষ্টা করা হচ্ছে...")
 
 @Client.on_message(filters.command("broadcast") & filters.user(ADMINS) & filters.private)
 async def broadcast_users(client, message):
     if not message.reply_to_message:
-        return await message.reply("<b>Reply to a message to broadcast.</b>",parse_mode=enums.ParseMode.HTML)
+        return await message.reply("<b>ব্রডকাস্ট করতে একটি মেসেজে রিপ্লাই দিন।</b>",parse_mode=enums.ParseMode.HTML)
     if lock.locked():
-        return await message.reply("⚠️ Another broadcast is in progress. Please wait...")
+        return await message.reply("⚠️ আরেকটি ব্রডকাস্ট চলছে। অনুগ্রহ করে অপেক্ষা করুন...")
     ask = await message.reply(
-        "<b>Do you want to pin this message in users?</b>",
+        "<b>আপনি কি এই মেসেজটি ব্যবহারকারীদের কাছে পিন করতে চান?</b>",
         reply_markup=ReplyKeyboardMarkup([["Yes", "No"]], one_time_keyboard=True, resize_keyboard=True)
     )
     try:
         dreamxbotz_user_response = await client.listen(chat_id=message.chat.id, user_id=message.from_user.id, timeout=60)
     except asyncio.TimeoutError:
         await ask.delete()
-        return await message.reply("❌ Timed out. Broadcast cancelled.")
+        return await message.reply("❌ সময় শেষ। ব্রডকাস্ট বাতিল করা হয়েছে।")
     await ask.delete()
     if not dreamxbotz_user_response.text or dreamxbotz_user_response.text not in ("Yes", "No"):
-        return await message.reply("❌ Invalid input. Broadcast cancelled.")
+        return await message.reply("❌ ভুল ইনপুট। ব্রডকাস্ট বাতিল করা হয়েছে।")
 
     is_pin = dreamxbotz_user_response.text == "Yes"
     b_msg = message.reply_to_message
     users = [user async for user in await db.get_all_users()]
     total_users = len(users)
-    dreamxbotz_status_msg = await message.reply_text("📤 <b>Broadcasting your message...</b>")
+    dreamxbotz_status_msg = await message.reply_text("📤 <b>আপনার মেসেজ ব্রডকাস্ট করা হচ্ছে...</b>")
     success = blocked = deleted = failed = 0
     start_time = time.time()
     cancelled = False
@@ -82,27 +82,27 @@ async def broadcast_users(client, message):
             done = i + len(batch)
             elapsed = get_readable_time(time.time() - start_time)
             await dreamxbotz_status_msg.edit(
-                f"📣 <b>Broadcast Progress....:</b>\n\n"
-                f"👥 Total: <code>{total_users}</code>\n"
-                f"✅ Done: <code>{done}</code>\n"
-                f"📬 Success: <code>{success}</code>\n"
-                f"⛔ Blocked: <code>{blocked}</code>\n"
-                f"🗑️ Deleted: <code>{deleted}</code>\n"
-                f"⏱️ Time: {elapsed}",
+                f"📣 <b>ব্রডকাস্ট অগ্রগতি....:</b>\n\n"
+                f"👥 মোট: <code>{total_users}</code>\n"
+                f"✅ সম্পন্ন: <code>{done}</code>\n"
+                f"📬 সফল: <code>{success}</code>\n"
+                f"⛔ ব্লক করা: <code>{blocked}</code>\n"
+                f"🗑️ মুছে ফেলা: <code>{deleted}</code>\n"
+                f"⏱️ সময়: {elapsed}",
                 reply_markup=InlineKeyboardMarkup([
-                    [InlineKeyboardButton("❌ CANCEL", callback_data="broadcast_cancel#users")]
+                    [InlineKeyboardButton("❌ বাতিল", callback_data="broadcast_cancel#users")]
                 ])
             )
             await asyncio.sleep(0.1)
     elapsed = get_readable_time(time.time() - start_time)
     final_status = (
-        f"{'❌ <b>Broadcast Cancelled.</b>' if cancelled else '✅ <b>Broadcast Completed.</b>'}\n\n"
-        f"🕒 Time: {elapsed}\n"
-        f"👥 Total: <code>{total_users}</code>\n"
-        f"📬 Success: <code>{success}</code>\n"
-        f"⛔ Blocked: <code>{blocked}</code>\n"
-        f"🗑️ Deleted: <code>{deleted}</code>\n"
-        f"❌ Failed: <code>{failed}</code>"
+        f"{'❌ <b>ব্রডকাস্ট বাতিল করা হয়েছে।</b>' if cancelled else '✅ <b>ব্রডকাস্ট সম্পন্ন হয়েছে।</b>'}\n\n"
+        f"🕒 সময়: {elapsed}\n"
+        f"👥 মোট: <code>{total_users}</code>\n"
+        f"📬 সফল: <code>{success}</code>\n"
+        f"⛔ ব্লক করা: <code>{blocked}</code>\n"
+        f"🗑️ মুছে ফেলা: <code>{deleted}</code>\n"
+        f"❌ ব্যর্থ: <code>{failed}</code>"
     )
     await dreamxbotz_status_msg.edit(final_status)
 
@@ -110,24 +110,24 @@ async def broadcast_users(client, message):
 @Client.on_message(filters.command("grp_broadcast") & filters.user(ADMINS) & filters.private)
 async def broadcast_group(client, message):
     if not message.reply_to_message:
-        return await message.reply("<b>Reply to a message to group broadcast.</b>", parse_mode=enums.ParseMode.HTML)
+        return await message.reply("<b>গ্রুপ ব্রডকাস্ট করতে একটি মেসেজে রিপ্লাই দিন।</b>", parse_mode=enums.ParseMode.HTML)
     ask = await message.reply(
-        "<b>Do you want to pin this message in groups?</b>",
+        "<b>আপনি কি এই মেসেজটি গ্রুপগুলোতে পিন করতে চান?</b>",
         reply_markup=ReplyKeyboardMarkup([["Yes", "No"]], one_time_keyboard=True, resize_keyboard=True)
     )
     try:
         dreamxbotz_user_response = await client.listen(chat_id=message.chat.id, user_id=message.from_user.id, timeout=60)
     except asyncio.TimeoutError:
         await ask.delete()
-        return await message.reply("❌ Timed out. Broadcast cancelled.")
+        return await message.reply("❌ সময় শেষ। ব্রডকাস্ট বাতিল করা হয়েছে।")
     await ask.delete()
     if not dreamxbotz_user_response.text or dreamxbotz_user_response.text not in ("Yes", "No"):
-        return await message.reply("❌ Invalid input. Broadcast cancelled.")
+        return await message.reply("❌ ভুল ইনপুট। ব্রডকাস্ট বাতিল করা হয়েছে।")
     is_pin = dreamxbotz_user_response.text == "Yes"
     b_msg = message.reply_to_message
     chats = await db.get_all_chats()
     total_chats = await db.total_chat_count()
-    dreamxbotz_status_msg = await message.reply_text("📤 <b>Broadcasting your message to groups...</b>")
+    dreamxbotz_status_msg = await message.reply_text("📤 <b>আপনার মেসেজ গ্রুপগুলোতে ব্রডকাস্ট করা হচ্ছে...</b>")
     start_time = time.time()
     done = success = failed = 0
     cancelled = False
@@ -150,23 +150,23 @@ async def broadcast_group(client, message):
                 failed += 1
             done += 1
             if done % 10 == 0:
-                btn = [[InlineKeyboardButton("❌ CANCEL", callback_data="broadcast_cancel#groups")]]
+                btn = [[InlineKeyboardButton("❌ বাতিল", callback_data="broadcast_cancel#groups")]]
                 await dreamxbotz_status_msg.edit(
-                    f"📣 <b>Group broadcast progress:</b>\n\n"
-                    f"👥 Total Groups: <code>{total_chats}</code>\n"
-                    f"✅ Completed: <code>{done} / {total_chats}</code>\n"
-                    f"📬 Success: <code>{success}</code>\n"
-                    f"❌ Failed: <code>{failed}</code>",
+                    f"📣 <b>গ্রুপ ব্রডকাস্ট অগ্রগতি:</b>\n\n"
+                    f"👥 মোট গ্রুপ: <code>{total_chats}</code>\n"
+                    f"✅ সম্পন্ন: <code>{done} / {total_chats}</code>\n"
+                    f"📬 সফল: <code>{success}</code>\n"
+                    f"❌ ব্যর্থ: <code>{failed}</code>",
                     reply_markup=InlineKeyboardMarkup(btn)
                 )
     time_taken = get_readable_time(time.time() - start_time)
     dreamxbotz_text = (
-        f"{'❌ <b>Groups broadcast cancelled!</b>' if cancelled else '✅ <b>Group broadcast completed.</b>'}\n"
-        f"⏱️ Completed in {time_taken}\n\n"
-        f"👥 Total Groups: <code>{total_chats}</code>\n"
-        f"✅ Completed: <code>{done} / {total_chats}</code>\n"
-        f"📬 Success: <code>{success}</code>\n"
-        f"❌ Failed: <code>{failed}</code>"
+        f"{'❌ <b>গ্রুপ ব্রডকাস্ট বাতিল করা হয়েছে!</b>' if cancelled else '✅ <b>গ্রুপ ব্রডকাস্ট সম্পন্ন হয়েছে।</b>'}\n"
+        f"⏱️ সম্পন্ন হয়েছে {time_taken} সময়ে\n\n"
+        f"👥 মোট গ্রুপ: <code>{total_chats}</code>\n"
+        f"✅ সম্পন্ন: <code>{done} / {total_chats}</code>\n"
+        f"📬 সফল: <code>{success}</code>\n"
+        f"❌ ব্যর্থ: <code>{failed}</code>"
     )
     try:
         await dreamxbotz_status_msg.edit(dreamxbotz_text)
@@ -182,7 +182,7 @@ async def broadcast_group(client, message):
 async def remove_junkuser__db(client, message):
     users = await db.get_all_users()
     b_msg = message 
-    sts = await message.reply_text('ɪɴ ᴘʀᴏɢʀᴇss.... ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ')   
+    sts = await message.reply_text('চলমান আছে.... অনুগ্রহ করে অপেক্ষা করুন')   
     start_time = time.time()
     total_users = await db.total_users_count()
     blocked = 0
@@ -200,16 +200,16 @@ async def remove_junkuser__db(client, message):
                 failed += 1
         done += 1
         if not done % 50:
-            await sts.edit(f"In Progress:\n\nTotal Users {total_users}\nCompleted: {done} / {total_users}\nBlocked: {blocked}\nDeleted: {deleted}")    
+            await sts.edit(f"চলমান:\n\nমোট ব্যবহারকারী {total_users}\nসম্পন্ন: {done} / {total_users}\nব্লক করা: {blocked}\nমুছে ফেলা: {deleted}")    
     time_taken = datetime.timedelta(seconds=int(time.time()-start_time))
     await sts.delete()
-    await client.send_message(message.chat.id, f"Completed:\nCompleted in {time_taken} seconds.\n\nTotal Users {total_users}\nCompleted: {done} / {total_users}\nBlocked: {blocked}\nDeleted: {deleted}")
+    await client.send_message(message.chat.id, f"সম্পন্ন:\n{time_taken} সেকেন্ডে সম্পন্ন হয়েছে।\n\nমোট ব্যবহারকারী {total_users}\nসম্পন্ন: {done} / {total_users}\nব্লক করা: {blocked}\nমুছে ফেলা: {deleted}")
 
 @Client.on_message(filters.command(["junk_group", "clear_junk_group"]) & filters.user(ADMINS))
 async def junk_clear_group(client, message):
     groups = await db.get_all_chats()
     if not groups:
-        grp = await message.reply_text("❌ Nᴏ ɢʀᴏᴜᴘs ғᴏᴜɴᴅ ғᴏʀ ᴄʟᴇᴀʀ Jᴜɴᴋ ɢʀᴏᴜᴘs.")
+        grp = await message.reply_text("❌ জাঙ্ক গ্রুপ পরিষ্কার করার জন্য কোনো গ্রুপ পাওয়া যায়নি।")
         await asyncio.sleep(60)
         await grp.delete()
         return
@@ -232,13 +232,13 @@ async def junk_clear_group(client, message):
                     logger.warning("%s > %s", e, group['id'])  
         done += 1
         if not done % 50:
-            await sts.edit(f"in progress:\n\nTotal Groups {total_groups}\nCompleted: {done} / {total_groups}\nDeleted: {deleted}")    
+            await sts.edit(f"চলমান:\n\nমোট গ্রুপ {total_groups}\nসম্পন্ন: {done} / {total_groups}\nমুছে ফেলা: {deleted}")    
     time_taken = datetime.timedelta(seconds=int(time.time()-start_time))
     await sts.delete()
     try:
-        await client.send_message(message.chat.id, f"Completed:\nCompleted in {time_taken} seconds.\n\nTotal Groups {total_groups}\nCompleted: {done} / {total_groups}\nDeleted: {deleted}\n\nFailed Reason:- {failed}")    
+        await client.send_message(message.chat.id, f"সম্পন্ন:\n{time_taken} সেকেন্ডে সম্পন্ন হয়েছে।\n\nমোট গ্রুপ {total_groups}\nসম্পন্ন: {done} / {total_groups}\nমুছে ফেলা: {deleted}\n\nব্যর্থতার কারণ:- {failed}")    
     except MessageTooLong:
         with open('junk.txt', 'w+') as outfile:
             outfile.write(failed)
-        await message.reply_document('junk.txt', caption=f"Completed:\nCompleted in {time_taken} seconds.\n\nTotal Groups {total_groups}\nCompleted: {done} / {total_groups}\nDeleted: {deleted}")
+        await message.reply_document('junk.txt', caption=f"সম্পন্ন:\n{time_taken} সেকেন্ডে সম্পন্ন হয়েছে।\n\nমোট গ্রুপ {total_groups}\nসম্পন্ন: {done} / {total_groups}\nমুছে ফেলা: {deleted}")
         os.remove("junk.txt")

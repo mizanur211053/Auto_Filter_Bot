@@ -45,7 +45,7 @@ def format_track(lang: str | None, title: str | None) -> str:
 @Client.on_callback_query(filters.regex(r"^extract_data"), group=2)
 async def extract_data_handler(client: Client, query: CallbackQuery):
     try:
-        await query.answer("Fetching Details...", show_alert=False)
+        await query.answer("বিস্তারিত আনা হচ্ছে...", show_alert=False)
     except Exception:
         pass
 
@@ -60,7 +60,7 @@ async def extract_data_handler(client: Client, query: CallbackQuery):
             for btn in row:
                 if btn.callback_data == query.data:
                     new_row.append(
-                        InlineKeyboardButton("ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ... ⏳", callback_data="wait_data")
+                        InlineKeyboardButton("অনুগ্রহ করে অপেক্ষা করুন... ⏳", callback_data="wait_data")
                     )
                 else:
                     new_row.append(btn)
@@ -79,7 +79,7 @@ async def extract_data_handler(client: Client, query: CallbackQuery):
     try:
         files_ = await get_file_details(file_id)
         if not files_:
-            await query.message.reply_text("❌ File not found in DB.")
+            await query.message.reply_text("❌ ডাটাবেসে ফাইল পাওয়া যায়নি।")
             return
 
         if query.message and query.message.media:
@@ -132,7 +132,7 @@ async def extract_data_handler(client: Client, query: CallbackQuery):
                 codec = track.format or track.codec_id or "Unknown"
                 width = track.width or "?"
                 height = track.height or "?"
-                video_info.append(f"Video: {codec} {width}x{height}")
+                video_info.append(f"ভিডিও: {codec} {width}x{height}")
 
             elif ttype == "audio":
                 lang = (
@@ -163,36 +163,36 @@ async def extract_data_handler(client: Client, query: CallbackQuery):
                     })
 
         page_parts = []
-        page_parts.append("<h3><b>Available Tracks</b></h3><br>")
+        page_parts.append("<h3><b>উপলব্ধ ট্র্যাকসমূহ</b></h3><br>")
 
         if video_info:
-            page_parts.append("<b>Video Track:</b><br>")
+            page_parts.append("<b>ভিডিও ট্র্যাক:</b><br>")
             for v in video_info:
                 page_parts.append(f"<blockquote>• {v}</blockquote>")
             page_parts.append("<br>")
 
         if audio_tracks:
-            page_parts.append(f"<b>Audio Tracks ({len(audio_tracks)}):</b><br>")
+            page_parts.append(f"<b>অডিও ট্র্যাক ({len(audio_tracks)}):</b><br>")
             for a in audio_tracks:
                 page_parts.append(
                     f"<blockquote>• {format_track(a['language'], a['title'])}</blockquote>"
                 )
             page_parts.append("<br>")
         else:
-            page_parts.append("<b>Audio Tracks:</b> None<br><br>")
+            page_parts.append("<b>অডিও ট্র্যাক:</b> নেই<br><br>")
 
         if subtitle_tracks:
-            page_parts.append(f"<b>Subtitle Tracks ({len(subtitle_tracks)}):</b><br>")
+            page_parts.append(f"<b>সাবটাইটেল ট্র্যাক ({len(subtitle_tracks)}):</b><br>")
             for s in subtitle_tracks:
                 page_parts.append(
                     f"<blockquote>• {format_track(s['language'], s['title'])}</blockquote>"
                 )
             page_parts.append("<br>")
         else:
-            page_parts.append("<b>Subtitle Tracks:</b> None<br>")
+            page_parts.append("<b>সাবটাইটেল ট্র্যাক:</b> নেই<br>")
 
         page_parts.append(
-            '<i><code>Join <a href="https://t.me/DreamxBotz">DreamxBotz</a></code></i>'
+            '<i><code>যোগ দিন <a href="https://t.me/DreamxBotz">DreamxBotz</a></code></i>'
         )
 
         page_content = "".join(page_parts)
@@ -205,7 +205,7 @@ async def extract_data_handler(client: Client, query: CallbackQuery):
                 author_name="DreamxBotz"
             )
         except (requests.exceptions.ConnectionError, requests.exceptions.ReadTimeout):
-            await query.message.reply_text("⚠️ Telegraph is busy. Try again later.")
+            await query.message.reply_text("⚠️ টেলিগ্রাফ ব্যস্ত আছে। পরে আবার চেষ্টা করুন।")
             return
 
         telegraph_url = response["url"]
@@ -217,7 +217,7 @@ async def extract_data_handler(client: Client, query: CallbackQuery):
                 for btn in row:
                     if btn.callback_data == query.data:
                         new_row.append(
-                            InlineKeyboardButton("📝 ᴠɪᴇᴡ ᴛʀᴀᴄᴋꜱ 📝", url=telegraph_url)
+                            InlineKeyboardButton("📝 ট্র্যাক দেখুন 📝", url=telegraph_url)
                         )
                     else:
                         new_row.append(btn)
@@ -229,7 +229,7 @@ async def extract_data_handler(client: Client, query: CallbackQuery):
 
     except Exception as e:
         logger.exception("Error extracting media tracks: %s", e)
-        await query.message.reply_text(f"Error: {e}")
+        await query.message.reply_text(f"ত্রুটি: {e}")
 
     finally:
         if os.path.exists(temp_path):

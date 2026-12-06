@@ -22,7 +22,7 @@ async def add_redeem_code(client, message):
             time = message.command[1]
             num_codes = int(message.command[2])
         except ValueError:
-            await message.reply_text("Please provide a valid number of codes to generate.")
+            await message.reply_text("অনুগ্রহ করে তৈরি করার জন্য একটি বৈধ সংখ্যক কোড দিন।")
             return
 
         codes = []
@@ -33,25 +33,25 @@ async def add_redeem_code(client, message):
 
         codes_text = '\n'.join(f"➔ <code>/redeem {code}</code>" for code in codes)
         text = f"""
-            <b>🎉 <u>Gɪғᴛᴄᴏᴅᴇ Gᴇɴᴇʀᴀᴛᴇᴅ ✅</u></b>
+            <b>🎉 <u>গিফটকোড তৈরি হয়েছে ✅</u></b>
 
-            <b> <u>Tᴏᴛᴀʟ ᴄᴏᴅᴇ:</u></b> {num_codes}
+            <b> <u>মোট কোড:</u></b> {num_codes}
 
             {codes_text}
 
-            <b>⏳ <u>Duration:</u></b> {time}
+            <b>⏳ <u>সময়কাল:</u></b> {time}
 
-            🌟<u>𝗥𝗲𝗱𝗲𝗲𝗺 𝗖𝗼𝗱𝗲 𝗜𝗻𝘀𝘁𝗿𝘂𝗰𝘁𝗶𝗼𝗻</u>🌟
+            🌟<u>রিডিম কোডের নির্দেশনা</u>🌟
 
-            <b> <u>Click on the code above</u> to copy it instantly!</b>
-            <b> <u>Send the copied code to the bot</u>\n to unlock your premium features!</b>
+            <b> <u>তাৎক্ষণিক কপি করতে উপরের কোডে ক্লিক করুন</u>!</b>
+            <b> <u>কপি করা কোডটি বটে পাঠান</u>\n আপনার প্রিমিয়াম ফিচার আনলক করতে!</b>
 
-            <b>🚀 Enjoy your premium access! 🔥</b>
+            <b>🚀 আপনার প্রিমিয়াম অ্যাক্সেস উপভোগ করুন! 🔥</b>
             """
-        keyboard = InlineKeyboardMarkup([[InlineKeyboardButton("🔑 Redeem Now 🔥", url=f"https://t.me/{temp.U_NAME}")]])
+        keyboard = InlineKeyboardMarkup([[InlineKeyboardButton("🔑 এখনই রিডিম করুন 🔥", url=f"https://t.me/{temp.U_NAME}")]])
         await message.reply_text(text, reply_markup=keyboard)
     else:
-        await message.reply_text("<b>♻ Usage:\n\n➩ <code>/add_redeem 1min 1</code>,\n➩ <code>/add_redeem 1hour 10</code>,\n➩ <code>/add_redeem 1day 5</code></b>")
+        await message.reply_text("<b>♻ ব্যবহার:\n\n➩ <code>/add_redeem 1min 1</code>,\n➩ <code>/add_redeem 1hour 10</code>,\n➩ <code>/add_redeem 1day 5</code></b>")
 
 
 @Client.on_message(filters.command("redeem"))
@@ -67,7 +67,7 @@ async def redeem_code(client, message):
                 try:
                     seconds = await get_seconds(time)
                 except Exception:
-                    await message.reply_text("Invalid time format in redeem code.")
+                    await message.reply_text("রিডিম কোডে ভুল সময়ের ফরম্যাট আছে।")
                     return
                 if seconds > 0:
                     data = await db.get_user(user_id)
@@ -77,12 +77,12 @@ async def redeem_code(client, message):
                     if current_expiry:
                         current_expiry = current_expiry.replace(tzinfo=pytz.utc)
                     if current_expiry and current_expiry > now_aware:
-                        expiry_str_in_ist = current_expiry.astimezone(TZ).strftime("%d-%m-%Y\n⏱️ Expiry Time: %I:%M:%S %p")
+                        expiry_str_in_ist = current_expiry.astimezone(TZ).strftime("%d-%m-%Y\n⏱️ মেয়াদ শেষের সময়: %I:%M:%S %p")
                         await message.reply_text(
-                            f"🚫 <b>Yᴏᴜ ᴀʟʀᴇᴀᴅʏ ʜᴀᴠᴇ ᴀᴄᴛɪᴠᴇ ᴘʀᴇᴍɪᴜᴍ ᴀᴄᴄᴇss!</b>\n\n"
-                            f"⏳ <b>Cᴜʀʀᴇɴᴛ Pʀᴇᴍɪᴜᴍ Exᴘɪʀʏ:</b> {expiry_str_in_ist}\n\n"
-                            f"<i>Yᴏᴜ ᴄᴀɴɴᴏᴛ ʀᴇᴅᴇᴇᴍ ᴀɴᴏᴛʜᴇʀ ᴄᴏᴅᴇ ᴜɴᴛɪʟ ʏᴏᴜʀ ᴄᴜʀʀᴇɴᴛ ᴘʀᴇᴍɪᴜᴍ ᴀᴄᴄᴇss ᴇxᴘɪʀᴇs.</i>\n\n"
-                            f"<b>Tʜᴀɴᴋ ʏᴏᴜ ғᴏʀ ᴜsɪɴɢ ᴏᴜʀ sᴇʀᴠɪᴄᴇ! 🔥</b>",
+                            f"🚫 <b>আপনার ইতিমধ্যে সক্রিয় প্রিমিয়াম অ্যাক্সেস আছে!</b>\n\n"
+                            f"⏳ <b>বর্তমান প্রিমিয়ামের মেয়াদ শেষ:</b> {expiry_str_in_ist}\n\n"
+                            f"<i>আপনার বর্তমান প্রিমিয়াম অ্যাক্সেসের মেয়াদ শেষ না হওয়া পর্যন্ত আপনি আরেকটি কোড রিডিম করতে পারবেন না।</i>\n\n"
+                            f"<b>আমাদের সার্ভিস ব্যবহার করার জন্য ধন্যবাদ! 🔥</b>",
                             link_preview_options=LinkPreviewOptions(is_disabled=True)
                         )
                         return
@@ -91,24 +91,24 @@ async def redeem_code(client, message):
                     user_data = {"id": user_id, "expiry_time": expiry_time}
                     await db.update_user(user_data)
 
-                    expiry_str_in_ist = expiry_time.astimezone(TZ).strftime("%d-%m-%Y\n⏱️ Expiry Time: %I:%M:%S %p")
+                    expiry_str_in_ist = expiry_time.astimezone(TZ).strftime("%d-%m-%Y\n⏱️ মেয়াদ শেষের সময়: %I:%M:%S %p")
                     await message.reply_text(
-                        f"🎉 <b>Premium activated successfully! 🚀</b>\n\n"
-                        f"👤 <b>User:</b> {user.mention}\n"
-                        f"⚡ <b>User ID:</b> <code>{user_id}</code>\n"
-                        f"⏳ <b>Premium Access Duration:</b> <code>{time}</code>\n"
-                        f"⌛️ <b>Expiry Date:</b> {expiry_str_in_ist}",
+                        f"🎉 <b>প্রিমিয়াম সফলভাবে সক্রিয় হয়েছে! 🚀</b>\n\n"
+                        f"👤 <b>ব্যবহারকারী:</b> {user.mention}\n"
+                        f"⚡ <b>ব্যবহারকারীর আইডি:</b> <code>{user_id}</code>\n"
+                        f"⏳ <b>প্রিমিয়াম অ্যাক্সেসের সময়কাল:</b> <code>{time}</code>\n"
+                        f"⌛️ <b>মেয়াদ শেষের তারিখ:</b> {expiry_str_in_ist}",
                         link_preview_options=LinkPreviewOptions(is_disabled=True)
                     )
                     log_message = f"""
                         #Redeem_Premium 🔓
 
-                        👤 <b>User:</b> {user.mention}
-                        ⚡ <b>User ID:</b> <code>{user_id}</code>
-                        ⏳ <b>Premium Access Duration:</b> <code>{time}</code>
-                        ⌛️ <b>Expiry Date:</b> {expiry_str_in_ist}
+                        👤 <b>ব্যবহারকারী:</b> {user.mention}
+                        ⚡ <b>ব্যবহারকারীর আইডি:</b> <code>{user_id}</code>
+                        ⏳ <b>প্রিমিয়াম অ্যাক্সেসের সময়কাল:</b> <code>{time}</code>
+                        ⌛️ <b>মেয়াদ শেষের তারিখ:</b> {expiry_str_in_ist}
 
-                        🎉 Premium activated successfully! 🚀
+                        🎉 প্রিমিয়াম সফলভাবে সক্রিয় হয়েছে! 🚀
                         """
                     await client.send_message(
                         PREMIUM_LOGS,
@@ -116,10 +116,10 @@ async def redeem_code(client, message):
                         link_preview_options=LinkPreviewOptions(is_disabled=True)
                     )
                 else:
-                    await message.reply_text("Invalid time format in redeem code.")
+                    await message.reply_text("রিডিম কোডে ভুল সময়ের ফরম্যাট আছে।")
             except Exception as e:
-                await message.reply_text(f"An error occurred while redeeming the code: {e}")
+                await message.reply_text(f"কোড রিডিম করার সময় একটি ত্রুটি ঘটেছে: {e}")
         else:
-            await message.reply_text("Invalid Redeem Code or Expired.")
+            await message.reply_text("ভুল রিডিম কোড অথবা মেয়াদ শেষ।")
     else:
-        await message.reply_text("Usage: /redeem <code>")
+        await message.reply_text("ব্যবহার: /redeem <code>")
