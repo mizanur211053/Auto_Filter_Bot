@@ -24,6 +24,7 @@ class Database:
         self.grp = self.db.groups
         self.users = self.db.uersz #Premium users
         self.req = self.db.requests
+        self.mov_req = self.db.movie_requests
         self.botcol = self.db.bot_settings
         self.misc = self.db.misc
         self.verify_id = self.db.verify_id 
@@ -60,6 +61,22 @@ class Database:
 
     async def del_join_req(self):
         await self.req.drop()
+
+    async def has_pending_movie_request(self, user_id: int, title_key: str):
+        doc = await self.mov_req.find_one({'user_id': int(user_id), 'title_key': title_key, 'status': 'pending'})
+        return bool(doc)
+
+    async def add_movie_request(self, user_id: int, title_key: str, title, typed, chat_id):
+        await self.mov_req.insert_one({
+            'user_id': int(user_id),
+            'title_key': title_key,
+            'title': title,
+            'typed': typed,
+            'chat_id': chat_id,
+            'status': 'pending',
+            'created_at': datetime.datetime.utcnow()
+        })
+        return True
 
     def new_user(self, id, name):
         return dict(
