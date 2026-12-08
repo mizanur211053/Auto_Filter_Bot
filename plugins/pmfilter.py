@@ -1147,38 +1147,38 @@ async def cb_handler(client: Client, query: CallbackQuery):
         status_configs = {
             "unavailable": {
                 "btn_text": "⚠️ পাওয়া যাচ্ছে না ⚠️", "alert_key": "unalert", "answer": "পাওয়া যাচ্ছে না হিসেবে সেট করা হয়েছে!",
-                "pm": "<b>হ্যালো {mention},</b>\n\n<u>{content}</u> পাওয়া যাচ্ছে না হিসেবে চিহ্নিত করা হয়েছে...💔\n\n#Uɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️",
-                "sup": "<b>হ্যালো {mention},</b>\n\n<u>{content}</u> পাওয়া যাচ্ছে না হিসেবে চিহ্নিত করা হয়েছে...💔\n\n#Uɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
+                "pm": "😔 <b>দুঃখিত, মুভিটা পাওয়া যাচ্ছে না</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> ❌ পাওয়া যাচ্ছে না\n🕒 <b>সময় :</b> {time}\n\nঅন্য কোনো মুভি লাগলে আবার রিকোয়েস্ট করুন 👇",
+                "sup": "😔 <b>দুঃখিত, মুভিটা পাওয়া যাচ্ছে না</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> ❌ পাওয়া যাচ্ছে না\n🕒 <b>সময় :</b> {time}\n\nঅন্য কোনো মুভি লাগলে আবার রিকোয়েস্ট করুন 👇\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small>",
                 "search": False
             },
             "Not_Released": {
                 "btn_text": "📌 এখনো রিলিজ হয়নি 📌", "alert_key": "nralert", "answer": "এখনো রিলিজ হয়নি হিসেবে সেট করা হয়েছে!",
-                "pm": "<b>হ্যালো {mention}\n\n<code>{content}</code>, আপনার রিকোয়েস্ট এখনো রিলিজ হয়নি\n\n#CᴏᴍɪɴɢSᴏᴏɴ...🕊️✌️</b>",
-                "sup": "<u>হ্যালো {mention}</u>\n\n<b><code>{content}</code>, আপনার রিকোয়েস্ট এখনো রিলিজ হয়নি\n\n#CᴏᴍɪɴɢSᴏᴏɴ...🕊️✌️\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
+                "pm": "🕒 <b>মুভিটা এখনো রিলিজ হয়নি</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> 📅 এখনো রিলিজ হয়নি\n🕒 <b>সময় :</b> {time}\n\nরিলিজ হলেই আপলোড করা হবে ইনশাআল্লাহ 👇",
+                "sup": "🕒 <b>মুভিটা এখনো রিলিজ হয়নি</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> 📅 এখনো রিলিজ হয়নি\n🕒 <b>সময় :</b> {time}\n\nরিলিজ হলেই আপলোড করা হবে ইনশাআল্লাহ 👇\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small>",
                 "search": False
             },
             "Type_Correct_Spelling": {
                 "btn_text": "♨️ সঠিক বানান লিখুন ♨️", "alert_key": "wsalert", "answer": "সঠিক বানান হিসেবে সেট করা হয়েছে!",
-                "pm": "<b>হ্যালো {mention}\n\nআমরা আপনার রিকোয়েস্ট <code>{content}</code> বাতিল করেছি, কারণ আপনার বানান ভুল ছিল 😢\n\n#Wʀᴏɴɢ_Sᴘᴇʟʟɪɴɢ 😑</b>",
-                "sup": "<u>হ্যালো {mention}</u>\n\n<b><code>{content}</code>, কারণ আপনার বানান ভুল ছিল 😢\n\n#Wʀᴏɴɢ_Sᴘᴇʟʟɪɴɢ 😑\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
+                "pm": "✍️ <b>দুঃখিত, বানানটা ভুল ছিল!</b>\n\nহ্যালো {mention} 👋\nআপনি যে নামে রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> 😑 ভুল বানান\n🕒 <b>সময় :</b> {time}\n\nসঠিক বানানটা গুগলে যাচাই করে আবার সার্চ করুন 👇",
+                "sup": "✍️ <b>দুঃখিত, বানানটা ভুল ছিল!</b>\n\nহ্যালো {mention} 👋\nআপনি যে নামে রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> 😑 ভুল বানান\n🕒 <b>সময় :</b> {time}\n\nসঠিক বানানটা গুগলে যাচাই করে আবার সার্চ করুন 👇\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small>",
                 "search": False
             },
             "Not_Available_In_The_Hindi": {
                 "btn_text": "⚜️ হিন্দিতে পাওয়া যাচ্ছে না ⚜️", "alert_key": "hnalert", "answer": "হিন্দিতে পাওয়া যাচ্ছে না হিসেবে সেট করা হয়েছে!",
-                "pm": "<b>হ্যালো {mention}\n\nআপনার রিকোয়েস্ট <code>{content}</code> এই মুহূর্তে হিন্দিতে পাওয়া যাচ্ছে না। তাই আমাদের মডারেটররা এটি আপলোড করতে পারছেন না\n\n#Hɪɴᴅɪ_ɴᴏᴛ_ᴀᴠᴀɪʟᴀʙʟᴇ ❌</b>",
-                "sup": "<u>হ্যালো {mention}</u>\n\n<b><code>{content}</code> এই মুহূর্তে হিন্দিতে পাওয়া যাচ্ছে না। তাই আমাদের মডারেটররা এটি আপলোড করতে পারছেন না\n\n#Hɪɴᴅɪ_ɴᴏᴛ_ᴀᴠᴀɪʟᴀʙʟᴇ ❌\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
+                "pm": "🎧 <b>দুঃখিত, হিন্দি সংস্করণটা পাওয়া যাচ্ছে না</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> 🚫 হিন্দিতে উপলব্ধ নয়\n🕒 <b>সময় :</b> {time}\n\nঅন্য ভাষায় থাকলে সার্চ করে দেখুন 👇",
+                "sup": "🎧 <b>দুঃখিত, হিন্দি সংস্করণটা পাওয়া যাচ্ছে না</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> 🚫 হিন্দিতে উপলব্ধ নয়\n🕒 <b>সময় :</b> {time}\n\nঅন্য ভাষায় থাকলে সার্চ করে দেখুন 👇\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small>",
                 "search": False
             },
             "uploaded": {
                 "btn_text": "🟢 আপলোড হয়েছে 🟢", "alert_key": "upalert", "answer": "আপলোড হয়েছে হিসেবে সেট করা হয়েছে!",
-                "pm": "<b>হ্যালো {mention},\n\n<u>{content}</u> আপনার রিকোয়েস্ট আমাদের মডারেটররা আপলোড করেছেন।\nঅনুগ্রহ করে আমাদের গ্রুপে সার্চ করুন।</b>\n\n#Uᴘʟᴏᴀᴅᴇᴅ✅",
-                "sup": "<u>{content}</u>\n\n<b>হ্যালো {mention}, আপনার রিকোয়েস্ট আমাদের মডারেটররা আপলোড করেছেন।অনুগ্রহ করে আমাদের গ্রুপে সার্চ করুন।</b>\n\n#Uᴘʟᴏᴀᴅᴇᴅ✅\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small>",
+                "pm": "🎬 <b>আপনার মুভি আপলোড হয়েছে!</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> ✅ আপলোড হয়েছে\n🕒 <b>সময় :</b> {time}\n\nএখন গ্রুপে সার্চ করলেই পেয়ে যাবেন 👇",
+                "sup": "🎬 <b>আপনার মুভি আপলোড হয়েছে!</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> ✅ আপলোড হয়েছে\n🕒 <b>সময় :</b> {time}\n\nএখন গ্রুপে সার্চ করলেই পেয়ে যাবেন 👇\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small>",
                 "search": True
             },
             "already_available": {
                 "btn_text": "♻️ ইতিমধ্যে আছে ♻️", "alert_key": "alalert", "answer": "ইতিমধ্যে আছে হিসেবে সেট করা হয়েছে!",
-                "pm": "<b>হ্যালো {mention},\n\n<u>{content}</u> আপনার রিকোয়েস্ট ইতিমধ্যে আমাদের বটের ডাটাবেসে আছে।\nঅনুগ্রহ করে আমাদের গ্রুপে সার্চ করুন।</b>\n\n#Aᴠᴀɪʟᴀʙʟᴇ 💗",
-                "sup": "<b>হ্যালো {mention},\n\n<u>{content}</u> আপনার রিকোয়েস্ট ইতিমধ্যে আমাদের বটের ডাটাবেসে আছে।\nঅনুগ্রহ করে আমাদের গ্রুপে সার্চ করুন।</b>\n\n#Aᴠᴀɪʟᴀʙʟᴇ 💗\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></i>",
+                "pm": "🎬 <b>মুভিটা ইতিমধ্যেই ডাটাবেসে আছে!</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> 💗 উপলব্ধ আছে\n🕒 <b>সময় :</b> {time}\n\nসার্চ করলেই পেয়ে যাবেন 👇",
+                "sup": "🎬 <b>মুভিটা ইতিমধ্যেই ডাটাবেসে আছে!</b>\n\nহ্যালো {mention} 👋\nআপনি যে মুভিটা রিকোয়েস্ট করেছিলেন —\n\n🎞️ <b>মুভি :</b> {content}\n📌 <b>স্ট্যাটাস :</b> 💗 উপলব্ধ আছে\n🕒 <b>সময় :</b> {time}\n\nসার্চ করলেই পেয়ে যাবেন 👇\n\n<small>ব্লক করেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small>",
                 "search": True
             }
         }
@@ -1198,16 +1198,28 @@ async def cb_handler(client: Client, query: CallbackQuery):
         await query.answer(cfg["answer"])
         
         req_content = extract_request_content(query.message.text)
+        _req_lines = [ln.strip() for ln in str(req_content).split("\n") if ln.strip()]
+        _req_title = _req_lines[0] if _req_lines else str(req_content)
+        if "📝" in _req_title and ":" in _req_title:
+            _req_title = _req_title.split(":", 1)[1].strip()
+        _req_title = re.sub(r"<[^>]+>", "", _req_title).strip()
+        _req_time = ""
+        for _ln in _req_lines:
+            if ("সময়" in _ln or "Time" in _ln) and ":" in _ln:
+                _req_time = re.sub(r"<[^>]+>", "", _ln.split(":", 1)[1]).strip()
+                break
+        if not _req_time:
+            _req_time = datetime.now(TZ).strftime("%d %b %Y, %I:%M %p")
         try:
             await client.send_message(
                 chat_id=int(from_user),
-                text=cfg["pm"].format(mention=user.mention, content=req_content),
+                text=cfg["pm"].format(mention=user.mention, content=_req_title, time=_req_time),
                 reply_markup=InlineKeyboardMarkup(btn2)
             )
         except UserIsBlocked:
             await client.send_message(
                 chat_id=int(SUPPORT_CHAT_ID),
-                text=cfg["sup"].format(mention=user.mention, content=req_content),
+                text=cfg["sup"].format(mention=user.mention, content=_req_title, time=_req_time),
                 reply_markup=InlineKeyboardMarkup(btn2)
             )
 
