@@ -408,6 +408,8 @@ async def shortener_menu_handler(client, query):
     suffix = "" if num == "1" else f"_{'two' if num == '2' else 'three'}"
     current_url = settings.get(f'shortner{suffix}')
     current_api = settings.get(f'api{suffix}')
+    if current_api:
+        current_api = f"{str(current_api)[:4]}••••" if len(str(current_api)) > 4 else "সেট করা আছে"
 
     text = f"<b>শর্টনার {num} সেটিংস:</b>\n\n🌐 ডোমেইন: {current_url or 'সেট করা হয়নি'}\n🔗 API: {current_api or 'সেট করা হয়নি'}"
 
@@ -452,6 +454,8 @@ async def set_shortener(client, query):
     suffix = "" if shortner_num == "1" else f"_{'two' if shortner_num == '2' else 'three'}"
     current_url = settings.get(f'shortner{suffix}', "আপনি কোনো মান সেট করেননি, তাই ডিফল্ট মান ব্যবহার করা হচ্ছে")
     current_api = settings.get(f'api{suffix}', "আপনি কোনো মান সেট করেননি, তাই ডিফল্ট মান ব্যবহার করা হচ্ছে")
+    if current_api and not current_api.startswith("আপনি"):
+        current_api = f"{current_api[:4]}••••" if len(current_api) > 4 else "সেট করা আছে"
 
     # Set query.data for back handling
     query.data = f'shortner_menu#{shortner_num}#{grp_id}'
@@ -495,8 +499,9 @@ async def set_shortener(client, query):
     await key_msg.delete()
     await save_group_settings(int(grp_id), f'shortner{suffix}', url_msg.text)
     await save_group_settings(int(grp_id), f'api{suffix}', key_msg.text)
+    masked_key = f"{key_msg.text[:4]}••••" if len(key_msg.text) > 4 else "সেট করা আছে"
     invite_link = await get_invite_link(client, grp_id)
-    log_message = f"#New_Shortner_Set\n\n শর্টনার নম্বর - {shortner_num}\nগ্রুপ লিংক - `{invite_link}`\n\nগ্রুপ আইডি : `{grp_id}`\nযোগ করেছেন - `{user_id}`\nশর্টনার সাইট - {url_msg.text}\nশর্টনার API - `{key_msg.text}`"
+    log_message = f"#New_Shortner_Set\n\n শর্টনার নম্বর - {shortner_num}\nগ্রুপ লিংক - `{invite_link}`\n\nগ্রুপ আইডি : `{grp_id}`\nযোগ করেছেন - `{user_id}`\nশর্টনার সাইট - {url_msg.text}\nশর্টনার API - `{masked_key}`"
     try: 
         await client.send_message(LOG_CHANNEL, log_message, link_preview_options=LinkPreviewOptions(is_disabled=True))
     except Exception as e:
@@ -506,10 +511,10 @@ async def set_shortener(client, query):
         [InlineKeyboardButton('⇋ ফিরে যান ⇋', callback_data=f'shortner_menu#{shortner_num}#{grp_id}')]
     ]
     try:
-        await query.message.edit(f"<b>শর্টনার {shortner_num}-এর মান সফলভাবে আপডেট করা হয়েছে ✅\n\nওয়েবসাইট: <code>{url_msg.text}</code>\nAPI: <code>{key_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>শর্টনার {shortner_num}-এর মান সফলভাবে আপডেট করা হয়েছে ✅\n\nওয়েবসাইট: <code>{url_msg.text}</code>\nAPI: <code>{masked_key}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
     except FloodWait as fw:
         await asyncio.sleep(fw.value)
-        await query.message.edit(f"<b>শর্টনার {shortner_num}-এর মান সফলভাবে আপডেট করা হয়েছে ✅\n\nওয়েবসাইট: <code>{url_msg.text}</code>\nAPI: <code>{key_msg.text}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
+        await query.message.edit(f"<b>শর্টনার {shortner_num}-এর মান সফলভাবে আপডেট করা হয়েছে ✅\n\nওয়েবসাইট: <code>{url_msg.text}</code>\nAPI: <code>{masked_key}</code></b>", reply_markup=InlineKeyboardMarkup(btn))
     except MessageNotModified:
         pass
 

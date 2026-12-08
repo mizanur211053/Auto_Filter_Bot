@@ -489,21 +489,27 @@ def extract_request_content(message_text):
         return match.group(1).strip()
     return message_text.strip()
 
+def _mask_api_key(value):
+    if not value:
+        return "N/A"
+    value = str(value)
+    return f"{value[:4]}••••" if len(value) > 4 else "সেট করা আছে"
+
 def generate_settings_text(settings, title, reset_done=False):
     note = "\n<b>📌 নোট :- সফলভাবে রিসেট হয়েছে ✅</b>" if reset_done else ""
     return f"""<b>⚙️ আপনার সেটিংস - {title} এর জন্য</b>
 
 ✅️ <b><u>১ম যাচাইকরণ শর্টনার</u></b>
 <b>নাম</b> - <code>{settings.get("shortner", "N/A")}</code>
-<b>এপিআই</b> - <code>{settings.get("api", "N/A")}</code>
+<b>এপিআই</b> - <code>{_mask_api_key(settings.get("api"))}</code>
 
 ✅️ <b><u>২য় যাচাইকরণ শর্টনার</u></b>
 <b>নাম</b> - <code>{settings.get("shortner_two", "N/A")}</code>
-<b>এপিআই</b> - <code>{settings.get("api_two", "N/A")}</code>
+<b>এপিআই</b> - <code>{_mask_api_key(settings.get("api_two"))}</code>
 
 ✅️ <b><u>৩য় যাচাইকরণ শর্টনার</u></b>
 <b>নাম</b> - <code>{settings.get("shortner_three", "N/A")}</code>
-<b>এপিআই</b> - <code>{settings.get("api_three", "N/A")}</code>
+<b>এপিআই</b> - <code>{_mask_api_key(settings.get("api_three"))}</code>
 
 ⏰ <b>২য় যাচাইকরণের সময়</b> - <code>{settings.get("verify_time", "N/A")}</code>
 ⏰ <b>৩য় যাচাইকরণের সময়</b> - <code>{settings.get("third_verify_time", "N/A")}</code>

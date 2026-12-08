@@ -1140,17 +1140,18 @@ async def handle_shortner_command(c, m, shortner_key, api_key, log_prefix, fallb
     try:
         URL = m.command[1]
         API = m.command[2]
+        masked_api = f"{API[:4]}••••" if len(API) > 4 else "সেট করা আছে"
         await save_group_settings(grp_id, shortner_key, URL)
         await save_group_settings(grp_id, api_key, API)
         await save_group_settings(grp_id, custom_flag, True)
-        await m.reply_text(f"<b><u>✅ শর্টনার যোগ করা হয়েছে</u>\n\nসাইট - `{URL}`\nএপিআই - `{API}`</b>")
+        await m.reply_text(f"<b><u>✅ শর্টনার যোগ করা হয়েছে</u>\n\nসাইট - `{URL}`\nএপিআই - `{masked_api}`</b>")
         user_id = m.from_user.id
         user_info = f"@{m.from_user.username}" if m.from_user.username else f"{m.from_user.mention}"
         link = (await c.get_chat(m.chat.id)).invite_link
         grp_link = f"[{m.chat.title}]({link})"
         log_message = (
             f"#{log_prefix}\n\nনাম - {user_info}\n\nআইডি - `{user_id}`"
-            f"\n\nসাইট - {URL}\n\nএপিআই - `{API}`"
+            f"\n\nসাইট - {URL}\n\nএপিআই - `{masked_api}`"
             f"\n\nগ্রুপ - {grp_link}\nগ্রুপ আইডি - `{grp_id}`"
         )
         await c.send_message(LOG_CHANNEL, log_message, link_preview_options=LinkPreviewOptions(is_disabled=True))
