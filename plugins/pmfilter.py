@@ -1297,7 +1297,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
                     InlineKeyboardButton(' সাহায্য 📢', callback_data='help'),
                     InlineKeyboardButton(' সম্পর্কে 📖', callback_data='about')
                 ],[
-                    InlineKeyboardButton('সেরা সার্চ ⭐', callback_data="topsearch"),
+                    InlineKeyboardButton('রেফার করুন 🤝', callback_data="reffff"),
                      InlineKeyboardButton('আপগ্রেড 🎟', callback_data="premium_info"),
                 ]]
         reply_markup = InlineKeyboardMarkup(buttons)
