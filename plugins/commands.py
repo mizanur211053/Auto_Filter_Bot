@@ -1055,6 +1055,8 @@ async def del_msg(client, message):
 
 @Client.on_callback_query(filters.regex('^confirm_del_'))
 async def confirmation_handler(client, callback_query):
+    if callback_query.from_user.id not in ADMINS:
+        return await callback_query.answer("আপনার এটি করার যথেষ্ট অধিকার নেই!", show_alert=True)
     action = callback_query.data.split("_")[-1]
     if action == "yes":
         await db.delete_all_msg()

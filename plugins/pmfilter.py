@@ -983,6 +983,8 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
 
     elif query.data.startswith("autofilter_delete"):
+        if query.from_user.id not in ADMINS:
+            return await query.answer("আপনার এটি করার যথেষ্ট অধিকার নেই!", show_alert=True)
         await Media.collection.drop()
         if MULTIPLE_DB:    
             await Media2.collection.drop()
@@ -1030,6 +1032,8 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
 
     elif query.data.startswith("killfilesdq"):
+        if query.from_user.id not in ADMINS:
+            return await query.answer("আপনার এটি করার যথেষ্ট অধিকার নেই!", show_alert=True)
         ident, keyword = query.data.split("#", 1)
         await query.message.edit_text(f"<b>ডাটাবেসে আপনার কোয়েরি {keyword}-এর জন্য ফাইল খোঁজা হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন...</b>")
         files, total = await get_bad_files(keyword)
