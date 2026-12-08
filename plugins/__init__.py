@@ -18,23 +18,26 @@ async def web_server():
 
 async def check_expired_premium(client):
     while 1:
-        data = await db.get_expired(datetime.now())
-        for user in data:
-            user_id = user["id"]
-            await db.remove_premium_access(user_id)
-            try:
-                user = await client.get_users(user_id)
-                await client.send_message(
-                    chat_id=user_id,
-                    text=script.PREMIUM_END_TEXT.format(user.mention)
-                )
-                await client.send_message(PREMIUM_LOGS, text=f"<b>#Premium_Expire\n\nUser name: {user.mention}\nUser id: <code>{user_id}</code>")
-            except Exception as e:
-                if "CHAT_ID_INVALID" in str(e) or "UserIsBlocked" in str(e) or "PEER_ID_INVALID" in str(e):
-                    logger.info("Premium expire notification: User %s has invalid chat or blocked the bot.", user_id)
-                else:
-                    logger.warning("Premium expire notification error for user %s: %s", user_id, e)
-            await sleep(0.5)
+        try:
+            data = await db.get_expired(datetime.now())
+            for user in data:
+                user_id = user["id"]
+                await db.remove_premium_access(user_id)
+                try:
+                    user = await client.get_users(user_id)
+                    await client.send_message(
+                        chat_id=user_id,
+                        text=script.PREMIUM_END_TEXT.format(user.mention)
+                    )
+                    await client.send_message(PREMIUM_LOGS, text=f"<b>#Premium_Expire\n\nUser name: {user.mention}\nUser id: <code>{user_id}</code>")
+                except Exception as e:
+                    if "CHAT_ID_INVALID" in str(e) or "UserIsBlocked" in str(e) or "PEER_ID_INVALID" in str(e):
+                        logger.info("Premium expire notification: User %s has invalid chat or blocked the bot.", user_id)
+                    else:
+                        logger.warning("Premium expire notification error for user %s: %s", user_id, e)
+                await sleep(0.5)
+        except Exception as e:
+            logger.warning("check_expired_premium: ত্রুটি হয়েছে, কাজটি চালু থাকবে — %s", e)
         await sleep(60)
 
 async def keep_alive():
