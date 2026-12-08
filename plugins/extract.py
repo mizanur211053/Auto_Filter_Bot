@@ -192,7 +192,7 @@ async def extract_data_handler(client: Client, query: CallbackQuery):
             page_parts.append("<b>সাবটাইটেল ট্র্যাক:</b> নেই<br>")
 
         page_parts.append(
-            '<i><code>যোগ দিন <a href="https://t.me/DreamxBotz">DreamxBotz</a></code></i>'
+            '<i><code>যোগ দিন <a href="https://t.me/MovixUniverse">MovixUniverse</a></code></i>'
         )
 
         page_content = "".join(page_parts)

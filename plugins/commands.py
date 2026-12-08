@@ -1099,7 +1099,7 @@ async def set_tutorial(client, message: Message):
     except IndexError:
         return await message.reply_text(
             f"<b>কমান্ড অসম্পূর্ণ !!\n\nএভাবে ব্যবহার করুন -</b>\n\n"
-            f"<code>/{message.command[0]} https://t.me/dreamxbotz</code>"
+            f"<code>/{message.command[0]} https://t.me/MovixUniverse</code>"
         )
     if message.command[0] == "set_tutorial":
         tutorial_key = "tutorial"

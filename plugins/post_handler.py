@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 post_sessions = {}
 
 USE_GETFILE_BUTTON_BY_DEFAULT = True
-DEFAULT_WATERMARK = "Join [ᴅʀᴇᴀᴍxʙᴏᴛᴢ](https://t.me/dreamxbotz)"
+DEFAULT_WATERMARK = "Join [MovixUniverse](https://t.me/MovixUniverse)"
 LANGUAGES_FORMAT = "➥ <b>ভাষা :</b> <code>{langs}</code>"
 RESOLUTIONS_FORMAT = "\n➥ <b>কোয়ালিটি :</b> <code>{resolutions}</code>"
 OTT_FORMAT = "\n➥ <b>পাওয়া যাবে :</b> <code>{otts}</code>"
