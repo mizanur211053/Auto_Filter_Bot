@@ -104,8 +104,14 @@ async def media_streamer(request: web.Request, id: int, secure_hash: str):
 
     if range_header:
         from_bytes, until_bytes = range_header.replace("bytes=", "").split("-")
-        from_bytes = int(from_bytes)
-        until_bytes = int(until_bytes) if until_bytes else file_size - 1
+        if from_bytes:
+            from_bytes = int(from_bytes)
+            until_bytes = int(until_bytes) if until_bytes else file_size - 1
+        else:
+            # suffix range (bytes=-N): serve the last N bytes
+            suffix = int(until_bytes) if until_bytes else 0
+            from_bytes = max(file_size - suffix, 0)
+            until_bytes = file_size - 1
     else:
         from_bytes = request.http_range.start or 0
         until_bytes = (request.http_range.stop or file_size) - 1
@@ -145,10 +151,11 @@ async def media_streamer(request: web.Request, id: int, secure_hash: str):
             mime_type = "application/octet-stream"
             file_name = f"{secrets.token_hex(2)}.unknown"
     
+    disposition = "attachment" if request.rel_url.query.get("d") else "inline"
     resp_headers = {
         "Content-Type": f"{mime_type}",
         "Content-Length": str(req_length),
-        "Content-Disposition": f'inline; filename="{file_name}"',
+        "Content-Disposition": f'{disposition}; filename="{file_name}"',
         "Accept-Ranges": "bytes",
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
