@@ -86,7 +86,7 @@ async def start(client, message):
             return         
         if message.chat.type in [enums.ChatType.GROUP, enums.ChatType.SUPERGROUP]:
             buttons = [[
-                        InlineKeyboardButton('❤️ আমাকে আপনার গ্রুপে যোগ করুন ❤️', url=f'http://t.me/{temp.U_NAME}?startgroup=true')
+                        InlineKeyboardButton('প্রিমিয়াম সাবস্ক্রিপশন কিনুন', url='https://t.me/Movixuniverse_search_bot?start=premium')
                     ],[
                         InlineKeyboardButton('🍁 আপডেট চ্যানেল 🍁', url=UPDATE_CHNL_LNK)
                       ]]
