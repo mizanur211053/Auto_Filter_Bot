@@ -234,7 +234,7 @@ async def start(client, message):
             buttons = [[
                         InlineKeyboardButton('📲 পেমেন্টের স্ক্রিনশট পাঠান', url=OWNER_LNK)
                       ],[
-                        InlineKeyboardButton('UPI আইডি কপি করুন ??', copy_text=CopyTextButton(text=OWNER_UPI_ID), style=enums.ButtonStyle.PRIMARY)
+                        InlineKeyboardButton('বিকাশ/নগদ নাম্বার কপি করুন 📋', copy_text=CopyTextButton(text=OWNER_UPI_ID), style=enums.ButtonStyle.PRIMARY)
                       ],[
                         InlineKeyboardButton('❌ বন্ধ করুন ❌', callback_data='close_data', style=enums.ButtonStyle.DANGER)
                       ]]

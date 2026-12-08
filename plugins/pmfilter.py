@@ -1468,7 +1468,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
         try:
             btn = [[
                 InlineKeyboardButton('স্টার', callback_data='star_info'),
-                InlineKeyboardButton('ইউপিআই', callback_data='upi_info')
+                InlineKeyboardButton('বিকাশ/নগদ', callback_data='upi_info')
             ],[
                 InlineKeyboardButton('⇋ প্রিমিয়ামে ফিরে যান ⇋', callback_data='premium_info')
             ]]
