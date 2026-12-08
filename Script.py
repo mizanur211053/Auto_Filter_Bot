@@ -248,9 +248,9 @@ class script(object):
     MELCOW_ENG = """<b>👋 হ্যালো {},\n\n🍁 স্বাগতম\n🌟 {} \n\n🔍 এখানে আপনি আপনার পছন্দের মুভি বা সিরিজগুলোর শুধু নাম লিখে অনুসন্ধান (সার্চ) করতে পারবেন 🔎\n\n⚠️ যদি আপনার ডাউনলোডিং বা অন্য কোনো বিষয়ে কোনো সমস্যা হয়, তবে এখানে মেসেজ করুন 👇 👇</b>"""
     
     DISCLAIMER_TXT = """
-<b>এটি একটি ওপেন সোর্স প্রজেক্ট।
+<b>This is an open source project.
 
-এই বটের সব ফাইল ইন্টারনেটে বিনামূল্যে পাওয়া যায় অথবা অন্য কেউ পোস্ট করেছেন। সহজে খোঁজার সুবিধার জন্য এই বট শুধুমাত্র টেলিগ্রামে ইতিমধ্যে আপলোড করা ফাইলগুলো ইনডেক্স করে। আমরা সব কপিরাইট আইনকে সম্মান করি এবং DMCA ও EUCD মেনে কাজ করি। কোনো কিছু আইনের বিরুদ্ধে গেলে অনুগ্রহ করে আমার সাথে যোগাযোগ করুন, যাতে তা যত দ্রুত সম্ভব সরিয়ে ফেলা যায়। কন্টেন্ট নির্মাতা বা আইনি কপিরাইট ধারকের স্পষ্ট অনুমতি ছাড়া কন্টেন্ট ডাউনলোড, স্ট্রিম, পুনরুৎপাদন, শেয়ার বা ব্যবহার করা নিষিদ্ধ। আপনি যদি মনে করেন এই বট আপনার মেধা সম্পত্তি লঙ্ঘন করছে, তবে সরানোর জন্য সংশ্লিষ্ট চ্যানেলগুলোতে যোগাযোগ করুন। বটটি এই কন্টেন্টগুলোর কোনোটিরই মালিক নয়, এটি শুধুমাত্র টেলিগ্রাম থেকে ফাইলগুলো ইনডেক্স করে। 
+All the files in this bot are available for free on the internet or have been posted by someone else. For easy searching, this bot only indexes files that have already been uploaded to Telegram. We respect all copyright laws and operate in compliance with the DMCA and EUCD. If anything goes against the law, please contact me so that it can be removed as soon as possible. Downloading, streaming, reproducing, sharing or using any content without the explicit permission of the content creator or the legal copyright holder is prohibited. If you believe this bot infringes your intellectual property, please contact the respective channels for removal. This bot does not own any of this content; it only indexes files from Telegram.
 </b>"""
 
     DREAMXBOTZ_DONATION = DONATE_TXT = """<b>👋 হ্যালো {},</b>
