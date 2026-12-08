@@ -399,8 +399,8 @@ async def movie_request_cb(client, query):
     source = f"{chat_title} (<code>{data.get('chat_id')}</code>)" if chat_title else "বটের ইনবক্স (PM)"
     req_text = (
         f"<b>📝 ʀᴇǫᴜᴇsᴛ : <u>{title}</u>\n\n"
-        f"📚 ʀᴇᴘᴏʀᴛᴇᴅ ʙʏ : {user.mention}\n"
-        f"📖 ʀᴇᴘᴏʀᴛᴇʀ ɪᴅ : {user.id}\n\n</b>"
+        f"📚 যিনি রিকোয়েস্ট করেছেন : {user.mention}\n"
+        f"📖 রিকোয়েস্টকারীর আইডি : {user.id}\n\n</b>"
     )
     if data.get("typed") and str(data["typed"]).strip().lower() != str(title).strip().lower():
         req_text += f"<b>⌨️ তিনি যা লিখে সার্চ করেছিলেন :</b> <code>{data['typed']}</code>\n"
@@ -408,13 +408,13 @@ async def movie_request_cb(client, query):
         f"<b>💬 যেখান থেকে :</b> {source}\n"
         f"<b>🕐 সময় :</b> {datetime.now(TZ).strftime('%d %b %Y, %I:%M %p')}"
     )
-    btn = [[InlineKeyboardButton('ꜱʜᴏᴡ ᴏᴘᴛɪᴏɴꜱ', callback_data=f'show_option#{user.id}')]]
+    btn = [[InlineKeyboardButton('অপশন দেখুন', callback_data=f'show_option#{user.id}')]]
     try:
         msg_link = query.message.link
     except Exception:
         msg_link = None
     if msg_link:
-        btn[0].insert(0, InlineKeyboardButton('ᴠɪᴇᴡ ʀᴇǫᴜᴇsᴛ', url=msg_link))
+        btn[0].insert(0, InlineKeyboardButton('রিকোয়েস্ট দেখুন', url=msg_link))
     markup = InlineKeyboardMarkup(btn)
 
     sent = False
@@ -1117,64 +1117,64 @@ async def cb_handler(client: Client, query: CallbackQuery):
     elif query.data.startswith("show_option"):
         ident, from_user = query.data.split("#")
         btn = [[
-            InlineKeyboardButton("⚠️ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️", callback_data=f"unavailable#{from_user}"),
-            InlineKeyboardButton("🟢 ᴜᴘʟᴏᴀᴅᴇᴅ 🟢", callback_data=f"uploaded#{from_user}")
+            InlineKeyboardButton("⚠️ পাওয়া যাচ্ছে না ⚠️", callback_data=f"unavailable#{from_user}"),
+            InlineKeyboardButton("🟢 আপলোড হয়েছে 🟢", callback_data=f"uploaded#{from_user}")
         ], [
-            InlineKeyboardButton("♻️ ᴀʟʀᴇᴀᴅʏ ᴀᴠᴀɪʟᴀʙʟᴇ ♻️", callback_data=f"already_available#{from_user}")
+            InlineKeyboardButton("♻️ আগেই আছে ♻️", callback_data=f"already_available#{from_user}")
         ], [
-            InlineKeyboardButton("📌 Not Released 📌", callback_data=f"Not_Released#{from_user}"),
-            InlineKeyboardButton("♨️Type Correct Spelling♨️", callback_data=f"Type_Correct_Spelling#{from_user}")
+            InlineKeyboardButton("📌 এখনো রিলিজ হয়নি 📌", callback_data=f"Not_Released#{from_user}"),
+            InlineKeyboardButton("♨️ বানান ভুল ♨️", callback_data=f"Type_Correct_Spelling#{from_user}")
         ], [
-            InlineKeyboardButton("⚜️ Not Available In The Hindi ⚜️", callback_data=f"Not_Available_In_The_Hindi#{from_user}")
+            InlineKeyboardButton("⚜️ হিন্দিতে পাওয়া যায়নি ⚜️", callback_data=f"Not_Available_In_The_Hindi#{from_user}")
         ]]
         if query.from_user.id in ADMINS:
             reply_markup = InlineKeyboardMarkup(btn)
             await query.message.edit_reply_markup(reply_markup)
-            await query.answer("Hᴇʀᴇ ᴀʀᴇ ᴛʜᴇ ᴏᴘᴛɪᴏɴs !")
+            await query.answer("অপশনগুলো দেওয়া হলো!")
         else:
-            await query.answer("Yᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ sᴜғғɪᴄɪᴀɴᴛ ʀɪɢʜᴛs ᴛᴏ ᴅᴏ ᴛʜɪs !", show_alert=True)
+            await query.answer("আপনার এই কাজটি করার অনুমতি নেই!", show_alert=True)
 
     elif query.data.split("#")[0] in ["unavailable", "Not_Released", "Type_Correct_Spelling", "Not_Available_In_The_Hindi", "uploaded", "already_available"]:
         key = query.data.split("#")[0]
         ident, from_user = query.data.split("#")
         if query.from_user.id not in ADMINS:
-            return await query.answer("Yᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ sᴜғғɪᴄɪᴀɴᴛ ʀɪɢʜᴛs ᴛᴏ ᴅᴏ ᴛʜɪs !", show_alert=True)
+            return await query.answer("আপনার এই কাজটি করার অনুমতি নেই!", show_alert=True)
             
         status_configs = {
             "unavailable": {
-                "btn_text": "⚠️ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️", "alert_key": "unalert", "answer": "Sᴇᴛ ᴛᴏ Uɴᴀᴠᴀɪʟᴀʙʟᴇ !",
-                "pm": "<b>Hᴇʏ {mention},</b>\n\n<u>{content}</u> Hᴀs Bᴇᴇɴ Mᴀʀᴋᴇᴅ Aᴅ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ...💔\n\n#Uɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️",
-                "sup": "<b>Hᴇʏ {mention},</b>\n\n<u>{content}</u> Hᴀs Bᴇᴇɴ Mᴀʀᴋᴇᴅ Aᴅ ᴜɴᴀᴠᴀɪʟᴀʙʟᴇ...💔\n\n#Uɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️\n\n<small>Bʟᴏᴄᴋᴇᴅ? Uɴʙʟᴏᴄᴋ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴍᴇꜱꜱᴀɢᴇꜱ.</small></b>",
+                "btn_text": "⚠️ পাওয়া যাচ্ছে না ⚠️", "alert_key": "unalert", "answer": "স্ট্যাটাস সেট হয়েছে: পাওয়া যাচ্ছে না!",
+                "pm": "<b>হ্যালো {mention},</b>\n\n<u>{content}</u> পাওয়া যাচ্ছে না বলে চিহ্নিত করা হয়েছে...💔\n\n#Uɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️",
+                "sup": "<b>হ্যালো {mention},</b>\n\n<u>{content}</u> পাওয়া যাচ্ছে না বলে চিহ্নিত করা হয়েছে...💔\n\n#Uɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️\n\n<small>বট ব্লক করে রেখেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
                 "search": False
             },
             "Not_Released": {
-                "btn_text": "📌 Not Released 📌", "alert_key": "nralert", "answer": "Sᴇᴛ ᴛᴏ Nᴏᴛ Rᴇʟᴇᴀꜱᴇᴅ !",
-                "pm": "<b>Hᴇʏ {mention}\n\n<code>{content}</code>, ʏᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ʜᴀꜱ ɴᴏᴛ ʙᴇᴇɴ ʀᴇʟᴇᴀꜱᴇᴅ ʏᴇᴛ\n\n#CᴏᴍɪɴɢSᴏᴏɴ...🕊️✌️</b>",
-                "sup": "<u>Hᴇʏ {mention}</u>\n\n<b><code>{content}</code>, ʏᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ʜᴀꜱ ɴᴏᴛ ʙᴇᴇɴ ʀᴇʟᴇᴀꜱᴇᴅ ʏᴇᴛ\n\n#CᴏᴍɪɴɢSᴏᴏɴ...🕊️✌️\n\n<small>Bʟᴏᴄᴋᴇᴅ? Uɴʙʟᴏᴄᴋ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴍᴇꜱꜱᴀɢᴇꜱ.</small></b>",
+                "btn_text": "📌 এখনো রিলিজ হয়নি 📌", "alert_key": "nralert", "answer": "স্ট্যাটাস সেট হয়েছে: এখনো রিলিজ হয়নি!",
+                "pm": "<b>হ্যালো {mention}\n\n<code>{content}</code>, আপনার রিকোয়েস্ট করা মুভিটি এখনো রিলিজ হয়নি\n\n#CᴏᴍɪɴɢSᴏᴏɴ...🕊️✌️</b>",
+                "sup": "<u>হ্যালো {mention}</u>\n\n<b><code>{content}</code>, আপনার রিকোয়েস্ট করা মুভিটি এখনো রিলিজ হয়নি\n\n#CᴏᴍɪɴɢSᴏᴏɴ...🕊️✌️\n\n<small>বট ব্লক করে রেখেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
                 "search": False
             },
             "Type_Correct_Spelling": {
-                "btn_text": "♨️ Type Correct Spelling ♨️", "alert_key": "wsalert", "answer": "Sᴇᴛ ᴛᴏ Cᴏʀʀᴇᴄᴛ Sᴘᴇʟʟɪɴɢ !",
-                "pm": "<b>Hᴇʏ {mention}\n\nWᴇ Dᴇᴄʟɪɴᴇᴅ Yᴏᴜʀ Rᴇǫᴜᴇsᴛ <code>{content}</code>, Bᴇᴄᴀᴜsᴇ Yᴏᴜʀ Sᴘᴇʟʟɪɴɢ Wᴀs Wʀᴏɴɢ 😢\n\n#Wʀᴏɴɢ_Sᴘᴇʟʟɪɴɢ 😑</b>",
-                "sup": "<u>Hᴇʏ {mention}</u>\n\n<b><code>{content}</code>, Bᴇᴄᴀᴜsᴇ Yᴏᴜʀ Sᴘᴇʟʟɪɴɢ Wᴀs Wʀᴏɴɢ 😢\n\n#Wʀᴏɴɢ_Sᴘᴇʟʟɪɴɢ 😑\n\n<small>Bʟᴏᴄᴋᴇᴅ? Uɴʙʟᴏᴄᴋ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴍᴇꜱꜱᴀɢᴇꜱ.</small></b>",
+                "btn_text": "♨️ বানান ভুল ♨️", "alert_key": "wsalert", "answer": "স্ট্যাটাস সেট হয়েছে: বানান ভুল!",
+                "pm": "<b>হ্যালো {mention}\n\nআপনার রিকোয়েস্ট <code>{content}</code> বাতিল করা হয়েছে, কারণ আপনার বানান ভুল ছিল 😢\n\n#Wʀᴏɴɢ_Sᴘᴇʟʟɪɴɢ 😑</b>",
+                "sup": "<u>হ্যালো {mention}</u>\n\n<b><code>{content}</code> বাতিল করা হয়েছে, কারণ আপনার বানান ভুল ছিল 😢\n\n#Wʀᴏɴɢ_Sᴘᴇʟʟɪɴɢ 😑\n\n<small>বট ব্লক করে রেখেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
                 "search": False
             },
             "Not_Available_In_The_Hindi": {
-                "btn_text": "⚜️ Not Available In The Hindi ⚜️", "alert_key": "hnalert", "answer": "Sᴇᴛ ᴛᴏ Nᴏᴛ Aᴠᴀɪʟᴀʙʟᴇ Iɴ Hɪɴᴅɪ !",
-                "pm": "<b>Hᴇʏ {mention}\n\nYᴏᴜʀ Rᴇǫᴜᴇsᴛ <code>{content}</code> ɪs Nᴏᴛ Aᴠᴀɪʟᴀʙʟᴇ ɪɴ Hɪɴᴅɪ ʀɪɢʜᴛ ɴᴏᴡ. Sᴏ ᴏᴜʀ ᴍᴏᴅᴇʀᴀᴛᴏʀs ᴄᴀɴ'ᴛ ᴜᴘʟᴏᴀᴅ ɪᴛ\n\n#Hɪɴᴅɪ_ɴᴏᴛ_ᴀᴠᴀɪʟᴀʙʟᴇ ❌</b>",
-                "sup": "<u>Hᴇʏ {mention}</u>\n\n<b><code>{content}</code> ɪs Nᴏᴛ Aᴠᴀɪʟᴀʙʟᴇ ɪɴ Hɪɴᴅɪ ʀɪɢʜᴛ ɴᴏᴡ. Sᴏ ᴏᴜʀ ᴍᴏᴅᴇʀᴀᴛᴏʀs ᴄᴀɴ'ᴛ ᴜᴘʟᴏᴀᴅ ɪᴛ\n\n#Hɪɴᴅɪ_ɴᴏᴛ_ᴀᴠᴀɪʟᴀʙʟᴇ ❌\n\n<small>Bʟᴏᴄᴋᴇᴅ? Uɴʙʟᴏᴄᴋ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴍᴇꜱꜱᴀɢᴇꜱ.</small></b>",
+                "btn_text": "⚜️ হিন্দিতে পাওয়া যায়নি ⚜️", "alert_key": "hnalert", "answer": "স্ট্যাটাস সেট হয়েছে: হিন্দিতে পাওয়া যায়নি!",
+                "pm": "<b>হ্যালো {mention}\n\nআপনার রিকোয়েস্ট <code>{content}</code> এই মুহূর্তে হিন্দিতে পাওয়া যাচ্ছে না। তাই আমাদের মডারেটররা এটি আপলোড করতে পারছেন না\n\n#Hɪɴᴅɪ_ɴᴏᴛ_ᴀᴠᴀɪʟᴀʙʟᴇ ❌</b>",
+                "sup": "<u>হ্যালো {mention}</u>\n\n<b><code>{content}</code> এই মুহূর্তে হিন্দিতে পাওয়া যাচ্ছে না। তাই আমাদের মডারেটররা এটি আপলোড করতে পারছেন না\n\n#Hɪɴᴅɪ_ɴᴏᴛ_ᴀᴠᴀɪʟᴀʙʟᴇ ❌\n\n<small>বট ব্লক করে রেখেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
                 "search": False
             },
             "uploaded": {
-                "btn_text": "🟢 ᴜᴘʟᴏᴀᴅᴇᴅ 🟢", "alert_key": "upalert", "answer": "Sᴇᴛ ᴛᴏ Uᴘʟᴏᴀᴅᴇᴅ !",
-                "pm": "<b>Hᴇʏ {mention},\n\n<u>{content}</u> Yᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ʜᴀꜱ ʙᴇᴇɴ ᴜᴘʟᴏᴀᴅᴇᴅ ʙʏ ᴏᴜʀ ᴍᴏᴅᴇʀᴀᴛᴏʀs.\nKɪɴᴅʟʏ sᴇᴀʀᴄʜ ɪɴ ᴏᴜʀ Gʀᴏᴜᴘ.</b>\n\n#Uᴘʟᴏᴀᴅᴇᴅ✅",
-                "sup": "<u>{content}</u>\n\n<b>Hᴇʏ {mention}, Yᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ʜᴀꜱ ʙᴇᴇɴ ᴜᴘʟᴏᴀᴅᴇᴅ ʙʏ ᴏᴜʀ ᴍᴏᴅᴇʀᴀᴛᴏʀs.Kɪɴᴅʟʏ sᴇᴀʀᴄʜ ɪɴ ᴏᴜʀ Gʀᴏᴜᴘ.</b>\n\n#Uᴘʟᴏᴀᴅᴇᴅ✅\n\n<small>Bʟᴏᴄᴋᴇᴅ? Uɴʙʟᴏᴄᴋ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴍᴇꜱꜱᴀɢᴇꜱ.</small>",
+                "btn_text": "🟢 আপলোড হয়েছে 🟢", "alert_key": "upalert", "answer": "স্ট্যাটাস সেট হয়েছে: আপলোড হয়েছে!",
+                "pm": "<b>হ্যালো {mention},\n\n<u>{content}</u> আপনার রিকোয়েস্টটি আমাদের মডারেটররা আপলোড করে দিয়েছেন।\nঅনুগ্রহ করে আমাদের গ্রুপে সার্চ করুন।</b>\n\n#Uᴘʟᴏᴀᴅᴇᴅ✅",
+                "sup": "<u>{content}</u>\n\n<b>হ্যালো {mention}, আপনার রিকোয়েস্টটি আমাদের মডারেটররা আপলোড করে দিয়েছেন। অনুগ্রহ করে আমাদের গ্রুপে সার্চ করুন।</b>\n\n#Uᴘʟᴏᴀᴅᴇᴅ✅\n\n<small>বট ব্লক করে রেখেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small>",
                 "search": True
             },
             "already_available": {
-                "btn_text": "♻️ ᴀʟʀᴇᴀᴅʏ ᴀᴠᴀɪʟᴀʙʟᴇ ♻️", "alert_key": "alalert", "answer": "Sᴇᴛ ᴛᴏ Aʟʀᴇᴀᴅʏ Aᴠᴀɪʟᴀʙʟᴇ !",
-                "pm": "<b>Hᴇʏ {mention},\n\n<u>{content}</u> Yᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ɪꜱ ᴀʟʀᴇᴀᴅʏ ᴀᴠᴀɪʟᴀʙʟᴇ ɪɴ ᴏᴜʀ ʙᴏᴛ'ꜱ ᴅᴀᴛᴀʙᴀꜱᴇ.\nKɪɴᴅʟʏ sᴇᴀʀᴄʜ ɪɴ ᴏᴜʀ Gʀᴏᴜᴘ.</b>\n\n#Aᴠᴀɪʟᴀʙʟᴇ 💗",
-                "sup": "<b>Hᴇʏ {mention},\n\n<u>{content}</u> Yᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ɪꜱ ᴀʟʀᴇᴀᴅʏ ᴀᴠᴀɪʟᴀʙʟᴇ ɪɴ ᴏᴜʀ ʙᴏᴛ'ꜱ ᴅᴀᴛᴀʙᴀꜱᴇ.\nKɪɴᴅʟʏ sᴇᴀʀᴄʜ ɪɴ ᴏᴜʀ Gʀᴏᴜᴘ.</b>\n\n#Aᴠᴀɪʟᴀʙʟᴇ 💗\n<small>Bʟᴏᴄᴋᴇᴅ? Uɴʙʟᴏᴄᴋ ᴛʜᴇ ʙᴏᴛ ᴛᴏ ʀᴇᴄᴇɪᴠᴇ ᴍᴇꜱꜱᴀɢES.</small></i>",
+                "btn_text": "♻️ আগেই আছে ♻️", "alert_key": "alalert", "answer": "স্ট্যাটাস সেট হয়েছে: আগেই আছে!",
+                "pm": "<b>হ্যালো {mention},\n\n<u>{content}</u> আপনার রিকোয়েস্টটি ইতিমধ্যেই আমাদের বটের ডাটাবেসে আছে।\nঅনুগ্রহ করে আমাদের গ্রুপে সার্চ করুন।</b>\n\n#Aᴠᴀɪʟᴀʙʟᴇ 💗",
+                "sup": "<b>হ্যালো {mention},\n\n<u>{content}</u> আপনার রিকোয়েস্টটি ইতিমধ্যেই আমাদের বটের ডাটাবেসে আছে।\nঅনুগ্রহ করে আমাদের গ্রুপে সার্চ করুন।</b>\n\n#Aᴠᴀɪʟᴀʙʟᴇ 💗\n<small>বট ব্লক করে রেখেছেন? মেসেজ পেতে বটটি আনব্লক করুন।</small></b>",
                 "search": True
             }
         }
@@ -1182,11 +1182,11 @@ async def cb_handler(client: Client, query: CallbackQuery):
         user = await client.get_users(int(from_user))
         btn = [[InlineKeyboardButton(cfg["btn_text"], callback_data=f'{cfg["alert_key"]}#{from_user}')]]
         btn2 = [[
-            InlineKeyboardButton('ᴊᴏɪɴ ᴄʜᴀɴɴᴇʟ', url=UPDATE_CHNL_LNK),
-            InlineKeyboardButton("ᴠɪᴇᴡ ꜱᴛᴀᴛᴜꜱ", url=f"{query.message.link}")
+            InlineKeyboardButton('চ্যানেলে যোগ দিন', url=UPDATE_CHNL_LNK),
+            InlineKeyboardButton("স্ট্যাটাস দেখুন", url=f"{query.message.link}")
         ]]
         if cfg["search"]:
-            btn2.append([InlineKeyboardButton("🔍 ꜱᴇᴀʀᴄʜ ʜᴇʀᴇ 🔎", url=GRP_LNK)])
+            btn2.append([InlineKeyboardButton("🔍 এখানে সার্চ করুন 🔎", url=GRP_LNK)])
             
         content = query.message.text
         await query.message.edit_text(f"<b><strike>{content}</strike></b>")
@@ -1210,19 +1210,19 @@ async def cb_handler(client: Client, query: CallbackQuery):
     elif query.data.split("#")[0] in ["alalert", "upalert", "unalert", "hnalert", "nralert", "wsalert"]:
         ident, from_user = query.data.split("#")
         alerts = {
-            "alalert": "Hᴇʏ {name}, Yᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ɪꜱ Aʟʀᴇᴀᴅʏ Aᴠᴀɪʟᴀʙʟᴇ ✅",
-            "upalert": "Hᴇʏ {name}, Yᴏᴜʀ ʀᴇǫᴜESꜱᴛ ɪꜱ Uᴘʟᴏᴀᴅᴇᴅ 🔼",
-            "unalert": "Hᴇʏ {name}, Yᴏᴜʀ ʀᴇǫᴜᴇꜱᴛ ɪꜱ Uɴᴀᴠᴀɪʟᴀʙʟᴇ ⚠️",
-            "hnalert": "Hᴇʏ {name}, Tʜɪꜱ ɪꜱ Nᴏᴛ Aᴠᴀɪʟᴀʙʟᴇ ɪɴ Hɪɴᴅɪ ❌",
-            "nralert": "Hᴇʏ {name}, Tʜᴇ Mᴏᴠɪᴇ/ꜱʜᴏᴡ ɪꜱ Nᴏᴛ Rᴇʟᴇᴀꜱᴇᴅ Yᴇᴛ 🆕",
-            "wsalert": "Hᴇʏ {name}, Yᴏᴜʀ Rᴇǫᴜᴇꜱᴛ ᴡᴀꜱ ʀᴇᴊᴇᴄᴛᴇᴅ ᴅᴜᴇ ᴛᴏ ᴡʀᴏɴɢ sᴘᴇʟʟɪɴɢ ❗"
+            "alalert": "হ্যালো {name}, আপনার রিকোয়েস্টটি আগেই আমাদের বটে আছে ✅",
+            "upalert": "হ্যালো {name}, আপনার রিকোয়েস্টটি আপলোড হয়ে গেছে 🔼",
+            "unalert": "হ্যালো {name}, আপনার রিকোয়েস্টটি পাওয়া যাচ্ছে না ⚠️",
+            "hnalert": "হ্যালো {name}, এটি হিন্দিতে পাওয়া যায়নি ❌",
+            "nralert": "হ্যালো {name}, মুভি/শোটি এখনো রিলিজ হয়নি 🆕",
+            "wsalert": "হ্যালো {name}, বানান ভুলের কারণে আপনার রিকোয়েস্টটি বাতিল হয়েছে ❗"
         }
         if int(query.from_user.id) == int(from_user):
             user = await client.get_users(from_user)
             msg_text = alerts[ident].format(name=user.first_name)
             await query.answer(msg_text, show_alert=True)
         else:
-            await query.answer("Yᴏᴜ ᴅᴏɴ'ᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪssɪᴏɴ ᴛᴏ sᴇᴇ ᴛʜɪꜱ ❌", show_alert=True)
+            await query.answer("আপনার এটি দেখার অনুমতি নেই ❌", show_alert=True)
 
     elif DreamxData.startswith("generate_stream_link"):
         _, file_id = DreamxData.split(":")
