@@ -1368,7 +1368,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
     elif query.data == "about":
         buttons = [[
-            InlineKeyboardButton('‼️ দাবিত্যাগ ‼️', callback_data='disclaimer'),
+            InlineKeyboardButton('‼️ Disclaimer ‼️', callback_data='disclaimer'),
             InlineKeyboardButton ('🪔 সোর্স', callback_data='source'),
         ],[
             InlineKeyboardButton('ডোনেশন 💰', callback_data='donation'),
