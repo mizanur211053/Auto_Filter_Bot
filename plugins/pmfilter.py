@@ -1292,7 +1292,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
     elif query.data == "start":
         buttons = [[
-                    InlineKeyboardButton('🔰 আমাকে আপনার গ্রুপে যোগ করুন 🔰', url=f'http://telegram.me/{temp.U_NAME}?startgroup=true')
+                    InlineKeyboardButton('প্রিমিয়াম সাবস্ক্রিপশন কিনুন', url='https://t.me/Movixuniverse_search_bot?start=premium')
                 ],[
                     InlineKeyboardButton(' সাহায্য 📢', callback_data='help'),
                     InlineKeyboardButton(' সম্পর্কে 📖', callback_data='about')
