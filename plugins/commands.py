@@ -106,7 +106,7 @@ async def start(client, message):
             buttons = [[
                         InlineKeyboardButton('👑 প্রিমিয়াম সাবস্ক্রিপশন কিনুন 👑', url='https://t.me/Movixuniverse_search_bot?start=premium')
                     ],[
-                        InlineKeyboardButton(' সাহায্য 📢', callback_data='help'),
+                        InlineKeyboardButton('Website', url='http://t.me/Movixuniverse_search_bot/Movixuniverse'),
                         InlineKeyboardButton(' সম্পর্কে 📖', callback_data='about')
                     ],[
                         InlineKeyboardButton('রেফার করুন 🤝', callback_data="reffff"),
@@ -149,7 +149,7 @@ async def start(client, message):
             buttons = [[
                         InlineKeyboardButton('👑 প্রিমিয়াম সাবস্ক্রিপশন কিনুন 👑', url='https://t.me/Movixuniverse_search_bot?start=premium')
                     ],[
-                        InlineKeyboardButton(' সাহায্য 📢', callback_data='help'),
+                        InlineKeyboardButton('Website', url='http://t.me/Movixuniverse_search_bot/Movixuniverse'),
                         InlineKeyboardButton(' সম্পর্কে 📖', callback_data='about')
                     ],[
                         InlineKeyboardButton('রেফার করুন 🤝', callback_data="reffff"),
