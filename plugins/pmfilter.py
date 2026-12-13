@@ -1294,7 +1294,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
         buttons = [[
                     InlineKeyboardButton('👑 প্রিমিয়াম সাবস্ক্রিপশন কিনুন 👑', url='https://t.me/Movixuniverse_search_bot?start=premium')
                 ],[
-                    InlineKeyboardButton(' সাহায্য 📢', callback_data='help'),
+                    InlineKeyboardButton('🌐 Website', url='http://t.me/Movixuniverse_search_bot/Movixuniverse'),
                     InlineKeyboardButton(' সম্পর্কে 📖', callback_data='about')
                 ],[
                     InlineKeyboardButton('রেফার করুন 🤝', callback_data="reffff"),
@@ -1306,7 +1306,7 @@ async def cb_handler(client: Client, query: CallbackQuery):
         if curr_time < 12:
             gtxt = "শুভ সকাল 🌞"
         elif curr_time < 17:
-            gtxt = "শুভ বিকেল 🌓"
+            gtxt = "শুভ দুপুর 🌓"
         elif curr_time < 21:
             gtxt = "শুভ সন্ধ্যা 🌘"
         else:
