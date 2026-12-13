@@ -23,7 +23,7 @@ from info import (
     LOG_CHANNEL, SHORTENER_API, SHORTENER_API2, SHORTENER_API3, SHORTENER_WEBSITE, SHORTENER_WEBSITE2, SHORTENER_WEBSITE3,
     TZ
 )
-from utils import get_settings, save_group_settings, send_premium_table, is_subscribed, is_req_subscribed, get_size, get_shortlink, is_check_admin, temp, get_readable_time, get_time, generate_settings_text, clean_filename, get_random_mix_id
+from utils import get_settings, save_group_settings, is_subscribed, is_req_subscribed, get_size, get_shortlink, is_check_admin, temp, get_readable_time, get_time, generate_settings_text, clean_filename, get_random_mix_id
 
 logger = logging.getLogger(__name__)
 
@@ -231,11 +231,6 @@ async def start(client, message):
             return
 
         if len(message.command) == 2 and message.command[1] in ["premium"]:
-            try:
-                if await send_premium_table(message.chat.id, back_data="start"):
-                    return
-            except Exception:
-                logger.exception("Rich premium table failed, using fallback page")
             buttons = [[
                         InlineKeyboardButton('📲 পেমেন্টের স্ক্রিনশট পাঠান', url=OWNER_LNK)
                       ],[
