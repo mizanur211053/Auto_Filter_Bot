@@ -1,5 +1,5 @@
 import logging
-from utils import LimitedDict, get_random_mix_id, get_size, is_subscribed, is_req_subscribed, group_setting_buttons, get_poster, get_posterx, temp, get_settings, save_group_settings, get_cap, imdb, is_check_admin, extract_request_content, clean_filename, generate_season_variations, clean_search_text, get_settings_text
+from utils import LimitedDict, get_random_mix_id, show_premium_table, get_size, is_subscribed, is_req_subscribed, group_setting_buttons, get_poster, get_posterx, temp, get_settings, save_group_settings, get_cap, imdb, is_check_admin, extract_request_content, clean_filename, generate_season_variations, clean_search_text, get_settings_text
 from rapidfuzz import process
 from dreamxbotz.util.file_properties import get_name, get_hash
 from urllib.parse import quote_plus
@@ -131,11 +131,23 @@ async def refercall(client, query):
         )
     except Exception:    
         pass
-    await query.message.edit_text(
-        text=script.REFER_TXT.format(client.me.username, query.from_user.id),
-        reply_markup=reply_markup,
-        parse_mode=enums.ParseMode.HTML
-    )
+    try:
+        await query.message.edit_text(
+            text=script.REFER_TXT.format(client.me.username, query.from_user.id),
+            reply_markup=reply_markup,
+            parse_mode=enums.ParseMode.HTML
+        )
+    except Exception:
+        await client.send_message(
+            chat_id=query.message.chat.id,
+            text=script.REFER_TXT.format(client.me.username, query.from_user.id),
+            reply_markup=reply_markup,
+            parse_mode=enums.ParseMode.HTML
+        )
+        try:
+            await query.message.delete()
+        except Exception:
+            pass
     await query.answer()
 
 @Client.on_callback_query(filters.regex(r"^next"))
@@ -1326,11 +1338,23 @@ async def cb_handler(client: Client, query: CallbackQuery):
             )
         except Exception:
             pass
-        await query.message.edit_text(
-            text=script.START_TXT.format(query.from_user.mention, gtxt, temp.U_NAME, temp.B_NAME),
-            reply_markup=reply_markup,
-            parse_mode=enums.ParseMode.HTML
-        )
+        try:
+            await query.message.edit_text(
+                text=script.START_TXT.format(query.from_user.mention, gtxt, temp.U_NAME, temp.B_NAME),
+                reply_markup=reply_markup,
+                parse_mode=enums.ParseMode.HTML
+            )
+        except Exception:
+            await client.send_message(
+                chat_id=query.message.chat.id,
+                text=script.START_TXT.format(query.from_user.mention, gtxt, temp.U_NAME, temp.B_NAME),
+                reply_markup=reply_markup,
+                parse_mode=enums.ParseMode.HTML
+            )
+            try:
+                await query.message.delete()
+            except Exception:
+                pass
         await query.answer(MSG_ALRT)
 
     elif query.data == "donation":
@@ -1445,6 +1469,11 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
     elif query.data == "premium_info":
         try:
+            if await show_premium_table(query, back_data="start"):
+                return await query.answer()
+        except Exception:
+            logger.exception("Rich premium table failed, using fallback page")
+        try:
             btn = [[
                 InlineKeyboardButton('• প্রিমিয়াম কিনুন •', callback_data='buy_info'),
             ],[
@@ -1465,6 +1494,11 @@ async def cb_handler(client: Client, query: CallbackQuery):
 
 
     elif query.data == "buy_info":
+        try:
+            if await show_premium_table(query, back_data="premium_info"):
+                return await query.answer()
+        except Exception:
+            logger.exception("Rich premium table failed, using fallback page")
         try:
             btn = [[
                 InlineKeyboardButton('স্টার', callback_data='star_info'),
@@ -1490,12 +1524,25 @@ async def cb_handler(client: Client, query: CallbackQuery):
                 InlineKeyboardButton('⇋ পেছনে ⇋', callback_data='buy_info')
             ]]
             reply_markup = InlineKeyboardMarkup(btn)
-            await client.edit_message_media(
-                chat_id=query.message.chat.id,
-                message_id=query.message.id,
-                media=InputMediaPhoto(media=SUBSCRIPTION, caption=script.PREMIUM_UPI_TEXT.format(OWNER_UPI_ID), parse_mode=enums.ParseMode.HTML),
-                reply_markup=reply_markup
-            )
+            try:
+                await client.edit_message_media(
+                    chat_id=query.message.chat.id,
+                    message_id=query.message.id,
+                    media=InputMediaPhoto(media=SUBSCRIPTION, caption=script.PREMIUM_UPI_TEXT.format(OWNER_UPI_ID), parse_mode=enums.ParseMode.HTML),
+                    reply_markup=reply_markup
+                )
+            except Exception:
+                await client.send_photo(
+                    chat_id=query.message.chat.id,
+                    photo=SUBSCRIPTION,
+                    caption=script.PREMIUM_UPI_TEXT.format(OWNER_UPI_ID),
+                    parse_mode=enums.ParseMode.HTML,
+                    reply_markup=reply_markup
+                )
+                try:
+                    await query.message.delete()
+                except Exception:
+                    pass
         except Exception:
             logger.exception("Exception in 'upi_info' callback")
 
@@ -1508,12 +1555,25 @@ async def cb_handler(client: Client, query: CallbackQuery):
             buttons = [btn[i:i + 2] for i in range(0, len(btn), 2)]
             buttons.append([InlineKeyboardButton("⋞ পেছনে", callback_data="buy_info")])
             reply_markup = InlineKeyboardMarkup(buttons)
-            await client.edit_message_media(
-                chat_id=query.message.chat.id,
-                message_id=query.message.id,
-                media=InputMediaPhoto(media=SUBSCRIPTION, caption=script.PREMIUM_STAR_TEXT, parse_mode=enums.ParseMode.HTML),
-                reply_markup=reply_markup
-            )
+            try:
+                await client.edit_message_media(
+                    chat_id=query.message.chat.id,
+                    message_id=query.message.id,
+                    media=InputMediaPhoto(media=SUBSCRIPTION, caption=script.PREMIUM_STAR_TEXT, parse_mode=enums.ParseMode.HTML),
+                    reply_markup=reply_markup
+                )
+            except Exception:
+                await client.send_photo(
+                    chat_id=query.message.chat.id,
+                    photo=SUBSCRIPTION,
+                    caption=script.PREMIUM_STAR_TEXT,
+                    parse_mode=enums.ParseMode.HTML,
+                    reply_markup=reply_markup
+                )
+                try:
+                    await query.message.delete()
+                except Exception:
+                    pass
         except Exception:
             logger.exception("Exception in 'star' callback")
 
