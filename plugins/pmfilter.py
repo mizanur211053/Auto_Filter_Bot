@@ -956,6 +956,12 @@ async def cb_handler(client: Client, query: CallbackQuery):
     elif query.data == "pages":
         await query.answer("এটি পেজ বোতাম 😅")
 
+    elif query.data == "fsub_unavailable":
+        await query.answer(
+            "🛑 চ্যানেলের জয়েন লিংক এখন তৈরি করা যাচ্ছে না। "
+            "অনুগ্রহ করে আপডেট চ্যানেলে জয়েন করে আবার চেষ্টা করুন।",
+            show_alert=True)
+
     if query.data.startswith("file"):
         ident, file_id = query.data.split("#")
         user = query.message.reply_to_message.from_user.id if query.message.reply_to_message else query.from_user.id

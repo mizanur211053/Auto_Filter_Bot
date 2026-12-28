@@ -62,6 +62,14 @@ class Database:
     async def del_join_req(self):
         await self.req.drop()
 
+    async def remove_join_req(self, user_id: int, channel_id: int):
+        # User left the channel: the stored join-request record must not
+        # keep passing force-subscribe checks forever.
+        await self.req.update_one(
+            {'user_id': user_id},
+            {'$pull': {'channels': channel_id}}
+        )
+
     async def has_pending_movie_request(self, user_id: int, title_key: str):
         doc = await self.mov_req.find_one({'user_id': int(user_id), 'title_key': title_key, 'status': 'pending'})
         return bool(doc)

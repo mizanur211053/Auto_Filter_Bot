@@ -69,96 +69,153 @@ class temp(object):
     FSUB_CACHE = LimitedDict(maxsize=2000)
 
 
+# --- Force-subscribe helpers -------------------------------------------------
+# A pass is cached only briefly: a user who joins, takes a file and then
+# leaves the channel must be caught on the next file request.
+FSUB_CACHE_TTL = 60
+
+def _valid_fsub_channel(channel_id):
+    """Return the channel id as int, or None for placeholders/garbage.
+
+    AUTH_CHANNELS / AUTH_REQ_CHANNELS default to "-100" in info.py; that
+    placeholder (and any non-numeric value) must be ignored, otherwise
+    fail-closed checks would block every user when force-sub is unset.
+    """
+    try:
+        cid = int(channel_id)
+    except (TypeError, ValueError):
+        return None
+    if cid >= -1000:  # placeholder -100, 0, positive ids are not channels
+        return None
+    return cid
+
+def _member_joined(member):
+    """True only if the user is currently in the channel.
+
+    get_chat_member() does NOT raise for a user who joined and later left;
+    it returns status LEFT. The old code treated any successful call as
+    "subscribed", so leaving the channel was never detected.
+    """
+    status = getattr(member, "status", None)
+    if status in (enums.ChatMemberStatus.MEMBER,
+                  enums.ChatMemberStatus.ADMINISTRATOR,
+                  enums.ChatMemberStatus.OWNER):
+        return True
+    if status == enums.ChatMemberStatus.RESTRICTED:
+        return bool(getattr(member, "is_member", False))
+    return False
+
+async def _join_button(client, channel_id, creates_join_request=False):
+    """Join button for a channel, or a blocking fallback button.
+
+    Fail-closed: if the bot is not a channel admin or the invite link
+    cannot be created, still return a button so the caller withholds the
+    file instead of silently giving it away.
+    """
+    try:
+        chat = await client.get_chat(channel_id)
+        title = chat.title
+    except Exception as e:
+        logger.warning(f"Force-sub get_chat failed for {channel_id}: {e}")
+        title = "আপডেট চ্যানেল"
+    try:
+        if creates_join_request and channel_id in temp.REQ_LINKS:
+            invite_link = temp.REQ_LINKS[channel_id]
+        else:
+            invite = await client.create_chat_invite_link(
+                channel_id, creates_join_request=creates_join_request)
+            invite_link = invite.invite_link
+            if creates_join_request:
+                temp.REQ_LINKS[channel_id] = invite_link
+        return InlineKeyboardButton(f"📢 যোগ দিন {title}", url=invite_link)
+    except Exception as e:
+        logger.warning(f"Force-sub invite link failed for {channel_id}: {e}")
+        return InlineKeyboardButton(
+            f"📢 যোগ দিন {title}", callback_data="fsub_unavailable")
+
 async def is_req_subscribed(client, user_id, rqfsub_channels):
+    """Join-request channels: a pending join request is enough.
+
+    But a user who was approved, joined and later left must not keep
+    passing on the stale DB record: an explicit LEFT/BANNED status
+    removes the record and blocks. A pending request raises
+    UserNotParticipant, so the DB record still counts for that case.
+    """
     btn = []
 
     async def check_req_channel(ch_id):
-        try:
-            cid = int(ch_id)
-        except Exception:
-            cid = ch_id
-        cache_key = (int(user_id), cid)
+        cid = _valid_fsub_channel(ch_id)
+        if cid is None:
+            return None
+        cache_key = (int(user_id), cid, "req")
         cached_time = temp.FSUB_CACHE.get(cache_key)
-        if cached_time and (time.time() - cached_time) < 300:
-            return None
-        if await db.has_joined_channel(user_id, ch_id):
-            temp.FSUB_CACHE[cache_key] = time.time()
+        if cached_time and (time.time() - cached_time) < FSUB_CACHE_TTL:
             return None
         try:
-            member = await client.get_chat_member(ch_id, user_id)
-            if member.status != enums.ChatMemberStatus.BANNED:
-                await db.add_join_req(user_id, ch_id)
+            member = await client.get_chat_member(cid, user_id)
+        except UserNotParticipant:
+            # Never joined, or join request still pending.
+            if await db.has_joined_channel(user_id, cid):
                 temp.FSUB_CACHE[cache_key] = time.time()
                 return None
-        except UserNotParticipant:
-            temp.FSUB_CACHE.pop(cache_key, None)
-            pass
+            return [await _join_button(client, cid, creates_join_request=True)]
         except Exception as e:
-            logger.error(f"Error checking membership in {ch_id}: {e}")
-
+            logger.error(f"Error checking membership in {cid}: {e}")
+            return [await _join_button(client, cid, creates_join_request=True)]
+        if _member_joined(member):
+            await db.add_join_req(user_id, cid)
+            temp.FSUB_CACHE[cache_key] = time.time()
+            return None
+        # LEFT / BANNED / restricted non-member: they left after joining.
+        temp.FSUB_CACHE.pop(cache_key, None)
         try:
-            chat = await client.get_chat(ch_id)
-            if ch_id in temp.REQ_LINKS:
-                invite_link = temp.REQ_LINKS[ch_id]
-            else:
-                invite = await client.create_chat_invite_link(
-                    ch_id,
-                    creates_join_request=True
-                )
-                invite_link = invite.invite_link
-                temp.REQ_LINKS[ch_id] = invite_link
-
-            return [InlineKeyboardButton(f"⛔️ যোগ দিন {chat.title}", url=invite_link)]
-        except ChatAdminRequired:
-            logger.warning(f"Bot not admin in {ch_id}")
+            await db.remove_join_req(user_id, cid)
         except Exception as e:
-            logger.warning(f"Invite link error for {ch_id}: {e}")
-        return None
+            logger.warning(f"remove_join_req failed for {user_id}/{cid}: {e}")
+        return [await _join_button(client, cid, creates_join_request=True)]
 
-    tasks = [check_req_channel(ch_id) for ch_id in rqfsub_channels]
-    results = await asyncio.gather(*tasks)
-
+    channels = [c for c in (_valid_fsub_channel(c) for c in rqfsub_channels)
+                if c is not None]
+    results = await asyncio.gather(
+        *(check_req_channel(c) for c in channels))
     for res in results:
         if res:
             btn.append(res)
-
     return btn
 
 async def is_subscribed(client, user_id, fsub_channels):
     btn = []
-    
+
     async def check_channel(channel_id):
-        try:
-            cid = int(channel_id)
-        except Exception:
-            cid = channel_id
-        cache_key = (int(user_id), cid)
+        cid = _valid_fsub_channel(channel_id)
+        if cid is None:
+            return None
+        cache_key = (int(user_id), cid, "sub")
         cached_time = temp.FSUB_CACHE.get(cache_key)
-        if cached_time and (time.time() - cached_time) < 300:
+        if cached_time and (time.time() - cached_time) < FSUB_CACHE_TTL:
             return None
         try:
-            # No need to get chat object separately
-            await client.get_chat_member(channel_id, user_id)
-            temp.FSUB_CACHE[cache_key] = time.time()
+            member = await client.get_chat_member(cid, user_id)
         except UserNotParticipant:
             temp.FSUB_CACHE.pop(cache_key, None)
-            try:
-                chat = await client.get_chat(int(channel_id))
-                invite_link = await client.create_chat_invite_link(channel_id)
-                return InlineKeyboardButton(f"📢 যোগ দিন {chat.title}", url=invite_link.invite_link)
-            except Exception as e:
-                logger.warning(f"Failed to create invite for {channel_id}: {e}")
+            return await _join_button(client, cid)
         except Exception as e:
-            logger.exception(f"is_subscribed error for {channel_id}: {e}")
-        return None
+            # Fail-closed: a failed check must not hand out the file.
+            logger.exception(f"is_subscribed error for {cid}: {e}")
+            return await _join_button(client, cid)
+        if _member_joined(member):
+            temp.FSUB_CACHE[cache_key] = time.time()
+            return None
+        # LEFT / BANNED / restricted non-member: joined before, left since.
+        temp.FSUB_CACHE.pop(cache_key, None)
+        return await _join_button(client, cid)
 
-    tasks = [check_channel(channel_id) for channel_id in fsub_channels]
-    results = await asyncio.gather(*tasks)
-
+    channels = [c for c in (_valid_fsub_channel(c) for c in fsub_channels)
+                if c is not None]
+    results = await asyncio.gather(*(check_channel(c) for c in channels))
     for button in results:
         if button:
             btn.append([button])
-            
     return btn
 
 async def is_check_admin(client, chat_id, user_id):

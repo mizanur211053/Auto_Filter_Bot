@@ -269,42 +269,51 @@ async def start(client, message):
         decoded_file_id = file_id
 
         file_details_task = asyncio.create_task(get_file_details(decoded_file_id))
-        if not await db.has_premium_access(message.from_user.id): 
-            try:
-                btn = []
-                chat = grp_id
-                settings      = await get_settings(chat)
-                fsub_channels = list(dict.fromkeys((settings.get('fsub', []) if settings else [])+ AUTH_CHANNELS)) 
+        # Force-subscribe applies to everyone, premium included:
+        # leaving the channel must stop files until rejoining.
+        # (Premium still bypasses verification below.)
+        try:
+            btn = []
+            chat = grp_id
+            settings      = await get_settings(chat)
+            fsub_channels = list(dict.fromkeys((settings.get('fsub', []) if settings else [])+ AUTH_CHANNELS)) 
 
-                if fsub_channels and AUTH_REQ_CHANNELS:
-                    res1, res2 = await asyncio.gather(
-                        is_subscribed(client, message.from_user.id, fsub_channels),
-                        is_req_subscribed(client, message.from_user.id, AUTH_REQ_CHANNELS)
-                    )
-                    btn += res1 + res2
-                elif fsub_channels:
-                    btn += await is_subscribed(client, message.from_user.id, fsub_channels)
-                elif AUTH_REQ_CHANNELS:
-                    btn += await is_req_subscribed(client, message.from_user.id, AUTH_REQ_CHANNELS)
-                if btn:
-                    if len(message.command) > 1 and "_" in message.command[1]:
-                        kk, file_id = message.command[1].split("_", 1)
-                        btn.append([
-                            InlineKeyboardButton("♻️ আবার চেষ্টা করুন ♻️", callback_data=f"checksub#{kk}#{file_id}")
-                        ])
-                    reply_markup = InlineKeyboardMarkup(btn)
-                    photo = random.choice(FSUB_PICS) if FSUB_PICS else "https://graph.org/file/7478ff3eac37f4329c3d8.jpg"
-                    caption = script.FORCESUB_TXT.format(message.from_user.mention)
-                    await message.reply_photo(
-                        photo=photo,
-                        caption=caption,
-                        reply_markup=reply_markup,
-                        parse_mode=enums.ParseMode.HTML
-                    )
-                    return
+            if fsub_channels and AUTH_REQ_CHANNELS:
+                res1, res2 = await asyncio.gather(
+                    is_subscribed(client, message.from_user.id, fsub_channels),
+                    is_req_subscribed(client, message.from_user.id, AUTH_REQ_CHANNELS)
+                )
+                btn += res1 + res2
+            elif fsub_channels:
+                btn += await is_subscribed(client, message.from_user.id, fsub_channels)
+            elif AUTH_REQ_CHANNELS:
+                btn += await is_req_subscribed(client, message.from_user.id, AUTH_REQ_CHANNELS)
+            if btn:
+                if len(message.command) > 1 and "_" in message.command[1]:
+                    kk, file_id = message.command[1].split("_", 1)
+                    btn.append([
+                        InlineKeyboardButton("♻️ আবার চেষ্টা করুন ♻️", callback_data=f"checksub#{kk}#{file_id}")
+                    ])
+                reply_markup = InlineKeyboardMarkup(btn)
+                photo = random.choice(FSUB_PICS) if FSUB_PICS else "https://graph.org/file/7478ff3eac37f4329c3d8.jpg"
+                caption = script.FORCESUB_TXT.format(message.from_user.mention)
+                await message.reply_photo(
+                    photo=photo,
+                    caption=caption,
+                    reply_markup=reply_markup,
+                    parse_mode=enums.ParseMode.HTML
+                )
+                return
 
-            except Exception as e:
-                logger.error(f"❗️ Force Sub Error:\n\n{repr(e)}")
+        except Exception as e:
+            logger.error(f"❗️ Force Sub Error:\n\n{repr(e)}")
+            # Fail-closed: never hand out the file when the join check
+            # itself failed.
+            await message.reply(
+                "<b>🛑 চ্যানেলে জয়েন করা আছে কিনা যাচাই করা যায়নি।</b>\n"
+                "অনুগ্রহ করে আপডেট চ্যানেলে জয়েন করে আবার চেষ্টা করুন।",
+                parse_mode=enums.ParseMode.HTML)
+            return
 
         user_id = m.from_user.id
         if not await db.has_premium_access(user_id):
