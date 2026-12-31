@@ -278,6 +278,33 @@ async def process_and_send_update(client, filename, caption):
     except Exception as e:
         logger.exception(f"Processing failed in process_and_send_update: {e}")
 
+
+async def _fetch_movie_details(base_name):
+    """Poster/details with fallback; returns (details, error_tmdb).
+    Never raises: empty details mean post without poster."""
+    details = {}
+    error_tmdb = False
+    if TMDB_POSTER:
+        try:
+            details = await get_movie_detailsx(base_name) or {}
+        except Exception as e:
+            logger.warning(f"TMDB details failed for {base_name}: {e}")
+            details = {}
+        if not details or details.get("error") or (not details.get("poster_url") and not details.get("backdrop_url")):
+            error_tmdb = True
+            try:
+                details = await get_movie_details(base_name) or {}
+            except Exception as e:
+                logger.warning(f"IMDb details failed for {base_name}: {e}")
+                details = {}
+    else:
+        try:
+            details = await get_movie_details(base_name) or {}
+        except Exception as e:
+            logger.warning(f"IMDb details failed for {base_name}: {e}")
+            details = {}
+    return details, error_tmdb
+
 async def _process_with_lock(client, filename, caption, media_info, base_name, processed):
     if not hasattr(db, 'movie_updates'):
         db.movie_updates = db.db.movie_updates
@@ -300,28 +327,7 @@ async def _process_with_lock(client, filename, caption, media_info, base_name, p
         # Poster/details are optional: if TMDB/IMDb fails (e.g. IMDb
         # human-verification block), fall back to empty details so the
         # update still posts as text instead of aborting the notification.
-        details = {}
-        if TMDB_POSTER:
-            try:
-                details = await get_movie_detailsx(base_name) or {}
-            except Exception as e:
-                logger.warning(f"TMDB details failed for {base_name}: {e}")
-                details = {}
-            if not details or details.get("error") or (not details.get("poster_url") and not details.get("backdrop_url")):
-                error_tmdb=True
-                logger.info("TMDB error switching to IMDB")
-                try:
-                    details = await get_movie_details(base_name) or {}
-                except Exception as e:
-                    logger.warning(f"IMDb details failed for {base_name}, posting without poster: {e}")
-                    details = {}
-        else:
-            try:
-                details = await get_movie_details(base_name) or {}
-            except Exception as e:
-                logger.warning(f"IMDb details failed for {base_name}, posting without poster: {e}")
-                details = {}
-
+        details, error_tmdb = await _fetch_movie_details(base_name)
         raw_genres = details.get("genres", "N/A")
         if isinstance(raw_genres, str):
             genre_list = [g.strip() for g in raw_genres.split(",")]
@@ -366,6 +372,30 @@ async def _process_with_lock(client, filename, caption, media_info, base_name, p
             {"$push": {"files": file_data}}
         )
         movie_doc["files"].append(file_data)
+        # Poster was missing when first posted (e.g. IMDb block): retry
+        # now so the update post does not stay poster-less forever.
+        if not movie_doc.get("poster_url"):
+            details, error_tmdb = await _fetch_movie_details(base_name)
+            poster = details.get("backdrop_url") if LANDSCAPE_POSTER and TMDB_POSTER and details.get("backdrop_url") and not error_tmdb else details.get("poster_url")
+            if poster:
+                await db.movie_updates.update_one(
+                    {"_id": base_name},
+                    {"$set": {"poster_url": poster, "error_tmdb": error_tmdb,
+                              "is_backdrop": details.get("backdrop_url")}})
+                if not movie_doc.get("is_photo") and movie_doc.get("message_id"):
+                    # A text post cannot gain a photo by editing: replace
+                    # it with a fresh photo post.
+                    try:
+                        await client.delete_messages(
+                            chat_id=MOVIE_UPDATE_CHANNEL,
+                            message_ids=movie_doc["message_id"])
+                    except Exception:
+                        pass
+                    await db.movie_updates.update_one(
+                        {"_id": base_name},
+                        {"$set": {"message_id": None, "is_photo": False}})
+                    await send_movie_update(client, base_name)
+                    return
         schedule_update(client, base_name)
 
 async def send_movie_update(client, base_name):
