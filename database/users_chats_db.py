@@ -71,19 +71,29 @@ class Database:
         )
 
     async def has_pending_movie_request(self, user_id: int, title_key: str):
-        doc = await self.mov_req.find_one({'user_id': int(user_id), 'title_key': title_key, 'status': 'pending'})
+        # A request only blocks re-requesting for 30 days; after that the
+        # user may ask again (the record used to block forever).
+        cutoff = datetime.datetime.utcnow() - datetime.timedelta(days=30)
+        doc = await self.mov_req.find_one({
+            'user_id': int(user_id), 'title_key': title_key,
+            'status': 'pending', 'created_at': {'$gte': cutoff}})
         return bool(doc)
 
     async def add_movie_request(self, user_id: int, title_key: str, title, typed, chat_id):
-        await self.mov_req.insert_one({
-            'user_id': int(user_id),
-            'title_key': title_key,
-            'title': title,
-            'typed': typed,
-            'chat_id': chat_id,
-            'status': 'pending',
-            'created_at': datetime.datetime.utcnow()
-        })
+        # Upsert on (user, title): double-clicks/retries update the one
+        # record instead of creating duplicates.
+        await self.mov_req.update_one(
+            {'user_id': int(user_id), 'title_key': title_key},
+            {'$set': {
+                'user_id': int(user_id),
+                'title_key': title_key,
+                'title': title,
+                'typed': typed,
+                'chat_id': chat_id,
+                'status': 'pending',
+                'created_at': datetime.datetime.utcnow()
+            }},
+            upsert=True)
         return True
 
     def new_user(self, id, name):

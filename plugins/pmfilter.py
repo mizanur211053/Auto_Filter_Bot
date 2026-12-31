@@ -382,7 +382,9 @@ async def movie_request_cb(client, query):
         _, rid = query.data.split("#", 1)
     except ValueError:
         return await query.answer("⚠️ বাটনটি কাজ করছে না, আবার সার্চ করে চেষ্টা করুন।", show_alert=True)
-    data = REQBTN.get(rid)
+    # Claim the button immediately: a fast double-click then finds it
+    # gone instead of sending a duplicate request.
+    data = REQBTN.pop(rid, None)
     if not data:
         return await query.answer("⌛ এই বাটনের মেয়াদ শেষ হয়ে গেছে। আবার সার্চ করে নতুন করে রিকোয়েস্ট করুন।", show_alert=True)
     if int(data["user"]) not in [query.from_user.id, 0]:
