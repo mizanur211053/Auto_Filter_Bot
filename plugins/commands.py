@@ -377,6 +377,10 @@ async def start(client, message):
                 for file in files:
                     file_id = file.file_id
                     files_ = await get_file_details(file_id)
+                    if not files_:
+                        # Record already gone: skip instead of crashing
+                        # the whole batch on an empty list.
+                        continue
                     files1 = files_[0]
                     title = clean_filename(files1.file_name)
                     cover = files1.cover
@@ -418,6 +422,8 @@ async def start(client, message):
                         await delete_dead_file(file_id)
                         continue
                     send_allfiles.append(msg)
+                if not send_allfiles:
+                    return await message.reply('<b><i>এমন কোনো ফাইল নেই !</b></i>')
                 k = await client.send_message(chat_id=message.from_user.id, text=script.DEL_MSG.format(get_time(DELETE_TIME)), parse_mode=enums.ParseMode.HTML)
 
                 await asyncio.sleep(DELETE_TIME)
