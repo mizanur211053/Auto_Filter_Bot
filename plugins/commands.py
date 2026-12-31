@@ -276,7 +276,11 @@ async def start(client, message):
             btn = []
             chat = grp_id
             settings      = await get_settings(chat)
-            fsub_channels = list(dict.fromkeys((settings.get('fsub', []) if settings else [])+ AUTH_CHANNELS)) 
+            _sf = (settings.get('fsub') or []) if settings else []
+            _so = (settings.get('fsub_id') or []) if settings else []
+            fsub_channels = list(dict.fromkeys(
+                (_sf if isinstance(_sf, list) else [_sf]) +
+                (_so if isinstance(_so, list) else [_so]) + AUTH_CHANNELS)) 
 
             if fsub_channels and AUTH_REQ_CHANNELS:
                 res1, res2 = await asyncio.gather(

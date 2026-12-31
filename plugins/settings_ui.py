@@ -97,7 +97,13 @@ async def handle_forcesub_menu(client, query):
         return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
 
     settings = await get_settings(int(grp_id))
-    fsub_list = settings.get('fsub_id')
+    # The bot enforces 'fsub'; older panel versions saved 'fsub_id'.
+    # Show the union so previously added channels stay visible.
+    _f = settings.get('fsub') or []
+    _old = settings.get('fsub_id') or []
+    fsub_list = list(dict.fromkeys(
+        (_f if isinstance(_f, list) else [_f]) +
+        (_old if isinstance(_old, list) else [_old])))
     if fsub_list and isinstance(fsub_list, list):
          fsub_str = "\n".join([f"<code>{id}</code>" for id in fsub_list])
     elif fsub_list:
@@ -208,7 +214,11 @@ async def set_fsub_ui(client, query):
             return await query.message.reply(f"<b><code>{channel_id}</code> এটি কোনো চ্যানেল নয়।</b>")
 
         settings = await get_settings(int(grp_id))
-        current_fsub = settings.get('fsub_id', [])
+        _f = settings.get('fsub') or []
+        _old = settings.get('fsub_id') or []
+        current_fsub = list(dict.fromkeys(
+            (_f if isinstance(_f, list) else [_f]) +
+            (_old if isinstance(_old, list) else [_old])))
         if not isinstance(current_fsub, list):
              if current_fsub:
                  current_fsub = [current_fsub]
@@ -217,7 +227,7 @@ async def set_fsub_ui(client, query):
         if channel_id not in current_fsub:
             current_fsub.append(channel_id)
 
-        await save_group_settings(int(grp_id), 'fsub_id', current_fsub)
+        await save_group_settings(int(grp_id), 'fsub', current_fsub)
         await m.delete()
         await msg.delete()
 
@@ -239,6 +249,7 @@ async def remove_fsub_ui(client, query):
      user_id = query.from_user.id if query.from_user else None
      if not await is_check_admin(client, int(grp_id), user_id):
         return await query.answer("এটি ব্যবহার করতে আপনাকে অ্যাডমিন হতে হবে ✅.", show_alert=True)
+     await delete_group_setting(int(grp_id), 'fsub')
      await delete_group_setting(int(grp_id), 'fsub_id')
      await query.answer("ফোর্স সাব সরানো হয়েছে!", show_alert=True)
      query.data = f'fsub_setgs#{grp_id}'
