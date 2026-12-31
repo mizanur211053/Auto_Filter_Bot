@@ -73,6 +73,24 @@ class temp(object):
 # A pass is cached only briefly: a user who joins, takes a file and then
 # leaves the channel must be caught on the next file request.
 FSUB_CACHE_TTL = 60
+# If Telegram itself errors transiently (FloodWait/network), a pass seen
+# within this window still counts, so joined users are not blocked by a
+# glitch. An explicit LEFT/BANNED always blocks immediately.
+FSUB_STALE_PASS_TTL = 600
+
+async def _get_member_retry(client, cid, user_id):
+    """get_chat_member with one retry on transient errors.
+    UserNotParticipant is definitive and re-raised at once."""
+    try:
+        return await client.get_chat_member(cid, user_id)
+    except UserNotParticipant:
+        raise
+    except FloodWait as e:
+        await asyncio.sleep(min(e.value, 5))
+        return await client.get_chat_member(cid, user_id)
+    except Exception:
+        await asyncio.sleep(1)
+        return await client.get_chat_member(cid, user_id)
 
 def _valid_fsub_channel(channel_id):
     """Return the channel id as int, or None for placeholders/garbage.
@@ -152,7 +170,7 @@ async def is_req_subscribed(client, user_id, rqfsub_channels):
         if cached_time and (time.time() - cached_time) < FSUB_CACHE_TTL:
             return None
         try:
-            member = await client.get_chat_member(cid, user_id)
+            member = await _get_member_retry(client, cid, user_id)
         except UserNotParticipant:
             # Never joined, or join request still pending.
             if await db.has_joined_channel(user_id, cid):
@@ -161,6 +179,8 @@ async def is_req_subscribed(client, user_id, rqfsub_channels):
             return [await _join_button(client, cid, creates_join_request=True)]
         except Exception as e:
             logger.error(f"Error checking membership in {cid}: {e}")
+            if cached_time and (time.time() - cached_time) < FSUB_STALE_PASS_TTL:
+                return None
             return [await _join_button(client, cid, creates_join_request=True)]
         if _member_joined(member):
             await db.add_join_req(user_id, cid)
@@ -195,13 +215,18 @@ async def is_subscribed(client, user_id, fsub_channels):
         if cached_time and (time.time() - cached_time) < FSUB_CACHE_TTL:
             return None
         try:
-            member = await client.get_chat_member(cid, user_id)
+            member = await _get_member_retry(client, cid, user_id)
         except UserNotParticipant:
             temp.FSUB_CACHE.pop(cache_key, None)
             return await _join_button(client, cid)
         except Exception as e:
-            # Fail-closed: a failed check must not hand out the file.
+            # Transient Telegram error after a retry: a recent confirmed
+            # pass still counts (joined users must not be blocked by a
+            # glitch); with no recent pass, stay fail-closed. Explicit
+            # LEFT/BANNED below always blocks.
             logger.exception(f"is_subscribed error for {cid}: {e}")
+            if cached_time and (time.time() - cached_time) < FSUB_STALE_PASS_TTL:
+                return None
             return await _join_button(client, cid)
         if _member_joined(member):
             temp.FSUB_CACHE[cache_key] = time.time()
