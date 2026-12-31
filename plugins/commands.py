@@ -214,9 +214,9 @@ async def start(client, message):
                 await client.send_message(chat_id=user_id, text=script.REFER_CONGRATS_ALRT.format(message.from_user.mention)) 	
                 seconds = 2592000
                 if seconds > 0:
-                    expiry_time = datetime.now() + timedelta(seconds=seconds)
-                    user_data = {"id": user_id, "expiry_time": expiry_time}  # Using "id" instead of "user_id"  
-                    await db.update_user(user_data)  # Use the update_user method to update or insert user data		    
+                    # Add on top of any remaining premium instead of
+                    # overwriting the existing expiry.
+                    await db.extend_premium(user_id, seconds) 
                     await client.send_message(
                         chat_id=user_id,
                         text=f"<b>হ্যালো {uss.mention}\n\nআপনি 10 জন ব্যবহারকারীকে আমন্ত্রণ জানিয়ে 1 মাসের প্রিমিয়াম সাবস্ক্রিপশন পেয়েছেন ❗</b>",
