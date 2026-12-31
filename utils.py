@@ -320,7 +320,7 @@ def listx_to_str(k):
     
     return ', '.join(result) if result else "N/A"
     
-async def get_poster(query, bulk=False, id=False, file=None):
+async def _get_poster_impl(query, bulk=False, id=False, file=None):
     if not id:
         query = (query.strip()).lower()
         title = query
@@ -415,7 +415,7 @@ async def get_poster(query, bulk=False, id=False, file=None):
         "url": movie.url or f"https://www.imdb.com/title/{imdb_id}"
     }
     
-async def get_posterx(query, bulk=False, id=False, file=None):
+async def _get_posterx_impl(query, bulk=False, id=False, file=None):
     """
     Fetches movie details from TMDB using the get_movie_detailsx helper
     and formats the output to be compatible with the original get_poster function.
@@ -478,6 +478,24 @@ async def get_posterx(query, bulk=False, id=False, file=None):
         'url': details.get('tmdb_url')
     }
     
+async def get_poster(query, bulk=False, id=False, file=None):
+    """Poster/details fetch that never raises: on any IMDb error
+    (e.g. HTTP 405 Human Verification) return None so search results
+    still send, just without a poster."""
+    try:
+        return await _get_poster_impl(query, bulk=bulk, id=id, file=file)
+    except Exception:
+        logger.exception("get_poster failed, continuing without poster")
+        return None
+
+async def get_posterx(query, bulk=False, id=False, file=None):
+    """TMDB poster/details fetch that never raises (see get_poster)."""
+    try:
+        return await _get_posterx_impl(query, bulk=bulk, id=id, file=file)
+    except Exception:
+        logger.exception("get_posterx failed, continuing without poster")
+        return None
+
 async def get_shortlink(link, grp_id, is_second_shortener=False, is_third_shortener=False):
     settings = await get_settings(grp_id)
     if is_third_shortener:             

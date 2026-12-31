@@ -458,6 +458,8 @@ async def advantage_spoll_choker(client, query):
     except Exception:
         pass
     movies = await get_posterx(id, id=True) if TMDB_ON_SEARCH else await get_poster(id, id=True)
+    if not movies or not movies.get('title'):
+        return await query.answer("⚠️ মুভির তথ্য আনা যায়নি, আবার সার্চ করে চেষ্টা করুন।", show_alert=True)
     movie = movies.get('title')
     movie = re.sub(r"[:-]", " ", movie)
     movie = re.sub(r"\s+", " ", movie).strip()
