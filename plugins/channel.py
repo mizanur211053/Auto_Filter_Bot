@@ -297,14 +297,30 @@ async def _process_with_lock(client, filename, caption, media_info, base_name, p
     }
 
     if not movie_doc:
+        # Poster/details are optional: if TMDB/IMDb fails (e.g. IMDb
+        # human-verification block), fall back to empty details so the
+        # update still posts as text instead of aborting the notification.
+        details = {}
         if TMDB_POSTER:
-            details = await get_movie_detailsx(base_name)
+            try:
+                details = await get_movie_detailsx(base_name) or {}
+            except Exception as e:
+                logger.warning(f"TMDB details failed for {base_name}: {e}")
+                details = {}
             if not details or details.get("error") or (not details.get("poster_url") and not details.get("backdrop_url")):
                 error_tmdb=True
                 logger.info("TMDB error switching to IMDB")
-                details = await get_movie_details(base_name) or {}
+                try:
+                    details = await get_movie_details(base_name) or {}
+                except Exception as e:
+                    logger.warning(f"IMDb details failed for {base_name}, posting without poster: {e}")
+                    details = {}
         else:
-            details = await get_movie_details(base_name) or {}
+            try:
+                details = await get_movie_details(base_name) or {}
+            except Exception as e:
+                logger.warning(f"IMDb details failed for {base_name}, posting without poster: {e}")
+                details = {}
 
         raw_genres = details.get("genres", "N/A")
         if isinstance(raw_genres, str):
@@ -369,7 +385,11 @@ async def send_movie_update(client, base_name):
             ]])
             size=(2560, 1440) if LANDSCAPE_POSTER and TMDB_POSTER and movie_doc.get("is_backdrop") and not movie_doc.get("error_tmdb") else (853, 1280)
             if movie_doc.get("poster_url") and not LINK_PREVIEW:
-                resized_poster = await fetch_image(movie_doc["poster_url"], size)
+                try:
+                    resized_poster = await fetch_image(movie_doc["poster_url"], size)
+                except Exception as e:
+                    logger.warning(f"Poster fetch failed for {base_name}, posting text only: {e}")
+                    resized_poster = None
                 if resized_poster:
                     msg = await client.send_photo(
                         chat_id=MOVIE_UPDATE_CHANNEL,
