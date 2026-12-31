@@ -301,12 +301,18 @@ async def start(client, message):
                 reply_markup = InlineKeyboardMarkup(btn)
                 photo = random.choice(FSUB_PICS) if FSUB_PICS else "https://graph.org/file/7478ff3eac37f4329c3d8.jpg"
                 caption = script.FORCESUB_TXT.format(message.from_user.mention)
-                await message.reply_photo(
-                    photo=photo,
-                    caption=caption,
-                    reply_markup=reply_markup,
-                    parse_mode=enums.ParseMode.HTML
-                )
+                try:
+                    await message.reply_photo(
+                        photo=photo,
+                        caption=caption,
+                        reply_markup=reply_markup,
+                        parse_mode=enums.ParseMode.HTML
+                    )
+                except Exception:
+                    # Dead photo link must not swallow the join prompt.
+                    await message.reply_text(
+                        caption, reply_markup=reply_markup,
+                        parse_mode=enums.ParseMode.HTML)
                 return
 
         except Exception as e:
