@@ -197,7 +197,7 @@ async def plan(client, message):
             InlineKeyboardButton('• প্রিমিয়াম কিনুন •', callback_data='buy_info'),
         ],[
             InlineKeyboardButton('• বন্ধুদের রেফার করুন', callback_data='reffff'),
-            InlineKeyboardButton('ফ্রি ট্রায়াল •', callback_data='free')
+            InlineKeyboardButton('ফ্রি ট্রায়াল •', callback_data='give_trial')
         ],[
             InlineKeyboardButton('🚫 বন্ধ করুন 🚫', callback_data='close_data', style=enums.ButtonStyle.DANGER)
         ]]
