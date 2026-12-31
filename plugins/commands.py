@@ -13,7 +13,7 @@ from database.config_db import mdb
 from pyrogram.types import LinkPreviewOptions, InlineKeyboardButton, InlineKeyboardMarkup, Message, ReplyKeyboardMarkup, CopyTextButton
 from pyrogram import Client, filters, enums, StopPropagation
 from pyrogram.errors import FloodWait, MediaEmpty, UserNotParticipant, ChannelInvalid, PeerIdInvalid, UserIsBlocked, InputUserDeactivated
-from database.ia_filterdb import Media, Media2, get_file_details, unpack_new_file_id, get_bad_files, save_file
+from database.ia_filterdb import Media, Media2, get_file_details, unpack_new_file_id, get_bad_files, save_file, delete_dead_file
 from database.users_chats_db import db
 from info import (
     LOG_CHANNEL, IMDB_TEMPLATE, IS_VERIFY, TUTORIAL, TUTORIAL_2, TUTORIAL_3, EMOJI_MODE, REACTIONS,
@@ -389,23 +389,30 @@ async def start(client, message):
                     if f_caption is None:
                         f_caption = f"{clean_filename(files1.file_name)}"
                     btn = await stream_buttons(message.from_user.id, file_id)
-                    if files1.file_type == 'video':
-                        msg = await client.send_video(
-                            chat_id=message.from_user.id,
-                            video=file_id,
-                            caption=f_caption,
-                            video_cover=cover,
-                            protect_content=settings.get('file_secure', PROTECT_CONTENT),
-                            reply_markup=InlineKeyboardMarkup(btn)
-                        )
-                    else:
-                        msg = await client.send_cached_media(
-                            chat_id=message.from_user.id,
-                            file_id=file_id,
-                            caption=f_caption,
-                            protect_content=settings.get('file_secure', PROTECT_CONTENT),
-                            reply_markup=InlineKeyboardMarkup(btn)
-                        )
+                    try:
+                        if files1.file_type == 'video':
+                            msg = await client.send_video(
+                                chat_id=message.from_user.id,
+                                video=file_id,
+                                caption=f_caption,
+                                video_cover=cover,
+                                protect_content=settings.get('file_secure', PROTECT_CONTENT),
+                                reply_markup=InlineKeyboardMarkup(btn)
+                            )
+                        else:
+                            msg = await client.send_cached_media(
+                                chat_id=message.from_user.id,
+                                file_id=file_id,
+                                caption=f_caption,
+                                protect_content=settings.get('file_secure', PROTECT_CONTENT),
+                                reply_markup=InlineKeyboardMarkup(btn)
+                            )
+                    except MediaEmpty:
+                        # File is definitively gone on Telegram: drop its
+                        # DB record so it stops appearing in search, and
+                        # keep sending the rest of the batch.
+                        await delete_dead_file(file_id)
+                        continue
                     send_allfiles.append(msg)
                 k = await client.send_message(chat_id=message.from_user.id, text=script.DEL_MSG.format(get_time(DELETE_TIME)), parse_mode=enums.ParseMode.HTML)
 
@@ -469,6 +476,7 @@ async def start(client, message):
                 await k.edit_text("<b>আপনার ভিডিও / ফাইল সফলভাবে মুছে ফেলা হয়েছে !!</b>")
                 return
             except MediaEmpty:
+                await delete_dead_file(file_id)
                 return await message.reply('<b>⚠️ ফাইলটি বর্তমানে পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন!</b>')
             except Exception as e:
                 logger.exception("Error in file details: %s", e)
@@ -517,6 +525,11 @@ async def start(client, message):
     except StopPropagation:
         raise
     except MediaEmpty:
+        # Definitive dead file: remove its record so search stops
+        # offering it. locals() guard: file_id only exists on file paths.
+        dead_id = locals().get("decoded_file_id") or locals().get("file_id")
+        if dead_id:
+            await delete_dead_file(dead_id)
         return await message.reply('<b>⚠️ ফাইলটি বর্তমানে পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন!</b>')
     except Exception as e:
         logger.exception(f"Error In /start command - {e}")

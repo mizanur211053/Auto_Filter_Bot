@@ -310,6 +310,30 @@ async def get_file_details(query):
             return filedetails       
     return []
 
+async def delete_dead_file(file_id):
+    """Remove one file record that Telegram definitively reports as gone
+    (MediaEmpty). Only ever called on that definitive error, never on
+    transient/flood errors, so valid files are not touched."""
+    if not file_id:
+        return 0
+    deleted = 0
+    try:
+        result = await Media.collection.delete_one({"_id": file_id})
+        deleted += result.deleted_count
+    except Exception:
+        logger.exception("delete_dead_file: primary DB delete failed")
+    if MULTIPLE_DB:
+        try:
+            result = await Media2.collection.delete_one({"_id": file_id})
+            deleted += result.deleted_count
+        except Exception:
+            logger.exception("delete_dead_file: secondary DB delete failed")
+    _FILE_DETAILS_CACHE.pop(file_id, None)
+    if deleted:
+        logger.info("Removed dead file record from DB: %s", file_id)
+    return deleted
+
+
 def encode_file_id(s: bytes) -> str:
     r = b""
     n = 0
