@@ -416,11 +416,24 @@ class Database:
         return False
 
     async def give_free_trial(self, user_id):
-        user_id = user_id
-        seconds = 5*60         
-        expiry_time = datetime.datetime.now() + datetime.timedelta(seconds=seconds)
+        """Grant the 5-minute trial. Returns False (and changes nothing)
+        if the user already has premium running longer than the trial,
+        so a trial tap can never wipe purchased premium."""
+        seconds = 5*60
+        now = datetime.datetime.now()
+        expiry_time = now + datetime.timedelta(seconds=seconds)
+        existing = await self.get_user(user_id)
+        if existing:
+            current_expiry = existing.get("expiry_time")
+            if isinstance(current_expiry, datetime.datetime):
+                cmp_now = datetime.datetime.now(current_expiry.tzinfo) if current_expiry.tzinfo else now
+                trial_expiry = cmp_now + datetime.timedelta(seconds=seconds)
+                if current_expiry > trial_expiry:
+                    return False
         user_data = {"id": user_id, "expiry_time": expiry_time, "has_free_trial": True}
         await self.users.update_one({"id": user_id}, {"$set": user_data}, upsert=True)
+        self._prem_cache.pop(user_id, None)
+        return True
 
     async def reset_free_trial(self, user_id=None):
         if user_id is None:

@@ -1402,7 +1402,13 @@ async def cb_handler(client: Client, query: CallbackQuery):
                 )
                 return
             else:
-                await db.give_free_trial(user_id)
+                granted = await db.give_free_trial(user_id)
+                if not granted:
+                    await query.answer(
+                        "👑 আপনার প্রিমিয়াম ইতিমধ্যে চালু আছে!\n\nফ্রি ট্রায়াল নিলে সেটা নষ্ট হয়ে যেত, তাই ট্রায়াল দেওয়া হয়নি।",
+                        show_alert=True
+                    )
+                    return
                 await query.answer("✅ ট্রায়াল চালু হয়েছে!", show_alert=True)
 
                 msg = await client.send_photo(
