@@ -263,6 +263,26 @@ class Database:
     async def update_user(self, user_data):
         self._prem_cache.pop(user_data.get("id"), None)
         await self.users.update_one({"id": user_data["id"]}, {"$set": user_data}, upsert=True)
+
+    async def extend_premium(self, user_id, seconds):
+        """Add premium time on top of any remaining time (renewal keeps
+        the leftover days). Returns the new expiry_time."""
+        now = datetime.datetime.now()
+        base_time = now
+        existing = await self.get_user(user_id)
+        if existing:
+            current_expiry = existing.get("expiry_time")
+            if isinstance(current_expiry, datetime.datetime):
+                cmp_now = datetime.datetime.now(current_expiry.tzinfo) if current_expiry.tzinfo else now
+                if current_expiry > cmp_now:
+                    # Keep naive/aware consistent with what is stored:
+                    # remaining time is added to the existing expiry.
+                    expiry_time = current_expiry + datetime.timedelta(seconds=seconds)
+                    await self.update_user({"id": user_id, "expiry_time": expiry_time})
+                    return expiry_time
+        expiry_time = base_time + datetime.timedelta(seconds=seconds)
+        await self.update_user({"id": user_id, "expiry_time": expiry_time})
+        return expiry_time
   
     async def get_notcopy_user(self, user_id):
         user_id = int(user_id)

@@ -125,9 +125,7 @@ async def give_premium_cmd_handler(client, message):
         time = message.command[2]+" "+message.command[3]
         seconds = await get_seconds(time)
         if seconds > 0:
-            expiry_time = datetime.datetime.now() + datetime.timedelta(seconds=seconds)
-            user_data = {"id": user_id, "expiry_time": expiry_time}  
-            await db.update_user(user_data) 
+            await db.extend_premium(user_id, seconds)
             data = await db.get_user(user_id)
             expiry = data.get("expiry_time")   
             expiry_str_in_ist = expiry.astimezone(TZ).strftime("%d-%m-%Y\n⏱️ মেয়াদ শেষের সময় : %I:%M:%S %p")         
@@ -274,9 +272,7 @@ async def successful_premium_payment(client, message):
             time = STAR_PREMIUM_PLANS[amount]
             seconds = await get_seconds(time)
             if seconds > 0:
-                expiry_time = datetime.datetime.now() + datetime.timedelta(seconds=seconds)
-                user_data = {"id": user_id, "expiry_time": expiry_time}
-                await db.update_user(user_data)
+                await db.extend_premium(user_id, seconds)
                 data = await db.get_user(user_id)
                 expiry = data.get("expiry_time")
                 expiry_str_in_ist = expiry.astimezone(TZ).strftime("%d-%m-%Y | %I:%M:%S %p")    
